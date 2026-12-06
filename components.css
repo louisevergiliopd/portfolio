@@ -251,6 +251,9 @@ body {
 .ds-footer {
   box-sizing: border-box;
   padding: var(--space-48) var(--fluid-page-inset) var(--layout-section-inset);
+  /* Reserva o lugar da barra: quando ela flutua (position: fixed) o footer não
+     pode encolher, senão a barra nunca encontra a vaga e não acontece a transição. */
+  min-height: calc(var(--space-48) + var(--size-control-min) + var(--layout-section-inset) + var(--border-width-default));
   border-top: var(--border-width-default) solid var(--color-border);
 }
 .ds-footer__actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); position: relative; }
@@ -294,6 +297,7 @@ body {
   .ds-footer__actions[data-floating]:not([data-docked]) .ds-footer__contacts { margin-left: auto; }
 }
 @media (max-width: 780px) {
+  .ds-footer { min-height: calc(var(--space-48) + 3 * var(--size-control-min) + var(--space-4) + var(--space-16) + var(--layout-section-inset) + var(--border-width-default)); }
   .ds-footer__actions:not([data-floating]), .ds-footer__actions[data-docked] { flex-direction: column; align-items: stretch; gap: var(--space-16); }
   .ds-footer__actions:not([data-floating]) .ds-footer__contacts,
   .ds-footer__actions[data-docked] .ds-footer__contacts { flex-direction: column; align-items: stretch; }
