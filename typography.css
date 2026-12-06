@@ -1,0 +1,113 @@
+/* Shared weight hierarchy for the home, cases and footer. */
+:root {
+  /* Shared portfolio palette: six solid colors and four alpha treatments. */
+  --color-heading: #1A0F2E;
+  --color-body: var(--color-heading);
+  --color-accent: #DA016A;
+  --color-border: var(--color-divider);
+  --color-divider: #E0DEE3;
+  --color-background: #F9F9FB;
+  --color-white: #FFFFFF;
+  --color-neutral: #D3D0D8;
+  --color-image-placeholder: rgba(24, 10, 51, .05);
+  --color-glass: rgba(249, 249, 251, .8);
+  --color-backdrop: rgba(26, 15, 46, .48);
+  --color-hover: rgba(218, 1, 106, .06);
+  --color-inverse: rgba(255, 255, 255, .7);
+  /* Compatibility aliases use the same palette, without extra shades. */
+  --c-ink: var(--color-heading);
+  --c-ink-soft: var(--color-heading);
+  --c-ink-mute: var(--color-heading);
+  --c-line: var(--color-divider);
+  --c-bg: var(--color-background);
+  --c-logo: var(--color-neutral);
+  --radius-image: 16px;
+  --media-mobile-inset: 8px;
+  --radius-card: 24px;
+  --radius-surface: var(--radius-image);
+  --radius-full: 999px;
+  --size-control: 14px;
+  --weight-heading: 600;
+  --weight-hero: 500;
+  --weight-label: 400;
+  --weight-body: 400;
+}
+h1, h2, h3, h4, h5, h6,
+.t-display, .t-h2, .t-h3,
+.pt-title, .other-project-content > div:first-child > div:first-child {
+  font-weight: var(--weight-heading) !important;
+}
+/* Fixed exception: case titles and the home headline always use 500. */
+.case-hero-title, .t-display {
+  font-weight: var(--weight-hero) !important;
+}
+.t-label, .t-kicker, .language-switch,
+[data-om-label="Header"],
+[data-om-label="FooterContacts"] > *,
+[data-om-label="FooterBackToTop"] > span:first-child,
+.card-design-areas, .cta-row {
+  font-weight: var(--weight-label) !important;
+}
+/* Section titles share the heading weight at the smaller text size. */
+[data-om-label="Situacao"] > h2,
+[data-om-label="Tarefa"] > h2,
+[data-om-label="Acao"] > h2,
+[data-om-label="Acao"] h3 {
+  font-weight: var(--weight-heading) !important;
+}
+
+/* Controls stay fully rounded independently of cards and media. */
+.architecture-tab,
+[data-om-label="FooterContacts"] > a,
+[data-om-label="FooterContacts"] > button {
+  border-radius: var(--radius-full, 999px) !important;
+}
+
+/* Section headings use 600; navigation and supporting labels use 400. */
+.t-label { font-weight: var(--weight-heading) !important; }
+
+/* Media and cards step down once on mobile; controls stay fully rounded. */
+@media (max-width: 780px) {
+  :root { --radius-image: 8px; --radius-card: 16px; }
+}
+button, [role="tab"] { border-radius: var(--radius-full) !important; }
+
+/* Shared section titles: highlight and semibold across the portfolio. */
+.section-title, [data-om-label] > .section-title, h2.t-label,
+.project-list-heading, .validation-heading > h2 {
+  font-family: var(--font-display) !important;
+  font-size: var(--size-sm) !important;
+  font-weight: var(--weight-heading) !important;
+  line-height: normal; letter-spacing: .1em !important;
+  text-transform: uppercase; color: var(--color-accent) !important;
+}
+
+/* The 14px step is reserved for section titles and project CTAs. */
+.section-title, [data-om-label] > .section-title, h2.t-label,
+.project-list-heading, .validation-heading > h2,
+.cta-row span, .project-list-cta {
+  font-size:var(--size-control) !important;
+  font-weight:600 !important;
+}
+
+/* Shared image placeholder: apply alpha to the background only. */
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 1376 / 770;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--color-image-placeholder);
+  border-radius: var(--radius-card);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-label);
+  text-align: center;
+  text-transform: uppercase;
+}
+@media (max-width: 780px) {
+  .image-placeholder { aspect-ratio: 376 / 306; }
+}

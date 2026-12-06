@@ -1,0 +1,11 @@
+# Netlify local state (inclui um banco local de ~27 MB)
+.netlify/
+
+# Notas, rascunhos e configurações privadas — fora do repositório público
+_internal/
+.ui-craft/
+.claude/
+design-qa.md
+
+# Sistema
+.DS_Store

@@ -1,0 +1,3 @@
+_internal/
+*.md
+deploy.sh
