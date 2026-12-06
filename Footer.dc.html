@@ -10,198 +10,21 @@
 <body>
 <x-dc>
 
-<style>
-  [data-om-label="Footer"] { min-height: 154px; border-top:0 !important; }
-  [data-om-label="FooterActions"] {
-    width: min(928px, calc(100vw - 64px)); height: 58px;
-    margin: 0 auto; padding: 7px; box-sizing: border-box;
-    flex-wrap: nowrap !important; border: 1px solid transparent;
-    border-radius:var(--radius-full, 999px); transition: background .25s, border-color .25s, opacity .2s, width .3s ease, left .3s ease, padding .3s ease, border-radius .3s ease;
-  }
-  [data-om-label="FooterActions"]:not([data-floating]) {
-    width: 100%; height: auto; margin: 0; padding: 0; border: 0;
-  }
-  [data-om-label="FooterActions"][data-floating] {
-    position: fixed; left: 50%; transform: translateX(-50%); z-index: 40;
-    background: var(--color-glass); border-color: var(--color-border);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  }
-  [data-om-label="FooterActions"][data-docked] {
-    background: transparent; border-color: transparent; backdrop-filter: none;
-  }
-  [data-om-label="FooterActions"][data-hidden] { opacity: 0; visibility: hidden; pointer-events: none; }
-  [data-om-label="FooterContacts"] { flex-shrink: 0; }
-  [data-om-label="FooterContacts"] a,
-  [data-om-label="FooterContacts"] button {
-    height: 42px; min-height:42px; box-sizing:border-box; padding: 0 24px !important; display: inline-flex;
-    align-items: center; justify-content: center; background: var(--color-background) !important;
-    line-height: 1 !important; white-space: nowrap;
-    transition: border-color .15s ease;
-  }
-  [data-om-label="FooterContacts"] a:hover,
-  [data-om-label="FooterContacts"] button:hover { border-color: var(--color-heading) !important; }
-  [data-om-label="FooterActions"] :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-  .footer-copy-status { position: absolute; bottom: calc(100% + 12px); left: 16px; padding: 6px 12px; background: var(--color-background); border-radius:var(--radius-card); }
-  @media (min-width: 781px) {
-    [data-om-label="FooterActions"][data-docked] {
-      width: var(--footer-content-width);
-      left: var(--footer-content-center);
-      padding: 0;
-      border-radius: 0;
-      border-width: 0;
-      align-items: flex-start !important;
-    }
-  }
-  @media (max-width: 780px) {
-    [data-om-label="Footer"] { min-height: 278px; padding-left: 15px !important; padding-right: 15px !important; }
-    [data-om-label="FooterActions"] { width: calc(100vw - 30px); }
-    [data-om-label="FooterActions"][data-docked] {
-      width: var(--footer-content-width); left: var(--footer-content-center);
-      height: auto; padding: 0; border: 0; border-radius: 0;
-    }
-
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] {
-      flex: 1 1 0; min-width: 0;
-    }
-    [data-om-label="FooterActions"] [data-om-label="FooterContacts"] > * {
-      flex: 1 1 0; min-width: 0; padding-inline: 8px !important;
-    }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] {
-      flex: 0 0 auto;
-    }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] > span:first-child { display: none; }
-    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) { flex-direction: column; align-items: stretch !important; gap: 32px !important; }
-    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) [data-om-label="FooterContacts"] { flex-direction: column; }
-    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) [data-om-label="FooterContacts"] > * { width: 100%; flex:0 0 42px; }
-    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) [data-om-label="FooterBackToTop"] { align-self: center; margin-left: 0 !important; }
-  }
-  @media (max-width: 350px) {
-    [data-om-label="FooterContacts"] a, [data-om-label="FooterContacts"] button { padding-inline: 16px !important; }
-  }
-  @media (prefers-reduced-motion: reduce) { [data-om-label="FooterActions"] { transition: none; } }
-
-  /* Floating navigation follows the supplied desktop/mobile reference. */
-  .footer-section-nav, .footer-contact-icon, .footer-floating-up { display: none; }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) {
-    padding: 4px 8px; border: 0; box-shadow: inset 0 0 0 1px var(--color-border);
-  }
-  [data-om-label="FooterActions"] .footer-contact-icon {
-    display: flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; flex: 0 0 40px;
-    background: var(--color-neutral); border-radius: var(--radius-full); pointer-events: none;
-  }
-  .footer-contact-icon img { display: block; width: 24px; height: 24px; }
-  .footer-floating-up { width: 24px !important; height: 24px !important; flex: 0 0 24px; }
-  [data-om-label="FooterActions"] [data-om-label="FooterContacts"] > * {
-    padding: 0 !important; gap: 8px; overflow: hidden; justify-content: space-between;
-  }
-  [data-om-label="FooterActions"] .footer-contact-label {
-    flex: 1; min-width:0; padding-left: 24px; text-align: center;
-  }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] {
-    box-sizing:border-box; width:42px; height:42px; min-width:42px; min-height:42px;
-    margin-left:0 !important; flex:0 0 42px; padding:0;
-    border: 1px solid var(--color-border) !important; justify-content: center;
-    background: var(--color-background);
-  }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] > .footer-top-label { display: none !important; }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-floating-up { display: block; }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"]:hover { border-color: var(--color-heading); }
-  @media (min-width: 781px) {
-    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] .footer-section-nav {
-      display: flex; align-items: center; gap: 4px; padding: 4px; height: 50px;
-      background: var(--color-neutral); border-radius: var(--radius-full); flex:1 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none;
-    }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] { width:min(928px, calc(100vw - 32px)); }
-    .footer-section-nav a {
-      display: inline-flex; align-items: center; justify-content: center; height: 42px;
-      padding: 0 16px; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: var(--radius-full);
-      font: 400 var(--size-sm)/1 var(--font-display); text-transform: uppercase;
-      color: var(--color-heading); text-decoration: none; white-space: nowrap;
-      transition: background .2s, border-color .15s;
-    }
-    .footer-section-nav a[aria-current="location"] { background: var(--color-background); text-decoration: underline; text-underline-offset: 4px; }
-    .footer-section-nav a:hover { border-color: var(--color-heading); }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] { margin-left: auto; }
-    [data-om-label="FooterActions"] .footer-linkedin { width: 128px; }
-    [data-om-label="FooterActions"] .footer-email { min-width: 128px; }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] .footer-email { display: none; }
-  }
-  @media (max-width: 780px) {
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) { width: calc(100vw - 16px); }
-    [data-om-label="FooterActions"] .footer-contact-label { padding-left: 24px; }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-contact-label { padding-left:4px; }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] { gap: 4px !important; }
-  }
-
-  @media (min-width: 781px) and (max-width: 1000px) {
-    [data-has-topics="true"] .footer-section-nav a { padding-inline: 12px; }
-  }
-  @media (max-width:350px) {
-    [data-om-label="FooterActions"] .footer-contact-label { padding-left:12px; }
-  }
-  @media(max-width:350px) {
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] > * { gap:4px; }
-  }
-  /* Footer spacing belongs to its section, not to the docked action row. */
-  [data-om-label="Footer"] { padding-bottom:64px !important; }
-  [data-om-label="FooterActions"]:is(:not([data-floating]),[data-docked]) { height:auto; padding-bottom:0 !important; }
-  [data-om-label="Footer"] .footer-contact-icon img,
-  [data-om-label="Footer"] .footer-top-icon img { border-radius:0 !important; object-fit:contain; }
-  [data-om-label="FooterActions"] .footer-top-button {
-    display:flex; align-items:center; gap:8px; height:42px; padding:0;
-    margin-left:auto; border:0; border-radius:0 !important;
-    background:transparent; color:var(--color-heading); cursor:pointer;
-  }
-  .footer-top-label { padding-left:24px; font:400 var(--size-sm)/1 var(--font-display); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; }
-  [data-om-label="FooterActions"] .footer-top-icon { display:flex !important; align-items:center; justify-content:center; width:40px; height:40px; flex:0 0 40px; box-sizing:border-box; border:1px solid var(--color-border); border-radius:var(--radius-full); background:var(--color-background); pointer-events:none; }
-  .footer-top-icon .footer-floating-up { display:block; }
-  [data-om-label="FooterActions"] .footer-top-button:hover .footer-top-icon { border-color:var(--color-heading); }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-top-button { border:0 !important; background:transparent; }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-top-icon { width:42px; height:42px; flex-basis:42px; }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-top-label { display:none !important; }
-  /* Floating controls retain their compact style. */
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) :is(.footer-section-nav a, .footer-contact-label, .footer-top-label, .footer-linkedin, .footer-email, .footer-top-button) {
-    font-size:12px !important;
-    font-weight:400 !important;
-  }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] > * { gap:8px; }
-  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-contact-label { padding-left:24px; }
-  @media(min-width:781px) {
-    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] { width:min(928px, calc(100vw - 64px)); }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-linkedin { width:128px; }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-email { min-width:128px; }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-section-nav { flex:1 1 auto; min-width:0; }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-section-nav a { padding-inline:24px; flex:0 1 auto; min-width:0; box-sizing:border-box; }
-    .footer-section-label { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-section-nav a:is([data-target="situacao"], [data-target="tarefa"], [data-target="acao"], [data-target="resultados"]) { flex:1 0 0; min-width:max-content; box-sizing:border-box; padding-inline:clamp(12px, 1.25vw, 16px); }
-  }
-  @media(min-width:781px) and (max-width:1000px) {
-    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-has-topics="true"] .footer-section-nav a { padding-inline:12px; }
-  }
-  @media(max-width:350px) {
-    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-contact-label { padding-left:12px; }
-  }
-</style>
-
-<footer style="padding: 96px 64px 48px; display: flex; flex-direction: column; gap: 56px; border-top: 1px solid var(--c-line); padding-top: 48px; padding-left: 32px; padding-right: 32px" data-om-label="Footer">
-  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px" data-om-label="FooterActions" data-case-navigation="{{ hasCaseNavigation }}" data-has-topics="{{ hasTopics }}">
-    <nav class="footer-section-nav" aria-label="{{ sectionNavigationLabel }}">
+<footer class="ds-footer" data-om-label="Footer">
+  <div class="ds-footer__actions" data-om-label="FooterActions" data-case-navigation="{{ hasCaseNavigation }}" data-has-topics="{{ hasTopics }}">
+    <nav class="ds-footer__nav footer-section-nav" aria-label="{{ sectionNavigationLabel }}">
       <sc-for list="{{ sectionLinks }}" as="item" hint-placeholder-count="5">
-        <a href="{{ item.href }}" data-target="{{ item.id }}" title="{{ item.label }}" onClick="{{ navigateSection }}"><span class="footer-section-label">{{ item.label }}</span></a>
+        <a class="ds-button" href="{{ item.href }}" data-target="{{ item.id }}" title="{{ item.label }}" onClick="{{ navigateSection }}">{{ item.label }}</a>
       </sc-for>
     </nav>
-    <div style="display: flex; align-items: center; gap: 8px" data-om-label="FooterContacts">
-      <a class="footer-linkedin" href="https://www.linkedin.com/in/louisevergilio/" target="_blank" rel="noopener noreferrer" onClick="{{ trackLinkedIn }}" style="text-decoration: none; color: var(--color-heading); font-family: var(--font-display); font-size:var(--size-sm); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; border: 1px solid var(--color-border); border-radius:var(--radius-full, 999px); padding: 10px 24px"><span class="footer-contact-label">LinkedIn</span><span class="footer-contact-icon" aria-hidden="true"><img src="./uploads/icones/arrow-up-right.svg" alt=""></span></a>
-      <button class="footer-email" type="button" onClick="{{ copyEmail }}" style="text-decoration: none; color: var(--color-heading); font-size:var(--size-sm); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; border: 1px solid var(--color-border); border-radius:var(--radius-full, 999px); padding: 10px 24px; background: none; cursor: pointer; font-family: var(--font-display); line-height: 1.72"><span class="footer-contact-label">E-mail</span><span class="footer-contact-icon" aria-hidden="true"><img src="./uploads/icones/copy.svg" alt=""></span></button>
+    <div class="ds-footer__contacts" data-om-label="FooterContacts">
+      <a class="ds-button footer-linkedin" href="https://www.linkedin.com/in/louisevergilio/" target="_blank" rel="noopener noreferrer" onClick="{{ trackLinkedIn }}"><span>LinkedIn</span><img src="./uploads/icones/arrow-up-right.svg" width="24" height="24" alt=""></a>
+      <button class="ds-button footer-email" type="button" onClick="{{ copyEmail }}"><span>E-mail</span><img src="./uploads/icones/copy.svg" width="24" height="24" alt=""></button>
     </div>
     <sc-if value="{{ emailCopied }}" hint-placeholder-val="{{ false }}">
-      <span class="footer-copy-status" role="status" style="font-size:var(--size-sm); font-weight: 400; color: var(--color-accent)">{{ footer.emailCopied }}</span>
+      <span class="ds-footer__status" role="status">{{ footer.emailCopied }}</span>
     </sc-if>
-    <button aria-label="{{ footer.backToTop }}" onClick="{{ backToTop }}" class="footer-top-button" data-om-label="FooterBackToTop">
-      <span class="footer-top-label">{{ footer.backToTop }}</span>
-      <span class="footer-top-icon" aria-hidden="true"><img class="footer-floating-up" src="./uploads/icones/arrow-up.svg" width="24" height="24" alt=""></span>
-    </button>
+    <button class="ds-icon-button footer-top-button" type="button" aria-label="{{ footer.backToTop }}" title="{{ footer.backToTop }}" onClick="{{ backToTop }}" data-om-label="FooterBackToTop"><img src="./uploads/icones/arrow-up.svg" width="24" height="24" alt=""></button>
   </div>
 </footer>
 
@@ -326,7 +149,7 @@ class Component extends DCLogic {
       const slotTop = footerRect.top + parseFloat(footerStyle.borderTopWidth) + parseFloat(footerStyle.paddingTop);
       const bottomGap = 8 + (parseFloat(getComputedStyle(this._safeArea).paddingBottom) || 0);
       // Keep the docking threshold stable when mobile footer controls stack.
-      const floatingTop = viewportHeight - 58 - bottomGap;
+      const floatingTop = viewportHeight - 74 - bottomGap; // Floating-bar: 64 + 4×2 + borda
       const docked = slotTop <= floatingTop;
       // Reveal after the first actual scroll, including while the hero is visible.
       const visible = window.scrollY > 0 || docked;

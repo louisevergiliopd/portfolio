@@ -13,6 +13,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./tokens.css?v=20261206-ds">
+<link rel="stylesheet" href="./components.css?v=20261206-ds">
 <link rel="stylesheet" href="./typography.css?v=20261106-placeholder">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -972,6 +973,60 @@
 
   }
 
+
+  /* ==========================================================================
+     Skin do redesign (Figma: Templates > Portfólio - CaseDetail).
+     Fica no fim para prevalecer sobre os estilos antigos desta página.
+     ========================================================================== */
+  [data-om-label="Header"].ds-header { position: fixed !important; top: 0; left: 0; right: 0; z-index: 500; height: var(--size-header) !important; padding: var(--space-8) var(--fluid-page-inset) !important; background: var(--color-bg) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none; }
+  [data-om-label="Header"].ds-header a { font: inherit; }
+  [data-om-label="Header"] .ds-header__back { justify-self: start; padding: 0 !important; }
+  [data-om-label="Header"] .ds-language { justify-self: end; gap: var(--layout-content-gap) !important; }
+  [data-om-label="Header"] .ds-language a { font: var(--font-weight-400) var(--font-size-14)/var(--font-line-20) var(--font-family-sans) !important; letter-spacing: 0 !important; }
+  [data-om-label="Header"] .ds-language a[aria-current="page"] { font-weight: var(--font-weight-800) !important; }
+  [data-om-label="Hero"].ds-hero-case { padding: var(--fluid-section-inset) var(--fluid-hero-inset) !important; }
+  .ds-hero-case .ds-hero-case__title { font-size: var(--fluid-font-display) !important; font-weight: var(--font-weight-500) !important; line-height: var(--ratio-line-display) !important; letter-spacing: var(--tracking-display-em) !important; max-width: none !important; }
+  .ds-hero-case .ds-bullets > * { font-size: var(--font-size-14); }
+
+  section[data-om-label="AberturaVisual"] { padding: 0 var(--space-24) !important; }
+  section[data-om-label="AberturaVisual"] > div { padding: 0 !important; }
+  .case-hero-media, .case-hero-media img { border-radius: var(--radius-media) !important; }
+
+  #situacao, #tarefa, #acao, #resultados { padding: var(--layout-section-inset) var(--fluid-page-inset) !important; gap: var(--space-32) !important; }
+  #situacao > div, #tarefa > div, #resultados > div { margin-top: var(--space-32) !important; max-width: 668px !important; gap: var(--space-16) !important; }
+  #acao > div { max-width: 668px; gap: var(--space-32) !important; }
+  #tarefa > div { margin-top: 0 !important; }
+  :is(#situacao, #tarefa, #acao, #resultados) p:not(.ds-text-ref) { font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
+  #acao [data-om-label="ActionItem"] { max-width: 668px !important; gap: var(--layout-content-gap) !important; }
+  #acao [data-om-label="ActionItem"] h3 { font: var(--font-weight-600) var(--font-size-14)/var(--font-line-20) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-paragraph-label) !important; }
+  .ds-text-ref { font: var(--font-weight-400) var(--font-size-12)/var(--font-line-20) var(--font-family-serif) !important; margin-top: var(--space-8) !important; }
+  .case-divider, svg[data-om-label="Divider"] { display: none !important; }
+  .result-item { border: 0 !important; padding: 0 !important; }
+
+  /* Destaques: fundo branco, Tabbar e Button do Figma */
+  .case-feature-section, [data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"] {
+    background: var(--color-surface-neutral) !important; box-shadow: 0 0 0 100vmax var(--color-surface-neutral) !important;
+    padding: var(--layout-section-inset) var(--fluid-page-inset) !important;
+  }
+  .architecture-tabbar {
+    display: inline-flex !important; gap: var(--space-4) !important; padding: var(--space-4) !important; height: auto !important;
+    background: var(--color-surface-opacity) !important; backdrop-filter: blur(8px);
+    border: var(--border-width-default) solid var(--color-border) !important; border-radius: var(--radius-full) !important;
+    max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  }
+  .architecture-tab {
+    min-height: var(--size-control-min) !important; height: auto !important; padding: var(--layout-control-padding) !important;
+    border: var(--border-width-default) solid var(--color-border) !important; border-radius: var(--radius-full) !important;
+    background: transparent !important; color: var(--color-accent) !important;
+    font: var(--font-weight-600) var(--font-size-14)/var(--font-line-24) var(--font-family-sans) !important;
+    letter-spacing: 0 !important; text-transform: none !important; text-decoration: none !important; white-space: nowrap;
+  }
+  .architecture-tab[aria-selected="true"] { background: var(--color-state-selected) !important; color: var(--color-ink) !important; }
+  .validation-panel, .standard-highlight-panel, .sitemap-panel, [role="tabpanel"] { background: transparent !important; border: var(--border-width-default) solid var(--color-border) !important; border-radius: var(--radius-media) !important; padding: var(--space-16) !important; box-sizing: border-box; }
+  .case-feature-section img, .standard-highlight-images img, .case-content-picture img { border-radius: var(--radius-media) !important; }
+
+  /* Outros projetos na página de case: Title Highlight */
+  .ds-project-list .ds-title { color: var(--color-accent); }
 </style>
 </helmet>
 
@@ -987,19 +1042,17 @@
     </div>
   </div>
 
-  <!-- Top nav -->
-  <div ref="{{ headerRef }}" inert="{{ headerInitiallyHidden }}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 32px 0; background-color: var(--color-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--c-line)" data-om-label="Header">
-    <div style="max-width:1366px; margin:0 auto; width:100%; padding:0 clamp(40px, 5vw, 60px); box-sizing:border-box; display:flex; align-items:center; justify-content:space-between;">
-      <a href="{{ homeHref }}" class="case-link case-back-link" aria-label="{{ labels.back }}" style="cursor:none; text-decoration:none; color:var(--color-heading); font-family:var(--font-display); font-size:var(--size-sm); font-weight:400;"><img src="./uploads/icones/arrow-back.svg?v=fe2d5635a2" width="16" height="16" alt="" aria-hidden="true"></a>
-      <span class="case-header-brand">LOUISE <strong>VERGILIO</strong></span>
-      <nav aria-label="{{ languageNavigationLabel }}" style="display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:var(--size-sm);letter-spacing:.08em;">
-        <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR" style="color:var(--color-heading);text-decoration:none;">PT</a>
-        <span class="case-language-divider" aria-hidden="true"></span>
-        <a href="{{ enHref }}" aria-current="{{ enCurrent }}" hreflang="en" style="color:var(--color-heading);text-decoration:none;">EN</a>
-      </nav>
-    </div>
+  <!-- Header (Type=Secondary) -->
+  <div ref="{{ headerRef }}" inert="{{ headerInitiallyHidden }}" class="ds-header ds-header--secondary case-header" data-om-label="Header">
+    <a href="{{ homeHref }}" class="ds-header__back case-back-link" aria-label="{{ labels.back }}"><img src="./uploads/icones/arrow-left.svg" width="24" height="24" alt=""></a>
+    <a class="ds-header__brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img src="./uploads/icones/brand.svg" width="153" height="24" alt="Louise Vergilio"></a>
+    <nav class="ds-language" aria-label="{{ languageNavigationLabel }}">
+      <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR">PT</a>
+      <span class="ds-language__separator" aria-hidden="true"></span>
+      <a href="{{ enHref }}" aria-current="{{ enCurrent }}" hreflang="en">EN</a>
+    </nav>
   </div>
-  <div class="case-nav-spacer" style="height:73px"></div><svg aria-hidden="true" focusable="false" width="373" height="8" viewBox="0 0 373 8" preserveAspectRatio="none" style="position: static; width: 100%; height: 1px; overflow: visible; fill: none; stroke: var(--c-line); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round" data-om-label="Divider"><path d="M 0 5 L 373 3"></path></svg>
+  <div class="case-nav-spacer" style="height:var(--size-header)"></div>
 
   <sc-if value="{{ caseNotFound }}">
   <main id="case-content" tabindex="-1" class="case-not-found" data-om-label="NotFound">
@@ -1013,10 +1066,10 @@
   <main id="case-content" tabindex="-1" style="max-width:1366px; margin:0 auto; width:100%; box-sizing:border-box;" data-om-label="ContentWidthLock">
 
   <!-- 1. HEADER -->
-  <header style="padding: 14vh clamp(40px, 5vw, 60px) 0; padding-top: 64px; padding-right: clamp(40px, 5vw, 60px); padding-bottom: 64px; padding-left: clamp(40px, 5vw, 60px)" data-om-label="Hero">
-    <sc-if value="{{ heroYear }}"><p class="case-hero-year">{{ heroYear }}</p></sc-if>
-    <h1 class="case-hero-title">{{ title }}</h1>
-    <div class="case-hero-areas"><sc-for list="{{ heroAreaItems }}" as="area"><span>{{ area }}</span></sc-for></div>
+  <header class="ds-hero-case" data-om-label="Hero">
+    <sc-if value="{{ heroYear }}"><p class="ds-hero-case__year case-hero-year">{{ heroYear }}</p></sc-if>
+    <h1 class="ds-hero-case__title case-hero-title">{{ title }}</h1>
+    <ul class="ds-bullets case-hero-areas"><sc-for list="{{ heroAreaItems }}" as="area"><li>{{ area }}</li></sc-for></ul>
   </header>
 
   <!-- 2. MÉTRICAS -->
@@ -1070,7 +1123,7 @@
 
   <!-- 3. SITUAÇÃO -->
   <section id="situacao" data-om-label="Situacao" style="padding-top: 64px; padding-right: clamp(40px, 5vw, 60px); padding-bottom: 64px; padding-left: clamp(40px, 5vw, 60px)">
-    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-accent);">{{ labels.situation }}</h2>
+    <h2 class="section-title ds-title ds-title--highlight">{{ labels.situation }}</h2>
     <div style="margin-top: var(--section-heading-gap); max-width: 680px; display: flex; flex-direction: column; gap: 16px; width: 100%; height: 100%">
       <sc-for list="{{ situacao }}" as="p" hint-placeholder-count="2" style="width: 100%; height: 100%">
         <p style="margin: 0; font-size:var(--size-body); font-weight: 400; line-height: 1.6; letter-spacing: -0.005em; width: 100%; height: 100%">{{ p }}</p>
@@ -1082,7 +1135,7 @@
 
   <!-- 4. TAREFA -->
   <section style="padding: 64px clamp(40px, 5vw, 60px); display: flex; flex-direction: column" id="tarefa" data-om-label="Tarefa">
-    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); height: 100%">{{ labels.task }}</h2>
+    <h2 class="section-title ds-title ds-title--highlight">{{ labels.task }}</h2>
     <div style="margin-top:var(--section-heading-gap); max-width:680px; display:flex; flex-direction:column; gap:16px;">
       <sc-for list="{{ tarefa }}" as="p" hint-placeholder-count="1">
         <p style="margin: 0; font-size:var(--size-body); font-weight: 400; line-height: 1.6; letter-spacing: -0.005em">{{ p }}</p>
@@ -1092,13 +1145,13 @@
 
   <!-- 5. AÇÃO -->
   <section style="padding: 64px clamp(40px, 5vw, 60px); display: flex; width: 100%; flex-direction: column; gap: 24px" id="acao" data-om-label="Acao">
-    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-accent);">{{ labels.action }}</h2>
+    <h2 class="section-title ds-title ds-title--highlight">{{ labels.action }}</h2>
     
       <sc-for list="{{ actions }}" as="a" hint-placeholder-count="5" style="width: 100%; height: 100%">
         <div id="{{ a.navigationId }}" data-om-label="ActionItem" style="display: flex; position: static; flex-direction: column; align-items: stretch; gap: 8px; max-width: 665px; width: 100%">
           <h3 style="margin: 0; font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; letter-spacing: -0.005em">{{ a.title }}</h3>
           <p style="margin: 16px 0 0 0; font-size:var(--size-body); font-weight: 400; margin-top: 0px; line-height: 1.6; letter-spacing: -0.005em">{{ a.text }}</p>
-          <sc-if value="{{ a.researchNote }}"><p class="case-research-note case-action-note">{{ a.researchNote }}</p></sc-if>
+          <sc-if value="{{ a.researchNote }}"><p class="case-research-note case-action-note ds-text-ref">{{ a.researchNote }}</p></sc-if>
         </div>
       </sc-for>
     
@@ -1127,7 +1180,7 @@
     <sc-for list="{{ standardHighlights }}" as="highlight">
       <section id="{{ highlight.id }}" class="case-section case-feature-section validation-highlight" aria-labelledby="{{ highlight.headingId }}">
         <div class="validation-heading">
-          <h2 id="{{ highlight.headingId }}" class="section-title">{{ highlight.eyebrow }}</h2>
+          <h2 id="{{ highlight.headingId }}" class="section-title ds-title ds-title--highlight">{{ highlight.eyebrow }}</h2>
           <sc-if value="{{ highlight.intro }}"><p>{{ highlight.intro }}</p></sc-if>
         </div>
         <div class="validation-tabs">
@@ -1160,7 +1213,7 @@
   <sc-if value="{{ hasJourneyHighlight }}" hint-placeholder-val="{{ false }}">
     <section id="destaque-1" class="case-section case-feature-section validation-highlight" aria-labelledby="journey-heading">
       <div class="validation-heading">
-        <h2 id="journey-heading" class="section-title">{{ journey.title }}</h2>
+        <h2 id="journey-heading" class="section-title ds-title ds-title--highlight">{{ journey.title }}</h2>
         <p>{{ journey.intro }}</p>
       </div>
       <div class="validation-tabs">
@@ -1176,7 +1229,7 @@
         <div class="validation-panel" id="journey-analysis-panel" role="tabpanel" aria-labelledby="journey-analysis-tab" tabindex="0" hidden="{{ journeyAnalysisHidden }}">
           <h3>{{ journey.analysisTitle }}</h3><p>{{ journey.analysisIntro }}</p>
           <div class="journey-points"><sc-for list="{{ journey.analysisPoints }}" as="point" hint-placeholder-count="3"><div><h4>{{ point.title }}</h4><p>{{ point.text }}</p></div></sc-for></div>
-          <sc-if value="{{ journey.analysisResearchNote }}"><aside class="case-research-note case-action-note">{{ journey.analysisResearchNote }}</aside></sc-if>
+          <sc-if value="{{ journey.analysisResearchNote }}"><aside class="case-research-note case-action-note ds-text-ref">{{ journey.analysisResearchNote }}</aside></sc-if>
           <picture class="case-content-picture"><sc-if value="{{ journey.analysisMobileImage }}"><source media="(max-width: 780px)" srcset="{{ journey.analysisMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img class="journey-image" src="{{ journey.analysisImage }}" srcset="{{ journey.analysisSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 64px), 1182px" width="{{ journey.analysisWidth }}" height="{{ journey.analysisHeight }}" alt="{{ journey.analysisAlt }}" loading="lazy"></picture>
         </div>
       </div>
@@ -1186,7 +1239,7 @@
   <sc-if value="{{ hasValidationHighlight }}" hint-placeholder-val="{{ false }}">
     <section id="destaque-1" class="case-section case-feature-section validation-highlight" aria-labelledby="validation-heading">
       <div class="validation-heading">
-        <h2 id="validation-heading" class="section-title">{{ validation.title }}</h2>
+        <h2 id="validation-heading" class="section-title ds-title ds-title--highlight">{{ validation.title }}</h2>
         <p>{{ validation.intro }}</p>
       </div>
       <div class="validation-tabs">
@@ -1231,7 +1284,7 @@
       <div style="box-sizing: border-box; display: flex; flex-direction: row; gap: 56px; position: relative;">
         <div style="font-size:var(--size-body); font-family: var(--font-display); display: flex; max-width: 942px; width: 100%; gap: 8px; flex-direction: column;" data-om-label="Left Column">
           <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--header-h, 80px) + 24px); align-self: flex-start; width: 100%" data-om-label="Info">
-            <div class="section-title" style="font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent);">{{ highlightPrimary.eyebrow }}</div>
+            <div class="section-title ds-title ds-title--highlight">{{ highlightPrimary.eyebrow }}</div>
             <sc-if value="{{ highlightPrimary.summary }}" hint-placeholder-val="{{ true }}">
             <span class="case-highlight-subtitle" style="white-space: pre-wrap; width: 100%; display: block; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; letter-spacing:-0.005em; color:var(--color-heading); line-height:1.6">{{ highlightPrimary.summary }}</span>
             </sc-if>
@@ -1355,7 +1408,7 @@
   <div style="box-sizing: border-box; padding: 0 clamp(40px, 5vw, 60px) 64px; font-size:var(--size-body); display: flex" id="destaque-2" data-om-label="highlightSectionSecondary">
     <div class="{{ highlightSecondary.contentClass }}" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 942px; width: 100%">
       <div class="case-section-heading">
-      <div class="section-title" style="font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent);">{{ highlightSecondary.eyebrow }}</div>
+      <div class="section-title ds-title ds-title--highlight">{{ highlightSecondary.eyebrow }}</div>
       <sc-if value="{{ highlightSecondary.title }}" hint-placeholder-val="{{ false }}">
         <span class="case-highlight-subtitle" style="white-space: pre-wrap; width: 100%; display: block; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; letter-spacing:-0.005em; color:var(--color-heading); line-height:1.6">{{ highlightSecondary.title }}</span>
       </sc-if>
@@ -1426,7 +1479,7 @@
         <div class="components-heading">
           <h2 id="components-heading" class="components-eyebrow section-title">{{ componentsTitle }}</h2>
           <sc-if value="{{ gallery.overviewCaption }}"><p class="case-highlight-subtitle">{{ gallery.overviewCaption }}</p></sc-if>
-          <sc-if value="{{ gallery.researchNote }}"><p class="case-research-note case-action-note">{{ gallery.researchNote }}</p></sc-if>
+          <sc-if value="{{ gallery.researchNote }}"><p class="case-research-note case-action-note ds-text-ref">{{ gallery.researchNote }}</p></sc-if>
         </div>
         <sc-if value="{{ gallery.overviewImage }}">
           <figure class="components-overview">
@@ -1473,7 +1526,7 @@
       <sc-for list="{{ imageBlocks }}" as="ib" hint-placeholder-count="1">
         <section style="display:flex; flex-direction:column; gap:16px; margin-bottom:32px" data-om-label="ImageBlock">
           <sc-if value="{{ ib.isFirst }}" hint-placeholder-val="{{ true }}">
-      <div class="section-title" style="font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-accent); margin-bottom:32px">{{ imageLabel }}</div>
+      <div class="section-title ds-title ds-title--highlight">{{ imageLabel }}</div>
           </sc-if>
           <sc-if value="{{ ib.caption }}" hint-placeholder-val="{{ false }}">
             <span class="case-image-caption" style="font-size:var(--size-sm); color:var(--color-body); line-height:1.5">{{ ib.caption }}</span>
@@ -1505,7 +1558,7 @@
   </sc-if>
 
   <section id="resultados" data-om-label="Resultados" style="padding:64px clamp(40px,5vw,60px)">
-    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:.1em; color:var(--color-accent)">{{ labels.result }}</h2>
+    <h2 class="section-title ds-title ds-title--highlight">{{ labels.result }}</h2>
     <div style="margin-top:var(--section-heading-gap); max-width:680px; display:flex; flex-direction:column; gap:16px">
       <sc-for list="{{ resultadoPara }}" as="p"><p style="margin:0; font-size:var(--size-body); line-height:1.6; letter-spacing:-.005em">{{ p }}</p></sc-for>
     </div>

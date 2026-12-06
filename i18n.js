@@ -22,6 +22,9 @@
         selectedProjects: "Projetos selecionados",
         otherProjects: "Outros projetos",
         viewProject: "Ver projeto completo",
+        cardProblem: "Problema",
+        cardNeed: "Necessidades",
+        cardSolution: "Solução",
       },
       casePage: {
         back: "Voltar",
@@ -56,6 +59,9 @@
         selectedProjects: "Selected work",
         otherProjects: "More projects",
         viewProject: "View full case study",
+        cardProblem: "Problem",
+        cardNeed: "Needs",
+        cardSolution: "Solution",
       },
       casePage: {
         back: "Back",

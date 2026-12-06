@@ -9,11 +9,8 @@ var CASES = {
   "title": "Minha XBZ",
   "cardDescription": "Redesenho de plataforma B2B para desktop e mobile, com arquitetura da informação, perfis de acesso e fluxos de catálogo, pedidos, pagamentos e retirada.",
   "subtitle": "Projeto freelance · Plataforma B2B · Desktop e mobile",
-  "cardAreas": [
-    "Arquitetura da informação",
-    "Fluxos de usuário",
-    "Design de interface"
-  ],
+  "cardAreas": ["Perfis e permissões", "Operações B2B em volume", "Design System"],
+      cardSummary: {"problem": "Plataforma B2B white label legada, orientada a tabelas, com filtros sem hierarquia e pouca orientação para a ação. Era usada por cliente PJ, usuários internos, representantes, operação XBZ e motoristas.", "need": "Mostrar a cada perfil só o que ele pode ver e fazer (preços, saldos, cadastro de usuários), agilizar quem gerencia muitos pedidos e dar segurança à retirada da mercadoria.", "solution": "Mapeei permissões por perfil e capacidade e desenhei a jornada do catálogo ao acompanhamento: estoque já na listagem, seleção múltipla e ações em massa, retirada por cenário. A base foi uma biblioteca open source adaptada, com mais de 40 componentes documentados."},
   "situacao": [
     "A Minha XBZ era uma plataforma B2B voltada a clientes recorrentes, já familiarizados com o catálogo e a forma de trabalho da XBZ. Seu papel era apoiar a rotina de pedidos, pagamentos e retirada dos produtos.",
     "A experiência precisava contemplar o acesso após aprovação do cadastro, o gerenciamento dos dados disponíveis para cada usuário e as modalidades de retirada própria, por terceiros e por transportadora.",
@@ -78,7 +75,8 @@ var CASES = {
 },
       heroMobileImage: "./uploads/imagens/agf-hero-mobile-e9f30f62dc-1125.webp",
       heroMobileSrcSet: "./uploads/imagens/agf-hero-mobile-e9f30f62dc-375.webp 375w, ./uploads/imagens/agf-hero-mobile-e9f30f62dc-750.webp 750w, ./uploads/imagens/agf-hero-mobile-e9f30f62dc-1125.webp 1125w",
-      cardAreas: ["Design de interface", "Arquitetura da informação", "Bibliotecas de componentes"],
+      cardAreas: ["Identidade visual", "Visualização de dados", "Componentes de interface"],
+      cardSummary: {"problem": "Um app de investimentos focado em dividendos precisava de uma nova experiência para pessoas com diferentes níveis de conhecimento, com dados financeiros complexos e espaço para futuros produtos.", "need": "Tornar os dados financeiros legíveis para iniciantes e experientes, aplicar uma identidade própria e manter a consistência entre os fluxos.", "solution": "Desenvolvi paleta e tipografia com o time (incluindo dark mode), desenhei gráficos e hierarquia com acesso progressivo aos detalhes de cada ativo e criei interfaces e componentes para onboarding, carteira e renda, comunidade e ativos."},
       title: "Ações Garantem o Futuro - AGF+",
       aberturaImageUrl: "./uploads/imagens/agf-hero-desktop-a388891b18-3840.webp",
       aberturaImageSrcSet: "./uploads/imagens/agf-hero-desktop-a388891b18-768.webp 768w, ./uploads/imagens/agf-hero-desktop-a388891b18-1536.webp 1536w, ./uploads/imagens/agf-hero-desktop-a388891b18-2688.webp 2688w, ./uploads/imagens/agf-hero-desktop-a388891b18-3840.webp 3840w",
@@ -201,7 +199,8 @@ var CASES = {
       "heroYear": "2026",
       "heroMobileImage": "./uploads/imagens/conar-hero-mobile-34dcecc526-1125.webp",
       "heroMobileSrcSet": "./uploads/imagens/conar-hero-mobile-34dcecc526-375.webp 375w, ./uploads/imagens/conar-hero-mobile-34dcecc526-750.webp 750w, ./uploads/imagens/conar-hero-mobile-34dcecc526-1125.webp 1125w",
-      cardAreas: ["Investigação e definição de problemas", "Arquitetura da informação", "Design de interface", "IA aplicada ao design"],
+      cardAreas: ["Definição do problema", "Arquitetura da informação", "Jornada de serviço"],
+      cardSummary: {"problem": "O pedido era só modernizar o visual de um site com conteúdo institucional, normativo, educativo e de serviço para três tipos de público. A navegação não mostrava onde cada pessoa acharia o que precisava, e a reclamação dependia de um formulário extenso.", "need": "Organizar o conteúdo pelo que cada público precisa encontrar ou fazer e orientar quem quer registrar uma reclamação.", "solution": "Propus ampliar o escopo para um redesign estrutural: arquitetura por intenção de uso, jornada de queixas com triagem, etapas e ajuda contextual, e UI com componentes reutilizáveis. A proposta foi aprovada internamente sem alterações."},
       "title": "Conselho Nacional de Autorregulamentação Publicitária - CONAR",
       "cardImage": "./uploads/imagens/conar-thumbcard-c0a684cfad-2688.webp",
       "subtitle": "Redesign de portal institucional · Regulação publicitária",
@@ -448,7 +447,8 @@ var CASES = {
   "analysisWidth": 3840,
   "analysisHeight": 1220
 },
-      cardAreas: ["Design de interface", "Design de interação", "Acompanhamento da implementação"],
+      cardAreas: ["Padrões de interação", "Fluxos complexos", "Acompanhamento da implementação"],
+      cardSummary: {"problem": "Plataforma de seguro garantia B2B com informações contratuais densas, termos técnicos e processos com muitos estados (cotação, análise, emissão, endossos).", "need": "Orientar o preenchimento, comunicar em que etapa cada processo está e manter a coerência entre funcionalidades.", "solution": "Com UX, reorganizei a cotação em etapas com ajuda contextual e desenhei os estados de acompanhamento, apólices, endossos e dashboard. Criei um padrão de ação e feedback (ações à esquerda; ajuda e status à direita) para que o usuário reconhecesse, em todas as funcionalidades, onde agir e onde consultar apoio."},
       "title": "Junto Seguros",
       "cardImage": "./uploads/imagens/juntoseguros-thumbcard-16bf833319-2688.webp",
       "subtitle": "Plataforma de seguro garantia B2B · Insurtech",
@@ -526,7 +526,8 @@ var CASES = {
       aberturaImageWidth: 3840,
       aberturaImageSrcSet: "./uploads/imagens/potence-hero-desktop-4172862229-768.webp 768w, ./uploads/imagens/potence-hero-desktop-4172862229-1536.webp 1536w, ./uploads/imagens/potence-hero-desktop-4172862229-2688.webp 2688w, ./uploads/imagens/potence-hero-desktop-4172862229-3840.webp 3840w",
       aberturaImageUrl: "./uploads/imagens/potence-hero-desktop-4172862229-3840.webp",
-      cardAreas: ["Pesquisa de mercado", "Arquitetura da informação", "Design de interface"],
+      cardAreas: ["Arquitetura da informação", "Fluxo de orçamento B2B", "Benchmark"],
+      cardSummary: {"problem": "Uma empresa de brindes corporativos que vende por orçamento não tinha e-commerce, e atende tanto compradores experientes quanto pessoas pouco familiarizadas com esse mercado.", "need": "Um catálogo fácil de navegar e um caminho claro da escolha do produto até a solicitação de orçamento ao comercial.", "solution": "A partir de benchmark competitivo e proto-personas, defini a taxonomia do catálogo, com categorias, subcategorias e navegação facetada (filtros combináveis, como material). Desenhei o fluxo de RFQ com faixas de quantidade e preço por faixa na PDP, no carrinho e no painel de orçamento, e entreguei UI e biblioteca de componentes com variantes e estados; o e-commerce foi desenvolvido."},
       title: "Potence",
       cardDescription: "E-commerce B2B de brindes corporativos: pesquisa de mercado, arquitetura da informação, solicitação de orçamento para diferentes quantidades e UI final.",
       cardImage: "./uploads/imagens/potence-thumbcard-daf66444e0-2688.webp",
@@ -681,7 +682,8 @@ var CASES = {
     }
   ]
 },
-      cardAreas: ["Design Systems", "Validação com stakeholders", "Documentação de design", "IA aplicada ao design"],
+      cardAreas: ["Design System multibrand", "Gestão de validação", "Automação de conteúdo com IA"],
+      cardSummary: {"problem": "Lançar duas novas frentes digitais, Aeroportos (17 sites) e Mobilidade, em 2 meses, sobre uma base legada no Adobe CMS, com módulos fixos e componentes amarrados aos blocos do CMS. O conteúdo vinha de outro time, e as entregas de quatro frentes dependiam de validação da CCR.", "need": "Escalar a criação de telas desktop e mobile dentro das restrições do CMS, aplicar o conteúdo sem preenchimento manual e dar rastreabilidade à validação até o go-live.", "solution": "Desenhei os 17 sites de Aeroportos e a biblioteca do time no Design System multibrand em camadas (tokens → core → times → sites), definindo com Engenharia o que adaptar e o que virar componente novo. Automatizei a aplicação de conteúdo com Gemini e Google Sheets após um piloto por tela e centralizei a validação das quatro frentes num tracker com responsável, tipo de revisão e histórico."},
       "title": "Grupo CCR (atual Motiva)",
       "cardImage": "./uploads/imagens/ccr-thumbcard-b60d829709-2688.webp",
       "aberturaImageUrl": "./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-3840.webp",

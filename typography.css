@@ -1,5 +1,5 @@
 /* Shared weight hierarchy for the home, cases and footer. */
-h1, h2, h3, h4, h5, h6,
+h1:not([class^="ds-"]), h2:not([class^="ds-"]), h3:not([class^="ds-"]), h4:not([class^="ds-"]), h5:not([class^="ds-"]), h6:not([class^="ds-"]),
 .t-display, .t-h2, .t-h3,
 .pt-title, .other-project-content > div:first-child > div:first-child {
   font-weight: var(--weight-heading) !important;
@@ -33,11 +33,11 @@ h1, h2, h3, h4, h5, h6,
 /* Section headings use 600; navigation and supporting labels use 400. */
 .t-label { font-weight: var(--weight-heading) !important; }
 
-button, [role="tab"] { border-radius: var(--radius-full) !important; }
+button:not([class*="ds-"]), [role="tab"]:not([class*="ds-"]) { border-radius: var(--radius-full) !important; }
 
 /* Shared section titles: highlight and semibold across the portfolio. */
 .section-title, [data-om-label] > .section-title, h2.t-label,
-.project-list-heading, .validation-heading > h2 {
+.validation-heading > h2 {
   font-family: var(--font-display) !important;
   font-size: var(--size-sm) !important;
   font-weight: var(--weight-heading) !important;
@@ -47,7 +47,7 @@ button, [role="tab"] { border-radius: var(--radius-full) !important; }
 
 /* The 14px step is reserved for section titles and project CTAs. */
 .section-title, [data-om-label] > .section-title, h2.t-label,
-.project-list-heading, .validation-heading > h2,
+.validation-heading > h2,
 .cta-row span, .project-list-cta {
   font-size:var(--size-control) !important;
   font-weight:600 !important;
