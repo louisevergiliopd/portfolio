@@ -9,11 +9,8 @@
   "title": "Minha XBZ",
   "cardDescription": "B2B platform redesign for desktop and mobile, covering information architecture, access profiles, and catalog, order, payment and pickup flows.",
   "subtitle": "Freelance project · B2B platform · Desktop and mobile",
-  "cardAreas": [
-    "Information architecture",
-    "User flows",
-    "Interface design"
-  ],
+  "cardAreas": ["Profiles and permissions", "High-volume B2B operations", "Design System"],
+      cardSummary: {"problem": "A legacy white-label B2B platform, table-driven, with unprioritized filters and little guidance toward action. It was used by business clients, internal users, sales reps, XBZ operations and drivers.", "need": "Show each profile only what it can see and do (prices, balances, user registration), speed up people who manage many orders and make product pickup safe.", "solution": "I mapped permissions by profile and capability and designed the journey from catalog to tracking: stock shown in the listing, multi-select and bulk actions, pickup by scenario. The base was an adapted open-source library with more than 40 documented components."},
   "situacao": [
     "Minha XBZ was a B2B platform for returning customers already familiar with the catalog and the way XBZ operated. Its role was to support orders, payments and product pickup.",
     "The experience needed to account for access after registration approval, management of the data available to each user, and pickup by customers, third parties or carriers.",
@@ -86,7 +83,8 @@
       resultList: ["Developed the color palette and typography together with the team and applied the visual identity across the interfaces.", "Designed the visual presentation of financial data, including information hierarchy and progressive access to details, informed by discussions with UX.", "Designed interfaces and reusable components for the app’s journeys, with shared decisions and reviews across the team’s flows."],
       subtitle: "Investment app redesign · Fintech",
       cardDescription: "UI and visual identity for the AGF+ investment app, with interfaces for onboarding, portfolio and income tracking, community, and asset research.",
-      cardAreas: ["Interface design", "Information architecture", "Component libraries"],
+      cardAreas: ["Visual identity", "Data visualization", "Interface components"],
+      cardSummary: {"problem": "A dividend-focused investment app needed a new experience for people with different levels of knowledge, with complex financial data and room for future products.", "need": "Make financial data readable for beginners and experienced investors, apply a distinct identity and keep flows consistent.", "solution": "I developed the palette and typography with the team (including dark mode), designed charts and a hierarchy with progressive access to each asset's details, and created interfaces and components for onboarding, portfolio and income, community and assets."},
       metrics: [],
       situacao: [
         "AGF (Ações Garantem o Futuro) is an investment app based on Luiz Barsi Filho’s methodology, helping individual investors build passive income through dividend-paying stocks.",
@@ -200,7 +198,8 @@
       aberturaImageWidth: 3840,
       aberturaImageSrcSet: "./uploads/imagens/conar-hero-desktop-6a79e54424-768.webp 768w, ./uploads/imagens/conar-hero-desktop-6a79e54424-1536.webp 1536w, ./uploads/imagens/conar-hero-desktop-6a79e54424-2688.webp 2688w, ./uploads/imagens/conar-hero-desktop-6a79e54424-3840.webp 3840w",
       aberturaImageUrl: "./uploads/imagens/conar-hero-desktop-6a79e54424-3840.webp",
-      cardAreas: ["Research and problem definition", "Information architecture", "Interface design", "AI applied to design"],
+      cardAreas: ["Problem definition", "Information architecture", "Service journey"],
+      cardSummary: {"problem": "The request was only to modernize the look of a site with institutional, regulatory, educational and service content for three audiences. Navigation didn't show where each person would find what they needed, and filing a complaint depended on a long form.", "need": "Organize content by what each audience needs to find or do, and guide people who want to file a complaint.", "solution": "I proposed widening the scope to a structural redesign: architecture by user intent, a complaint journey with triage, steps and contextual help, and UI built on reusable components. The proposal was approved internally without changes."},
       "title": "Conselho Nacional de Autorregulamentação Publicitária - CONAR",
       "cardImage": "./uploads/imagens/conar-thumbcard-c0a684cfad-2688.webp",
       "subtitle": "Institutional portal redesign · Advertising self-regulation",
@@ -450,7 +449,8 @@
 },
       "subtitle": "B2B surety insurance platform · Insurtech",
       "cardDescription": "A B2B surety insurance platform redesign: interfaces and joint UX decisions for quotes, policies and endorsements, followed by implementation work requested by the client.",
-      cardAreas: ["Interface design", "Interaction design", "Implementation follow-up"],
+      cardAreas: ["Interaction patterns", "Complex flows", "Implementation follow-up"],
+      cardSummary: {"problem": "A B2B surety insurance platform with dense contract information, technical terms and processes with many states (quote, analysis, issuance, endorsements).", "need": "Guide form filling, show which stage each process is in and keep features consistent with each other.", "solution": "Together with UX, I reorganized the quote into steps with contextual help and designed the tracking, policy, endorsement and dashboard states. I created an action and feedback pattern (actions on the left; help and status on the right) so users could recognize, across every feature, where to act and where to find support."},
       tags: "Interface design · Interaction design · Implementation follow-up",
       "situacao": [
         "Junto Seguros specialises in B2B surety insurance. Its platform serves professionals who request quotes, track reviews, manage policies and request endorsements, working with contractual information and technical terminology.",
@@ -523,7 +523,8 @@
       aberturaImageUrl: "./uploads/imagens/potence-hero-desktop-4172862229-3840.webp",
       subtitle: "B2B corporate gifts e-commerce · Independent project",
       cardDescription: "B2B corporate gifts e-commerce, independently designed from market research and information architecture through the quote request flow and final UI delivery.",
-      cardAreas: ["Market research", "Information architecture", "Interface design"],
+      cardAreas: ["Information architecture", "B2B quote flow", "Benchmark"],
+      cardSummary: {"problem": "A corporate gifts company that sells by quote had no e-commerce, and serves both experienced buyers and people unfamiliar with this market.", "need": "A catalog that is easy to browse and a clear path from choosing a product to requesting a quote from sales.", "solution": "Starting from a competitive benchmark and proto-personas, I defined the catalog taxonomy, with categories, subcategories and faceted navigation (combinable filters, such as material). I designed the RFQ flow with quantity tiers and tiered pricing on the PDP, in the cart and in the quote panel, and delivered UI and a component library with variants and states; the e-commerce was built."},
       tags: "Market research · Information architecture · Interface design",
       situacao: [
   "Potence needed a B2B corporate gifts e-commerce site to present its catalog, let buyers select customization options, and submit quote requests to sales. The experience needed to serve both experienced corporate gift buyers and people less familiar with this purchasing process.",
@@ -673,7 +674,8 @@
     }
   ]
 },
-      cardAreas: ["Design Systems", "Stakeholder validation", "Design documentation", "AI applied to design"],
+      cardAreas: ["Multibrand Design System", "Validation management", "AI content automation"],
+      cardSummary: {"problem": "Launch two new digital fronts, Airports (17 sites) and Mobility, in 2 months, on a legacy Adobe CMS base with fixed modules and components tied to CMS blocks. Content came from another team, and deliveries across four fronts depended on CCR's validation.", "need": "Scale the creation of desktop and mobile screens within the CMS constraints, apply content without manual entry and make validation traceable until go-live.", "solution": "I designed the 17 Airports sites and the team library in the layered multibrand Design System (tokens → core → teams → sites), defining with Engineering what to adapt and what to turn into new components. I automated content application with Gemini and Google Sheets after a per-screen pilot, and centralized validation for the four fronts in a tracker with owner, review type and history."},
       "title": "CCR Group (now Motiva)",
       "cardImage": "./uploads/imagens/ccr-thumbcard-b60d829709-2688.webp",
       "aberturaImageUrl": "./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-3840.webp",

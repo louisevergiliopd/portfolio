@@ -20,6 +20,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./tokens.css?v=20261206-ds">
+<link rel="stylesheet" href="./components.css?v=20261206-ds">
 <link rel="stylesheet" href="./typography.css?v=20261106-placeholder">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -373,25 +374,24 @@
 
 <div class="home-portfolio" ref="{{ rootRef }}" style="background:var(--color-background); color:var(--color-heading); font-family:var(--font-text); -webkit-font-smoothing:antialiased;" data-om-label="Main">
 
-  <!-- ░░ MASTHEAD ░░ -->
-  <header class="masthead" data-om-label="Hero" style="display:flex;align-items:center;justify-content:space-between">
-    <p class="t-label home-header-brand">Louise <strong>Vergilio</strong></p>
-    <nav class="language-switch" aria-label="Language">
+  <!-- Header (Type=Primary) -->
+  <header class="ds-header" data-om-label="Hero">
+    <a class="ds-header__brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img src="./uploads/icones/brand.svg" width="153" height="24" alt="Louise Vergilio"></a>
+    <nav class="ds-language" aria-label="Language">
       <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR">PT</a>
-      <span class="language-switch__separator" aria-hidden="true">|</span>
+      <span class="ds-language__separator" aria-hidden="true"></span>
       <a href="{{ enHref }}" aria-current="{{ enCurrent }}" hreflang="en">EN</a>
     </nav>
   </header>
 
-  <!-- ░░ SEÇÃO 01 — HERO ░░ -->
-  <div class="shell" style="display: flex; flex-direction: column; margin-left: 0px; margin-right: 0px; margin-bottom: 0px">
-  <section class="hero" style="display: flex; flex-direction: column; padding-top: 56px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; gap: 16px">
-    <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; max-width: 950px"><p class="t-kicker" style="margin-bottom: 0px">{{ home.location }}</p><h1 class="t-display" style="max-width: none">{{ home.headline }}</h1></div>
-    
-    <p class="t-lead" style="max-width: 950px">{{ home.intro }}</p>
+  <!-- Hero-principal -->
+  <section class="ds-hero" data-om-label="HeroPrincipal">
+    <div class="ds-hero__heading">
+      <p class="ds-hero__overline">{{ home.location }}</p>
+      <h1 class="ds-hero__title">{{ home.headline }}</h1>
+    </div>
+    <div class="ds-text-block"><p class="ds-text-block__text">{{ home.intro }}</p></div>
   </section>
-
-  </div>
 
   <!-- ░░ SEÇÃO 02 — PROVA SOCIAL ░░ -->
   <section class="proof" aria-label="{{ home.brands }}" data-om-label="ProvaSocial">
@@ -441,26 +441,37 @@
     </div>
   </section>
 
-  <!-- PRIMÁRIOS: featured cards, text + image side by side -->
-  <section style="padding: 0 clamp(40px, 5vw, 60px) 40px; display: flex; flex-direction: column; gap: 16px; padding-right: 0px; padding-left: 0px" data-om-label="Projetos principais">
-    <h2 class="t-label home-projects-title" style="padding-left: 32px; margin: 0;">{{ home.selectedProjects }}</h2>
-    <div class="primary-grid" style="box-sizing: border-box; display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px; column-gap: 32px; row-gap: 56px" data-om-label="Grid" ref="{{ primaryGridRef }}"><sc-for list="{{ primary }}" as="p" hint-placeholder-count="4">
-      
-        <a href="{{ p.href }}" style="text-decoration: none; color: inherit" data-om-label="Card-Link">
-        <div class="primary-text" style="padding: 40px; display: flex; flex-direction: column; gap: 24px; border-radius:var(--radius-card); position: static; width: 100%; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; height: 100%" data-om-label="Card-Information">
-          <div class="project-cover {{ p.placeholderClass }}" style="width:100%; aspect-ratio:16/9; background:var(--color-image-placeholder); border-radius:var(--radius-surface, 16px); overflow:hidden; display:flex; align-items:center; justify-content:center;">
-            <sc-if value="{{ p.coverIsImage }}" hint-placeholder-val="false" style="display: flex; width: 100%; height: 100%">
-              <img src="{{ p.coverImage }}" srcset="{{ p.coverSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:900px) calc(100vw - 64px), calc((100vw - 96px) / 2)" style="width:100%; height:100%; object-fit:contain; display:block" alt="{{ p.title }}">
-            </sc-if>
-            <sc-if value="{{ p.noCover }}" hint-placeholder-val="true">
-              <span style="font-size:var(--size-sm); font-weight:400; text-align:center; color:var(--color-body);">{{ p.title }}</span>
-            </sc-if>
-          </div>
-          <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding-left: 0px; padding-right: 0px"><h3 class="pt-title" style="margin: 0; font-family: var(--font-display); font-size:var(--size-body); font-weight: 600; letter-spacing: -0.01em; color: var(--color-heading); width: 100%">{{ p.title }}</h3><p class="card-design-areas" style="margin:4px 0 8px; font-family:var(--font-display); font-size:var(--size-sm); line-height:1.6; color:var(--color-accent); white-space:normal; overflow-wrap:anywhere; max-width:100%">{{ p.areasText }}</p><p class="pt-desc" style="margin: 12px 0 0 0; font-size:var(--size-body); font-weight: 400; line-height: 1.6; letter-spacing: -0.005em; margin-top: 0px; width: 100%; text-align: left; display: block; overflow-wrap: anywhere">{{ p.desc }}</p></div><div class="cta-row" style="margin-top: 8px; display: flex; flex-direction: row; align-items: center; gap: 6px"><span style="font-size:var(--size-sm); font-family: var(--font-display); font-weight: 400; color: var(--color-accent)">{{ home.viewProject }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+  <!-- Projetos selecionados: Card-case -->
+  <section data-om-label="Projetos principais">
+    <div class="ds-title-row"><h2 class="ds-title">{{ home.selectedProjects }}</h2></div>
+    <div class="ds-case-list" data-om-label="Grid" ref="{{ primaryGridRef }}"><sc-for list="{{ primary }}" as="p" hint-placeholder-count="4">
+      <article class="ds-case-card" data-om-label="Card-case">
+        <div class="ds-case-card__media">
+          <a href="{{ p.href }}" tabindex="-1" aria-hidden="true">
+            <sc-if value="{{ p.coverIsImage }}" hint-placeholder-val="false"><img src="{{ p.coverImage }}" srcset="{{ p.coverSrcSet }}" sizes="(max-width:900px) 100vw, 45vw" loading="lazy" alt=""></sc-if>
+            <sc-if value="{{ p.noCover }}" hint-placeholder-val="true"><span class="ds-case-card__placeholder"></span></sc-if>
+          </a>
         </div>
-        </a>
-        
-      
+        <div class="ds-case-card__info">
+          <div class="ds-case-card__header">
+            <h3 class="ds-case-card__title"><a href="{{ p.href }}">{{ p.title }}</a></h3>
+            <ul class="ds-bullets"><sc-for list="{{ p.areas }}" as="a"><li>{{ a }}</li></sc-for></ul>
+          </div>
+          <div class="ds-case-card__cta"><a class="ds-button" href="{{ p.href }}"><span>{{ home.viewProject }}</span><img src="./uploads/icones/arrow-right.svg" width="24" height="24" alt=""></a></div>
+          <sc-if value="{{ p.summary }}">
+            <div class="ds-case-card__desc">
+              <div class="ds-text-block"><h4 class="ds-text-block__title">{{ home.cardProblem }}</h4><p class="ds-text-block__text">{{ p.summary.problem }}</p></div>
+              <div class="ds-text-block"><h4 class="ds-text-block__title">{{ home.cardNeed }}</h4><p class="ds-text-block__text">{{ p.summary.need }}</p></div>
+              <div class="ds-text-block"><h4 class="ds-text-block__title">{{ home.cardSolution }}</h4><p class="ds-text-block__text">{{ p.summary.solution }}</p></div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="ds-case-bar" aria-hidden="true">
+          <span class="ds-case-bar__year">{{ p.year }}</span>
+          <span class="ds-case-bar__brand">Louise<strong>Vergilio</strong></span>
+          <span class="ds-case-bar__number">{{ p.number }}</span>
+        </div>
+      </article>
     </sc-for></div>
   </section>
 
@@ -520,6 +531,7 @@ class Component extends DCLogic {
       emailCopied: this.state.emailCopied,
       home: i18n.messages.home,
       otherProjectCta: i18n.messages.casePage.viewProject,
+      homeHref: i18n.language === "en" ? "/en/" : "/",
       ptHref: i18n.languageHref("pt"),
       enHref: i18n.languageHref("en"),
       ptCurrent: i18n.language === "pt" ? "page" : undefined,
@@ -531,12 +543,14 @@ class Component extends DCLogic {
         { title: "AGF+", href: "Case.dc.html?case=agf", slug: "agf", desc: "Identidade visual e interfaces para o app de investimentos AGF+, com organização progressiva das informações financeiras e jornadas de onboarding, carteira e comunidade.", areas: ["Design de interface", "Arquitetura da informação", "Bibliotecas de componentes"] },
         { title: "Potence", href: "Case.dc.html?case=potence", slug: "potence", desc: "E-commerce B2B de brindes corporativos, da pesquisa de mercado à arquitetura da informação, solicitação de orçamento e entrega de UI.", areas: ["Pesquisa de mercado", "Arquitetura da informação", "Design de interface"] },
         { title: "Minha XBZ", slug: "minhaxbz", areas: [], desc: "" },
-      ]).map((p) => {
+      ]).map((p, index) => {
         const cd = window.CASES_DATA;
         const c = cd && cd.CASES[p.slug];
         const res = window.__resources || {};
-        const cover = (c && c.cardImage) || res["card-" + p.slug] || "";
-        return { ...p, title: (c && c.title) || p.title, href: i18n.caseHref(p.slug), desc: (c && c.cardDescription) || p.desc, areas: (c && c.cardAreas) || p.areas, areasText: ((c && c.cardAreas) || p.areas).join(" · "), coverImage: cover, coverSrcSet: (c && c.cardImageSrcSet) || undefined, coverIsVideo: false, coverIsImage: !!cover, hasCover: !!cover, noCover: !cover, placeholderClass: !cover ? "image-placeholder" : "" };
+        // Imagem do card = imagem principal do case (abertura); sem ela, a capa antiga.
+        const cover = (c && (c.aberturaImageUrl || c.cardImage)) || res["card-" + p.slug] || "";
+        const coverSrcSet = c && (c.aberturaImageUrl ? c.aberturaImageSrcSet : c.cardImageSrcSet);
+        return { ...p, title: (c && c.title) || p.title, href: i18n.caseHref(p.slug), desc: (c && c.cardDescription) || p.desc, areas: (c && c.cardAreas) || p.areas, areasText: ((c && c.cardAreas) || p.areas).join(" · "), coverImage: cover, coverSrcSet: coverSrcSet || undefined, summary: (c && c.cardSummary) || null, year: (c && c.heroYear) || "", number: String(index + 1).padStart(2, "0"), coverIsVideo: false, coverIsImage: !!cover, hasCover: !!cover, noCover: !cover, placeholderClass: !cover ? "image-placeholder" : "" };
       }),
       secondary: (this.props.secondary ?? [
         { title: "Bauducco", area: "Arquitetura da informação · Design de interface · Design QA", href: "Case.dc.html?case=bauducco", desc: "Consolidação da experiência digital do e-commerce Bauducco em VTEX, com foco em consistência, responsividade e QA." },
