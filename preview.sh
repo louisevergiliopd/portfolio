@@ -1,6 +1,7 @@
 #!/bin/sh
 # Publica uma PRÉVIA do portfólio no Netlify, sem tocar no site no ar.
-# Gera um link próprio (draft URL) para revisar antes de publicar de verdade.
+# O link é fixo (https://redesign--<site>.netlify.app) e mostra o que estava
+# na pasta no momento em que o script rodou: rode de novo após cada mudança.
 # Mesmo filtro de arquivos do deploy.sh, mas SEM --prod.
 set -e
 cd "$(dirname "$0")"
@@ -13,5 +14,5 @@ rsync -a \
   --exclude 'uploads/splashscreen-photo-*.png' \
   --exclude 'uploads/placeholderimage-*.png' \
   ./ "$out/"
-npx -y netlify-cli deploy --dir "$out" --message "Prévia $(git branch --show-current) $(date +%Y-%m-%d)"
+npx -y netlify-cli deploy --alias redesign --dir "$out" --message "Prévia $(git branch --show-current) $(date +%Y-%m-%d)"
 rm -rf "$out"
