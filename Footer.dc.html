@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.protocol!=="file:"){var base=document.createElement("base");base.href="/";document.head.appendChild(base)}</script>
+<script src="./i18n.js"></script>
+<script src="./support.js?v=20261030-footer-refresh"></script>
+</head>
+<body>
+<x-dc>
+
+<style>
+  [data-om-label="Footer"] { min-height: 154px; border-top:0 !important; }
+  [data-om-label="FooterActions"] {
+    width: min(928px, calc(100vw - 64px)); height: 58px;
+    margin: 0 auto; padding: 7px; box-sizing: border-box;
+    flex-wrap: nowrap !important; border: 1px solid transparent;
+    border-radius:var(--radius-full, 999px); transition: background .25s, border-color .25s, opacity .2s, width .3s ease, left .3s ease, padding .3s ease, border-radius .3s ease;
+  }
+  [data-om-label="FooterActions"]:not([data-floating]) {
+    width: 100%; height: auto; margin: 0; padding: 0; border: 0;
+  }
+  [data-om-label="FooterActions"][data-floating] {
+    position: fixed; left: 50%; transform: translateX(-50%); z-index: 40;
+    background: var(--color-glass); border-color: var(--color-border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  [data-om-label="FooterActions"][data-docked] {
+    background: transparent; border-color: transparent; backdrop-filter: none;
+  }
+  [data-om-label="FooterActions"][data-hidden] { opacity: 0; visibility: hidden; pointer-events: none; }
+  [data-om-label="FooterContacts"] { flex-shrink: 0; }
+  [data-om-label="FooterContacts"] a,
+  [data-om-label="FooterContacts"] button {
+    height: 42px; min-height:42px; box-sizing:border-box; padding: 0 24px !important; display: inline-flex;
+    align-items: center; justify-content: center; background: var(--color-background) !important;
+    line-height: 1 !important; white-space: nowrap;
+    transition: border-color .15s ease;
+  }
+  [data-om-label="FooterContacts"] a:hover,
+  [data-om-label="FooterContacts"] button:hover { border-color: var(--color-heading) !important; }
+  [data-om-label="FooterActions"] :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .footer-copy-status { position: absolute; bottom: calc(100% + 12px); left: 16px; padding: 6px 12px; background: var(--color-background); border-radius:var(--radius-card); }
+  @media (min-width: 781px) {
+    [data-om-label="FooterActions"][data-docked] {
+      width: var(--footer-content-width);
+      left: var(--footer-content-center);
+      padding: 0;
+      border-radius: 0;
+      border-width: 0;
+      align-items: flex-start !important;
+    }
+  }
+  @media (max-width: 780px) {
+    [data-om-label="Footer"] { min-height: 278px; padding-left: 15px !important; padding-right: 15px !important; }
+    [data-om-label="FooterActions"] { width: calc(100vw - 30px); }
+    [data-om-label="FooterActions"][data-docked] {
+      width: var(--footer-content-width); left: var(--footer-content-center);
+      height: auto; padding: 0; border: 0; border-radius: 0;
+    }
+
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] {
+      flex: 1 1 0; min-width: 0;
+    }
+    [data-om-label="FooterActions"] [data-om-label="FooterContacts"] > * {
+      flex: 1 1 0; min-width: 0; padding-inline: 8px !important;
+    }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] {
+      flex: 0 0 auto;
+    }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] > span:first-child { display: none; }
+    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) { flex-direction: column; align-items: stretch !important; gap: 32px !important; }
+    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) [data-om-label="FooterContacts"] { flex-direction: column; }
+    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) [data-om-label="FooterContacts"] > * { width: 100%; flex:0 0 42px; }
+    [data-om-label="FooterActions"]:is(:not([data-floating]), [data-docked]) [data-om-label="FooterBackToTop"] { align-self: center; margin-left: 0 !important; }
+  }
+  @media (max-width: 350px) {
+    [data-om-label="FooterContacts"] a, [data-om-label="FooterContacts"] button { padding-inline: 16px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { [data-om-label="FooterActions"] { transition: none; } }
+
+  /* Floating navigation follows the supplied desktop/mobile reference. */
+  .footer-section-nav, .footer-contact-icon, .footer-floating-up { display: none; }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) {
+    padding: 4px 8px; border: 0; box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  [data-om-label="FooterActions"] .footer-contact-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; flex: 0 0 40px;
+    background: var(--color-neutral); border-radius: var(--radius-full); pointer-events: none;
+  }
+  .footer-contact-icon img { display: block; width: 24px; height: 24px; }
+  .footer-floating-up { width: 24px !important; height: 24px !important; flex: 0 0 24px; }
+  [data-om-label="FooterActions"] [data-om-label="FooterContacts"] > * {
+    padding: 0 !important; gap: 8px; overflow: hidden; justify-content: space-between;
+  }
+  [data-om-label="FooterActions"] .footer-contact-label {
+    flex: 1; min-width:0; padding-left: 24px; text-align: center;
+  }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] {
+    box-sizing:border-box; width:42px; height:42px; min-width:42px; min-height:42px;
+    margin-left:0 !important; flex:0 0 42px; padding:0;
+    border: 1px solid var(--color-border) !important; justify-content: center;
+    background: var(--color-background);
+  }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"] > .footer-top-label { display: none !important; }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-floating-up { display: block; }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterBackToTop"]:hover { border-color: var(--color-heading); }
+  @media (min-width: 781px) {
+    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] .footer-section-nav {
+      display: flex; align-items: center; gap: 4px; padding: 4px; height: 50px;
+      background: var(--color-neutral); border-radius: var(--radius-full); flex:1 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none;
+    }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] { width:min(928px, calc(100vw - 32px)); }
+    .footer-section-nav a {
+      display: inline-flex; align-items: center; justify-content: center; height: 42px;
+      padding: 0 16px; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: var(--radius-full);
+      font: 400 var(--size-sm)/1 var(--font-display); text-transform: uppercase;
+      color: var(--color-heading); text-decoration: none; white-space: nowrap;
+      transition: background .2s, border-color .15s;
+    }
+    .footer-section-nav a[aria-current="location"] { background: var(--color-background); text-decoration: underline; text-underline-offset: 4px; }
+    .footer-section-nav a:hover { border-color: var(--color-heading); }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] { margin-left: auto; }
+    [data-om-label="FooterActions"] .footer-linkedin { width: 128px; }
+    [data-om-label="FooterActions"] .footer-email { min-width: 128px; }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] .footer-email { display: none; }
+  }
+  @media (max-width: 780px) {
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) { width: calc(100vw - 16px); }
+    [data-om-label="FooterActions"] .footer-contact-label { padding-left: 24px; }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-contact-label { padding-left:4px; }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] { gap: 4px !important; }
+  }
+
+  @media (min-width: 781px) and (max-width: 1000px) {
+    [data-has-topics="true"] .footer-section-nav a { padding-inline: 12px; }
+  }
+  @media (max-width:350px) {
+    [data-om-label="FooterActions"] .footer-contact-label { padding-left:12px; }
+  }
+  @media(max-width:350px) {
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] > * { gap:4px; }
+  }
+  /* Footer spacing belongs to its section, not to the docked action row. */
+  [data-om-label="Footer"] { padding-bottom:64px !important; }
+  [data-om-label="FooterActions"]:is(:not([data-floating]),[data-docked]) { height:auto; padding-bottom:0 !important; }
+  [data-om-label="Footer"] .footer-contact-icon img,
+  [data-om-label="Footer"] .footer-top-icon img { border-radius:0 !important; object-fit:contain; }
+  [data-om-label="FooterActions"] .footer-top-button {
+    display:flex; align-items:center; gap:8px; height:42px; padding:0;
+    margin-left:auto; border:0; border-radius:0 !important;
+    background:transparent; color:var(--color-heading); cursor:pointer;
+  }
+  .footer-top-label { padding-left:24px; font:400 var(--size-sm)/1 var(--font-display); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; }
+  [data-om-label="FooterActions"] .footer-top-icon { display:flex !important; align-items:center; justify-content:center; width:40px; height:40px; flex:0 0 40px; box-sizing:border-box; border:1px solid var(--color-border); border-radius:var(--radius-full); background:var(--color-background); pointer-events:none; }
+  .footer-top-icon .footer-floating-up { display:block; }
+  [data-om-label="FooterActions"] .footer-top-button:hover .footer-top-icon { border-color:var(--color-heading); }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-top-button { border:0 !important; background:transparent; }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-top-icon { width:42px; height:42px; flex-basis:42px; }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-top-label { display:none !important; }
+  /* Floating controls retain their compact style. */
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) :is(.footer-section-nav a, .footer-contact-label, .footer-top-label, .footer-linkedin, .footer-email, .footer-top-button) {
+    font-size:12px !important;
+    font-weight:400 !important;
+  }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) [data-om-label="FooterContacts"] > * { gap:8px; }
+  [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-contact-label { padding-left:24px; }
+  @media(min-width:781px) {
+    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-case-navigation="true"] { width:min(928px, calc(100vw - 64px)); }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-linkedin { width:128px; }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-email { min-width:128px; }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-section-nav { flex:1 1 auto; min-width:0; }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-section-nav a { padding-inline:24px; flex:0 1 auto; min-width:0; box-sizing:border-box; }
+    .footer-section-label { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-section-nav a:is([data-target="situacao"], [data-target="tarefa"], [data-target="acao"], [data-target="resultados"]) { flex:1 0 0; min-width:max-content; box-sizing:border-box; padding-inline:clamp(12px, 1.25vw, 16px); }
+  }
+  @media(min-width:781px) and (max-width:1000px) {
+    [data-om-label="FooterActions"][data-floating]:not([data-docked])[data-has-topics="true"] .footer-section-nav a { padding-inline:12px; }
+  }
+  @media(max-width:350px) {
+    [data-om-label="FooterActions"][data-floating]:not([data-docked]) .footer-contact-label { padding-left:12px; }
+  }
+</style>
+
+<footer style="padding: 96px 64px 48px; display: flex; flex-direction: column; gap: 56px; border-top: 1px solid var(--c-line); padding-top: 48px; padding-left: 32px; padding-right: 32px" data-om-label="Footer">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px" data-om-label="FooterActions" data-case-navigation="{{ hasCaseNavigation }}" data-has-topics="{{ hasTopics }}">
+    <nav class="footer-section-nav" aria-label="{{ sectionNavigationLabel }}">
+      <sc-for list="{{ sectionLinks }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" data-target="{{ item.id }}" title="{{ item.label }}" onClick="{{ navigateSection }}"><span class="footer-section-label">{{ item.label }}</span></a>
+      </sc-for>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px" data-om-label="FooterContacts">
+      <a class="footer-linkedin" href="https://www.linkedin.com/in/louisevergilio/" target="_blank" rel="noopener noreferrer" onClick="{{ trackLinkedIn }}" style="text-decoration: none; color: var(--color-heading); font-family: var(--font-display); font-size:var(--size-sm); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; border: 1px solid var(--color-border); border-radius:var(--radius-full, 999px); padding: 10px 24px"><span class="footer-contact-label">LinkedIn</span><span class="footer-contact-icon" aria-hidden="true"><img src="./uploads/icones/arrow-up-right.svg" alt=""></span></a>
+      <button class="footer-email" type="button" onClick="{{ copyEmail }}" style="text-decoration: none; color: var(--color-heading); font-size:var(--size-sm); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; border: 1px solid var(--color-border); border-radius:var(--radius-full, 999px); padding: 10px 24px; background: none; cursor: pointer; font-family: var(--font-display); line-height: 1.72"><span class="footer-contact-label">E-mail</span><span class="footer-contact-icon" aria-hidden="true"><img src="./uploads/icones/copy.svg" alt=""></span></button>
+    </div>
+    <sc-if value="{{ emailCopied }}" hint-placeholder-val="{{ false }}">
+      <span class="footer-copy-status" role="status" style="font-size:var(--size-sm); font-weight: 400; color: var(--color-accent)">{{ footer.emailCopied }}</span>
+    </sc-if>
+    <button aria-label="{{ footer.backToTop }}" onClick="{{ backToTop }}" class="footer-top-button" data-om-label="FooterBackToTop">
+      <span class="footer-top-label">{{ footer.backToTop }}</span>
+      <span class="footer-top-icon" aria-hidden="true"><img class="footer-floating-up" src="./uploads/icones/arrow-up.svg" width="24" height="24" alt=""></span>
+    </button>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;260&quot;},&quot;sections&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Array&lt;{ id: string; label: string }&gt;&quot;},&quot;caseNavigation&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;floating&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;backToTop&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { emailCopied: false };
+    this.navigateSection = (event) => {
+      const link = event.currentTarget;
+      const section = document.getElementById(link.dataset.target);
+      if (!section) return;
+      event.preventDefault();
+      const header = document.querySelector('[data-om-label="Header"]');
+      const offset = (header ? header.getBoundingClientRect().height : 0) + 24;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, window.scrollY + section.getBoundingClientRect().top - offset), behavior: reduced ? 'auto' : 'smooth' });
+      this.captureContact('case_section_navigation', {
+        ...this.contactContext('section'), action: 'navigate_section',
+        section: section.id, navigation_position: 'floating',
+      });
+    };
+    this.contactContext = (method) => {
+      const bar = this._bar || document.querySelector('[data-om-label="FooterActions"]');
+      const floating = !!bar?.hasAttribute('data-floating') && !bar.hasAttribute('data-docked');
+      const pathname = window.location.pathname;
+      const isCase = /(?:^|\/)(?:case|case\.dc)(?:\/|\.|$)/i.test(pathname);
+      return {
+        method,
+        action: method === "email" ? "copy_email" : "open_linkedin",
+        contact_position: floating ? "floating" : "footer",
+        page_type: isCase ? "case" : "home",
+        case: isCase ? new URLSearchParams(window.location.search).get("case") || "unknown" : null,
+        language: window.PORTFOLIO_I18N?.language || (/^\/en(?:\/|$)/.test(pathname) ? "en" : "pt"),
+        contact_tracking_version: "2026-10-21.1",
+      };
+    };
+    this.captureContact = (name, properties) => {
+      try { window.posthog && window.posthog.capture(name, properties, { transport: "sendBeacon", send_instantly: true }); } catch (e) {}
+    };
+    this.trackLinkedIn = () => {
+      this.captureContact("contact_click", this.contactContext("linkedin"));
+    };
+    this.copyEmail = () => {
+      const context = this.contactContext("email");
+      this.captureContact("contact_click", context);
+      const email = "louisevergilio@gmail.com";
+      const copied = (copyMethod) => {
+        this.captureContact("contact_email_copied", { ...context, copy_method: copyMethod });
+        this.setState({ emailCopied: true });
+        clearTimeout(this._copyTimeout);
+        this._copyTimeout = setTimeout(() => this.setState({ emailCopied: false }), 2500);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let success = false;
+        try { success = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        if (success) copied("exec_command");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => copied("clipboard_api"), fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    };
+  }
+
+  componentDidMount() {
+    this._footer = document.querySelector('[data-om-label="Footer"]');
+    this._bar = this._footer?.querySelector('[data-om-label="FooterActions"]');
+    if (!this._bar || !this.props.floating) return;
+    this._updatePosition = () => {
+      this._frame = null;
+      const viewportHeight = window.innerHeight;
+      if (this.props.caseNavigation) {
+        const header = document.querySelector('[data-om-label="Header"]');
+        const viewportTop = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+        const links = Array.from(this._bar.querySelectorAll('.footer-section-nav a'));
+        const targets = new Map(links.map(link => [link.dataset.target, link]));
+        const nodes = Array.from(document.querySelectorAll(
+          '#situacao, #tarefa, #acao, [data-om-label="ActionItem"], #destaque-1, #destaque-2, section[data-om-label="Components"], #resultados, [data-om-label="NavCases"]'
+        ));
+        // Use the heading as the entry marker: empty section padding is not visible content.
+        const regions = nodes.map(node => {
+          const heading = node.querySelector('h2, h3, .section-title') || node;
+          return { node, rect: { top: heading.getBoundingClientRect().top, bottom: node.getBoundingClientRect().bottom } };
+        });
+        const visible = regions.filter((region, index) => {
+          const next = regions[index + 1];
+          const bottom = next ? Math.min(region.rect.bottom, next.rect.top) : region.rect.bottom;
+          return region.rect.top < viewportHeight && bottom > viewportTop;
+        }).map(region => region.node);
+        const previous = this._visibleRegions || new Set();
+        const entered = visible.filter(node => !previous.has(node));
+        const goingUp = window.scrollY < (this._previousScrollY ?? window.scrollY);
+        const newlyActive = entered.length ? (goingUp ? entered[0] : entered[entered.length - 1]) : null;
+        if (newlyActive) this._activeRegion = newlyActive;
+        else if (!visible.includes(this._activeRegion)) this._activeRegion = goingUp ? visible[0] : visible[visible.length - 1];
+        this._visibleRegions = new Set(visible);
+        this._previousScrollY = window.scrollY;
+        const region = this._activeRegion;
+        const targetId = region && (targets.has(region.id) ? region.id : region.getAttribute('data-om-label') === 'ActionItem' ? 'acao' : null);
+        links.forEach(link => {
+          if (link.dataset.target === targetId) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      const footerRect = this._footer.getBoundingClientRect();
+      const footerStyle = getComputedStyle(this._footer);
+      const contentLeft = footerRect.left + parseFloat(footerStyle.borderLeftWidth) + parseFloat(footerStyle.paddingLeft);
+      const contentWidth = this._footer.clientWidth - parseFloat(footerStyle.paddingLeft) - parseFloat(footerStyle.paddingRight);
+      this._bar.style.setProperty('--footer-content-width', `${contentWidth}px`);
+      this._bar.style.setProperty('--footer-content-center', `${contentLeft + contentWidth / 2}px`);
+      const slotTop = footerRect.top + parseFloat(footerStyle.borderTopWidth) + parseFloat(footerStyle.paddingTop);
+      const bottomGap = 8 + (parseFloat(getComputedStyle(this._safeArea).paddingBottom) || 0);
+      // Keep the docking threshold stable when mobile footer controls stack.
+      const floatingTop = viewportHeight - 58 - bottomGap;
+      const docked = slotTop <= floatingTop;
+      // Reveal after the first actual scroll, including while the hero is visible.
+      const visible = window.scrollY > 0 || docked;
+      this._bar.setAttribute('data-floating', '');
+      this._bar.toggleAttribute('data-docked', docked);
+      this._bar.toggleAttribute('data-hidden', !visible);
+      this._bar.inert = !visible;
+      this._bar.style.top = `${Math.min(floatingTop, slotTop)}px`;
+    };
+    this._safeArea = document.createElement('span');
+    this._safeArea.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)';
+    this._footer.appendChild(this._safeArea);
+    this._schedulePosition = () => {
+      if (!this._frame) this._frame = requestAnimationFrame(this._updatePosition);
+    };
+    window.addEventListener('scroll', this._schedulePosition, { passive: true });
+    window.addEventListener('resize', this._schedulePosition);
+    this._resizeObserver = new ResizeObserver(this._schedulePosition);
+    this._resizeObserver.observe(document.body);
+    this._updatePosition();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._schedulePosition);
+    window.removeEventListener('resize', this._schedulePosition);
+    this._resizeObserver?.disconnect();
+    cancelAnimationFrame(this._frame);
+    clearTimeout(this._copyTimeout);
+    this._safeArea?.remove();
+  }
+
+  renderVals() {
+    return {
+      sectionLinks: (this.props.sections || []).map(item => ({ ...item, href: window.location.pathname + window.location.search + "#" + item.id })),
+      situacaoHref: window.location.pathname + window.location.search + '#situacao',
+      tarefaHref: window.location.pathname + window.location.search + '#tarefa',
+      acaoHref: window.location.pathname + window.location.search + '#acao',
+      resultadosHref: window.location.pathname + window.location.search + '#resultados',
+      hasTopics: (this.props.sections || []).length > 4,
+      hasCaseNavigation: !!this.props.caseNavigation,
+      sectionNavigationLabel: window.PORTFOLIO_I18N.language === 'en' ? 'In this case' : 'Neste case',
+      situationLabel: window.PORTFOLIO_I18N.messages.casePage.situation,
+      taskLabel: window.PORTFOLIO_I18N.messages.casePage.task,
+      actionLabel: window.PORTFOLIO_I18N.messages.casePage.action,
+      resultLabel: window.PORTFOLIO_I18N.language === 'en' ? 'Outcomes' : 'Resultados',
+      navigateSection: this.navigateSection,
+      copyEmail: this.copyEmail,
+      trackLinkedIn: this.trackLinkedIn,
+      emailCopied: this.state.emailCopied,
+      footer: window.PORTFOLIO_I18N.messages.footer,
+      backToTop: this.props.backToTop ?? (() => { try { window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) {} }),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

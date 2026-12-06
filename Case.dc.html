@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.protocol!=="file:"){var base=document.createElement("base");base.href="/";document.head.appendChild(base)}</script>
+<script src="./i18n.js?v=20261106-not-found"></script>
+<script src="./analytics.js?v=20261021-1"></script>
+<script src="./support.js?v=20261030-footer-refresh"></script>
+<script src="./case-engagement.js?v=20261106-valid-case" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./typography.css?v=20261106-placeholder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<script src="./cases-data.js?v=20261106-thumbs-refresh-3"></script>
+<script src="./cases-data.en.js?v=20261106-thumbs-refresh-3"></script>
+<style>
+  :root{
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-text:    "Source Serif 4", Georgia, "Times New Roman", serif;
+    --t-h2:         clamp(1.75rem, 1.28rem + 2.0vw, 2.5rem);
+    --t-h3:         clamp(1.25rem, 1.10rem + 0.65vw, 1.5rem);
+    --t-lead:       clamp(1.0625rem, 1.00rem + 0.30vw, 1.25rem);
+    --t-body:       1rem;
+    --t-body-sm:    0.875rem;
+    --t-caption:    0.875rem;
+    --t-label:      0.75rem;
+    --lh-display:1.04; --lh-heading:1.14; --lh-lead:1.58;
+    --lh-body:1.72;    --lh-tight:1.35;
+    --ls-display:-0.025em; --ls-h2:-0.02em; --ls-h3:-0.01em; --ls-label:0.10em;
+    --measure-body:66ch; --measure-lead:52ch; --measure-h1:19ch;
+     
+     
+    
+    
+    
+    
+    
+    --size-sm:12px;
+    --size-body:16px;
+    --size-lead:24px;
+    --size-display:40px;
+    --size-hero:64px;
+    --space-section: clamp(4.5rem, 9vw, 8.75rem);
+    --space-block:   clamp(1.5rem, 3vw, 2.25rem);
+  }
+  html, body { margin: 0; padding: 0; background: var(--color-background); font-family: var(--font-text); }
+  * { box-sizing: border-box; }
+  .cn-d { display: flex; }
+  .cn-dg { display: grid; }
+  .cn-m { display: none; }
+  .cn-mg { display: none; }
+  @media (max-width: 780px) {
+    .cn-d, .cn-dg { display: none; }
+    .cn-m { display: flex; }
+    .cn-mg { display: grid; }
+  }
+  .project-card { position: relative; overflow: hidden; }
+  .agf-wide-content { max-width: none !important; }
+  .agf-level-images { column-gap: 24px !important; }
+  .agf-level-images > div:first-child { flex: 0 0 auto; align-items: flex-start; }
+  .agf-level-images > div:last-child { flex: 1 1 0%; }
+  .agf-level-images { align-items: flex-start; }
+  .agf-level-image-frame { width: 100%; line-height: 0; }
+  .agf-level-images > div:first-child .agf-level-image-frame { width: auto; max-width: 100%; align-self: center; }
+  .agf-level-images > div:first-child .agf-level-image-frame img { width: auto !important; }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-hover);
+    clip-path: circle(0% at var(--mx, 50%) var(--my, 50%));
+    transition: clip-path 0.5s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .project-card:hover::before { clip-path: circle(150% at var(--mx, 50%) var(--my, 50%)); }
+  .project-card > * { position: relative; z-index: 2; }
+  
+  /* Responsividade — seções com widths fixos */
+  @media (max-width: 1100px) {
+    [data-om-label="highlightSection"] {
+      flex-direction: column !important;
+      gap: 32px !important;
+      padding-top: 64px !important;
+      padding-right: clamp(40px, 5vw, 60px) !important;
+      padding-bottom: 64px !important;
+      padding-left: clamp(40px, 5vw, 60px) !important;
+    }
+    [data-om-label="Left Column"] {
+      width: 100% !important;
+      position: static !important;
+    }
+    [data-om-label="Right Column"] {
+      width: 100% !important;
+    }
+    [data-om-label="highlightSectionSecondary"] {
+      padding-left: clamp(40px, 5vw, 60px) !important;
+      padding-right: clamp(40px, 5vw, 60px) !important;
+    }
+  }
+  
+  @media (max-width: 960px) {
+    header {
+      padding: 14vh clamp(40px, 5vw, 60px) 0 !important;
+    }
+    [data-om-label="Hero"] {
+      padding: clamp(8vh, 10vw, 14vh) clamp(40px, 5vw, 60px) 0 !important;
+    }
+    [data-om-label="Tarefa"],
+    [data-om-label="Acao"],
+    [data-om-label="Situacao"] {
+      padding: 64px clamp(40px, 5vw, 60px) !important;
+    }
+    [data-om-label="AberturaVisual"] {
+      padding: 0 clamp(40px, 5vw, 60px) 32px !important;
+    }
+    [data-om-label="AberturaVisual"] > div {
+      height: auto !important;
+      padding: clamp(16px, 5vw, 24px) !important;
+    }
+    [data-om-label="AberturaVisual"] > div > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 16/9;
+    }
+  }
+  
+  @media (max-width: 780px) {
+    [data-om-label="Header"] > div {
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+    }
+    /* Padding responsivo para todas as seções */
+    section,
+    header,
+    [data-om-label="Hero"],
+    [data-om-label="Situacao"],
+    [data-om-label="Tarefa"],
+    [data-om-label="Acao"],
+    [data-om-label="AberturaVisual"],
+    [data-om-label="ImageBlocks"],
+    [data-om-label="highlightSection"],
+    [data-om-label="highlightSectionSecondary"],
+    [data-om-label="highLightSectionSecondary"],
+    [data-om-label="NavCases"] {
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+    }
+
+    [data-om-label="NavCases"] {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    .agf-level-images {
+      flex-direction: column !important;
+      gap: 24px !important;
+    }
+    .agf-level-images > div:first-child {
+      flex: none !important;
+      align-self: flex-start !important;
+    }
+    .agf-level-images > div:first-child,
+    .agf-level-images > div:first-child .agf-level-image-frame,
+    .agf-level-images > div:first-child .agf-level-image-frame img {
+      width: 100% !important;
+    }
+
+    .agf-level-images > div:last-child {
+      flex: none !important;
+      width: 100% !important;
+    }
+    
+    /* Ações - empilhar itens */
+    [data-om-label="Acao"] {
+      flex-direction: column !important;
+    }
+    [data-om-label="Acao"] > div {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* Image Blocks - empilhar */
+    [data-om-label="ImageBlock"] div[style*="flex-direction:row"] {
+      flex-direction: column !important;
+      gap: 16px !important;
+    }
+    [data-om-label="ImageBlock"] div[style*="flex-direction:row"] > div {
+      min-width: 100% !important;
+    }
+    
+    /* Grid layouts - converter para coluna única */
+    .cn-dg[style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+    }
+    
+    /* Específico para grids 3 colunas */
+    [style*="grid-template-columns:repeat(3"] {
+      grid-template-columns: 1fr !important;
+    }
+    
+    /* Específico para grids 2 colunas */
+    [style*="grid-template-columns:repeat(2"] {
+      grid-template-columns: 1fr !important;
+    }
+    
+    /* NavCases - empilhar cards */
+    [data-om-label="NavCases"] a {
+      flex-direction: column !important;
+      gap: 16px !important;
+      padding: 20px !important;
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+      padding-top: 28px !important;
+      padding-bottom: 28px !important;
+    }
+    [data-om-label="NavCases"] sc-for {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      width: 100% !important;
+    }
+    [data-om-label="NavCases"] [data-om-label="Title-section"] {
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+    }
+    [data-om-label="NavCases"] a > div {
+      flex-direction: column !important;
+      gap: 12px !important;
+      width: 100% !important;
+    }
+    [data-om-label="NavCases"] a > div > div:first-child {
+      width: 100% !important;
+    }
+    [data-om-label="NavCases"] a > div > div:last-child {
+      flex-shrink: 0;
+      width: auto;
+    }
+    
+    /* Highlight images - empilhar */
+    [data-om-label="highlightSection"] [style*="flex-direction: row"] {
+      flex-direction: column !important;
+      gap: 16px !important;
+    }
+    
+    /* Heading responsivo */
+    h1 {
+      font-size: clamp(48px, 10vw, 100px) !important;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    /* Extra pequeno - ajustes adicionais */
+    [data-om-label="AberturaVisual"] > div > div {
+      height: clamp(200px, 60vw, 417px) !important;
+    }
+    
+    /* Título nos cards de navegação */
+    [data-om-label="NavCases"] a {
+      padding: 16px !important;
+    }
+    
+    [data-om-label="NavCases"] a > div > div:last-child {
+      font-size:var(--size-sm) !important;
+    }
+  }
+  
+  /* Responsividade de imagens */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Imagens de código/componentes - empilhar em mobile */
+  @media (max-width: 780px) {
+    /* Flexbox com imagens lado a lado -> empilhadas */
+    div[style*="gap:10px"] {
+      flex-direction: column !important;
+      gap: 16px !important;
+    }
+    
+    /* Garante que imagens sempre ocupem 100% em mobile */
+    div[style*="gap:10px"] img {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* Grid de imagens 2 colunas -> 1 coluna */
+    [style*="highlightPrimary.isGrid2"] > div,
+    [style*="highlightSecondary.isGrid2"] > div {
+      flex-direction: column !important;
+    }
+  }
+
+  /* Padrão único de imagens em todos os cases */
+  img,
+  video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 0 !important;
+    border-radius:var(--radius-surface, 16px) !important;
+    padding: 0 !important;
+    object-fit: contain;
+  }
+  [data-om-label="AberturaVisual"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  [data-om-label="AberturaVisual"] > div {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  [data-om-label="AberturaVisual"] > div > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    border: 0 !important;
+    border-radius:var(--radius-surface, 16px) !important;
+    overflow: hidden;
+  }
+  [data-om-label="AberturaVisual"] video {
+    height: auto !important;
+    aspect-ratio: auto !important;
+    object-fit: contain;
+  }
+  [data-om-label="AberturaVisual"] img {
+    height: auto !important;
+    object-fit: contain;
+  }
+  [data-om-label="highlightSection"] img,
+  [data-om-label="highlightSectionSecondary"] img,
+  [data-om-label="ImageBlocks"] img,
+  [data-om-label="highLightSectionSecondary"] img {
+    width: 100% !important;
+    height: auto !important;
+  }
+  [data-om-label="highlightSection"] {
+    gap: 24px !important;
+  }
+  [data-om-label="highlightSection"] > div {
+    gap: 24px !important;
+  }
+  [data-om-label="highlightSection"] > div[style*="flex-direction: row"] {
+    gap: 24px !important;
+  }
+  [data-om-label="highlightSection"] [data-om-label="Info"] {
+    gap: 8px !important;
+  }
+  [data-om-label="highlightSection"] [data-om-label="Right Column"] {
+    gap: 24px !important;
+  }
+  [data-om-label="highlightSection"] [style*="gap: 32px"] {
+    gap: 24px !important;
+  }
+  [data-om-label="highlightSection"] [style*="gap: 12px"] {
+    gap: 8px !important;
+  }
+  [data-om-label="ImageBlocks"] {
+    gap: 24px !important;
+  }
+  [data-om-label="ImageBlocks"] > div:first-child {
+    margin-bottom: 0 !important;
+  }
+  [data-om-label="ImageBlocks"] [data-om-label="ImageBlock"] {
+    gap: 8px !important;
+    margin-bottom: 0 !important;
+  }
+  [data-om-label="Resultados"] {
+    gap: 24px !important;
+  }
+  [data-om-label="Resultados"] > div,
+  [data-om-label="Resultados"] > p {
+    margin-top: 0 !important;
+  }
+  [data-om-label="Resultados"] > div:first-of-type {
+    gap: 8px !important;
+  }
+  [data-om-label="Resultados"] [style*="border-top:1px"] {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+  [data-om-label="ImageBlock"] div[style*="border-width"] {
+    border: 0 !important;
+    border-radius:var(--radius-surface, 16px) !important;
+    aspect-ratio: auto !important;
+    background-image: none !important;
+  }
+  [data-om-label="NavCases"] a.case-link.project-card {
+    padding-left: calc(max(0px, (100vw - 1366px) / 2) + clamp(40px, 5vw, 60px)) !important;
+    padding-right: calc(max(0px, (100vw - 1366px) / 2) + clamp(40px, 5vw, 60px)) !important;
+  }
+  @media (max-width: 780px) {
+    [data-om-label="NavCases"] a.case-link.project-card {
+      padding-top: 24px !important;
+      padding-bottom: 24px !important;
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+    }
+    [data-om-label="NavCases"] a.case-link.project-card > div {
+      align-items: flex-start !important;
+    }
+    [data-om-label="NavCases"] a.case-link.project-card > div > div:last-child {
+      align-self: flex-start !important;
+    }
+  }
+  /* Component previews use the shared responsive media radius. */
+  [data-om-label="Components"] img {
+    border-radius:var(--radius-surface, 16px) !important;
+  }
+  /* Keep the hero-to-media gap at 80px across all breakpoints. */
+  [data-om-label="Hero"] {
+    padding-bottom: 80px !important;
+  }
+  [data-om-label="AberturaVisual"] {
+    padding-top: 0 !important;
+  }
+  [data-om-label="AberturaVisual"] > div {
+    padding-top: 0 !important;
+    min-height: 0 !important;
+  }
+  /* Narrative sections use full-width white bands inside the content width lock. */
+  [data-om-label="Situacao"],
+  [data-om-label="Tarefa"],
+  [data-om-label="Acao"],
+  [data-om-label="Resultados"] {
+    background: var(--color-white);
+    box-shadow: 0 0 0 100vmax var(--color-white);
+    clip-path: inset(0 -100vmax);
+  }
+  /* Optional full-viewport divider; shown only between sections of the same color. */
+  .case-divider {
+    display: none;
+    width: 100vw;
+    height: 1px;
+    margin-left: calc(50% - 50vw);
+    background: var(--c-line);
+  }
+  :is([data-om-label="Situacao"], [data-om-label="Tarefa"], [data-om-label="Acao"], [data-om-label="Resultados"])
+    + .case-divider:has(+ :is([data-om-label="Situacao"], [data-om-label="Tarefa"], [data-om-label="Acao"], [data-om-label="Resultados"])),
+  :is([data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"], section[data-om-label="Components"], [data-om-label="ImageBlocks"], section[data-om-label="ImageBlock"])
+    + .case-divider:has(+ :is([data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"], section[data-om-label="Components"], [data-om-label="ImageBlocks"], section[data-om-label="ImageBlock"])) {
+    display: block;
+  }
+  .case-divider + [data-om-label="highlightSectionSecondary"] { padding-top: 64px; }
+  /* Shared title style matches the action subheadings. */
+  .case-image-title {
+    font-family: var(--font-display) !important;
+    font-size: var(--size-sm) !important;
+    font-weight: var(--weight-label) !important;
+    letter-spacing: -0.005em !important;
+    line-height: normal;
+    color: var(--color-heading);
+  }
+  @media (min-width: 781px) {
+    :root { --case-section-padding: 64px clamp(40px, 5vw, 60px); }
+    [data-om-label="Hero"],
+    [data-om-label="Situacao"],
+    [data-om-label="Tarefa"],
+    [data-om-label="Acao"],
+    [data-om-label="highlightSection"],
+    [data-om-label="highlightSectionSecondary"],
+    section[data-om-label="Components"],
+    section[data-om-label="ImageBlock"],
+    [data-om-label="Resultados"],
+    [data-om-label="NavCases"] {
+      padding: var(--case-section-padding) !important;
+    }
+    /* Hero and opening media form one introductory section. */
+    [data-om-label="AberturaVisual"] {
+      padding: 0 clamp(40px, 5vw, 60px) 64px !important;
+    }
+    [data-om-label="ImageBlocks"] { padding: 0 !important; gap: 0 !important; }
+    [data-om-label="NavCases"] > h2 { padding: 0 0 20px !important; }
+  }
+  .decision-intro { max-width: 680px; }
+  .sitemap-panel, #architecture-decisions-panel { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  /* References share the CONAR presentation across all cases. */
+  /* Preserve paragraph breaks from approved copy, including action text and captions. */
+  #case-content p,
+  #case-content .case-highlight-subtitle,
+  #case-content .case-image-title,
+  #case-content .case-image-caption,
+  #case-content .validation-comparison figcaption { white-space:pre-line; }
+  .case-research-note { margin:0; max-width:680px; font:400 var(--size-sm)/1.6 var(--font-text); color:var(--color-heading); overflow-wrap:anywhere; }
+  .case-conar .case-research-note:not(.case-action-note) { margin-inline:calc(var(--case-content-inset) - 8px); }
+  @media (max-width:780px) { .case-conar .case-research-note:not(.case-action-note) { margin-inline:24px; } }
+  .case-conar #architecture-progressive-panel { display:flex; flex-direction:column; gap:48px; margin-inline:calc(var(--case-content-inset) - 8px); padding:32px; background:var(--color-neutral); border-radius:var(--radius-card); min-width:0; }
+  .case-conar .conar-progressive-flow { display:flex; flex-direction:column; gap:24px; margin:0; min-width:0; }
+  .case-conar .conar-progressive-flow figcaption { display:flex; flex-direction:column; gap:16px; max-width:680px; }
+  .case-conar .conar-progressive-flow :is(h3,p) { margin:0; }
+  .case-conar .conar-progressive-flow img { display:block; width:100%; height:auto; border-radius:var(--radius-card); }
+  @media (max-width:780px) { .case-conar #architecture-progressive-panel { margin-inline:8px; padding:24px 16px; } }
+  /* Shared tab treatment for every case: same surface, type, states and spacing. */
+  .architecture-tabbar {
+    display:flex; width:max-content; max-width:100%; box-sizing:border-box;
+    padding:4px; gap:4px; flex-wrap:nowrap; align-items:center;
+    background:var(--color-neutral); border-radius:var(--radius-full);
+    overflow-x:auto; scrollbar-width:none;
+  }
+  .architecture-tabbar::-webkit-scrollbar { display:none; }
+  .architecture-tab {
+    display:inline-flex; align-items:center; justify-content:center;
+    flex-shrink:0; height:42px; min-height:42px; padding:0 24px;
+    border:1px solid var(--color-border); border-radius:var(--radius-full);
+    background:transparent; color:var(--color-heading);
+    font:400 var(--size-sm)/1 var(--font-display);
+    text-transform:uppercase; white-space:nowrap; cursor:pointer;
+    transition:background .2s, border-color .15s;
+  }
+  .architecture-tab[aria-selected="true"] {
+    background:var(--color-background); border-color:var(--color-border);
+    text-decoration:underline; text-underline-offset:4px;
+  }
+  .architecture-tab:hover { border-color:var(--color-heading); }
+  .architecture-tab:focus-visible { outline:2px solid var(--color-accent); outline-offset:-3px; }
+  .case-conar .decision-fields { gap: 24px; }
+  .case-conar [data-om-label="highlightSection"] > div {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+  .case-conar [data-om-label="Left Column"], .case-conar [data-om-label="Right Column"] { min-width: 0; }
+  .case-conar [data-om-label="Left Column"] { max-width: none !important; }
+  .case-conar [data-om-label="Right Column"] { gap: 8px !important; }
+  .case-conar [data-om-label="Info"] { position: static !important; }
+  .case-conar .sitemap-panel > span,
+  .case-conar .case-highlight-subtitle { max-width: 680px; }
+  @media (min-width: 781px) {
+    .case-conar .sitemap-images {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 24px;
+    }
+  }
+  .case-conar [data-om-label="AberturaVisual"] {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  .case-conar [data-om-label="AberturaVisual"] > div > div {
+    aspect-ratio: 16 / 9 !important; max-width: none !important;
+  }
+  .case-conar [data-om-label="AberturaVisual"] img {
+    height: 100% !important; object-fit: cover !important; object-position: center top;
+  }
+  [data-om-label="NavCases"] { padding-bottom: 0 !important; }
+  .case-highlight-subtitle {
+    font-family: var(--font-text) !important;
+    font-size: var(--size-body) !important;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  #architecture-decisions-panel {
+    padding: 32px;
+    background: var(--color-white);
+    border-radius:var(--radius-card);
+    color: var(--color-heading);
+  }
+  #architecture-decisions-panel .decision-intro,
+  .architecture-decision p,
+  .architecture-decision .case-image-title {
+    color: var(--color-heading) !important;
+  }
+  .decision-disclosure > summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    list-style: none; cursor: pointer; min-height: 32px;
+  }
+  .decision-disclosure > summary::-webkit-details-marker { display: none; }
+  .decision-disclosure > summary::after { content: "+"; font-size: 18px; flex-shrink: 0; }
+  .decision-disclosure[open] > summary::after { content: "−"; }
+  .decision-disclosure > summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  .decision-fields .decision-disclosure > p { margin-top: 12px; }
+
+  .architecture-decisions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .architecture-decision { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 24px; background: transparent; border: 1px solid var(--color-border); color: var(--color-heading); border-radius:var(--radius-card); overflow-wrap: break-word; }
+  .decision-category { align-self: flex-start; max-width: 100%; padding: 4px 8px; border-radius:var(--radius-full, 999px); background: var(--color-heading); font-family: var(--font-display); font-size: var(--size-sm); line-height: 1.5; color: var(--color-inverse); }
+  .decision-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .decision-fields h4 { margin: 0 0 8px; }
+  .decision-fields p, .decision-intro { margin: 0; font-size: var(--size-body); line-height: 1.6; }
+  .architecture-decision > h3 { margin: 0; }
+  @media (min-width: 781px) and (max-width: 1199px) { .architecture-decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 780px) {
+    .architecture-decisions { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Shared section spacing; internal highlight spacing follows Figma. */
+  .case-conar [data-om-label="highlightSection"] {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 64px 8px !important;
+  }
+  .case-conar [data-om-label="Left Column"] {
+    width: calc(680px + 2 * (var(--case-content-inset) - 8px)) !important;
+    max-width: 100% !important;
+    padding-inline: calc(var(--case-content-inset) - 8px);
+  }
+  .case-conar [data-om-label="Info"] { gap: 8px !important; }
+  .case-conar .architecture-tabbar { margin-left:calc(var(--case-content-inset) - 8px); }
+  .case-conar #architecture-decisions-panel {
+    width: calc(100% - 2 * (var(--case-content-inset) - 8px));
+    margin-inline: calc(var(--case-content-inset) - 8px);
+    padding: 32px 32px var(--section-padding-block);
+    gap: 8px;
+  }
+  .case-conar .decision-intro-frame {
+    width: 100%; padding: 16px 24px 32px;
+  }
+  .case-conar .decision-intro { width: 680px; max-width: 100%; }
+  .case-conar .architecture-decisions { gap: 8px; width: 100%; }
+  .case-conar .architecture-decision {
+    padding: 24px; gap: 24px;
+    border: 0; box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .decision-card-header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%;
+  }
+  .decision-card-header > h3 { flex: 1; min-width: min(120px, 100%); margin: 0; }
+  .decision-card-header > .decision-category {
+    flex-shrink: 0; max-width: 100%; align-self: center; padding: 6px 14px;
+  }
+  /* Match the Figma hierarchy with the existing typography scale. */
+  .architecture-decision .decision-card-header > h3 {
+    font-size: var(--t-body) !important;
+    font-weight: var(--weight-heading) !important;
+    line-height: var(--lh-tight);
+  }
+  .architecture-decision .decision-category {
+    font-size: var(--size-sm);
+    font-weight: var(--weight-label);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+  }
+  @media (min-width: 781px) {
+    .decision-card-header { flex-direction: column; align-items: flex-start; }
+    .decision-card-header > .decision-category { order: -1; align-self: flex-start; padding-inline: 8px; }
+    .decision-card-header > h3 { flex: none; width: 100%; }
+  }
+  .architecture-decision .decision-fields h4 { font-size: var(--size-sm) !important; }
+  .architecture-decision .decision-fields > div > p {
+    font-size: var(--size-body);
+    line-height: var(--lh-lead);
+  }
+  .architecture-decision .decision-disclosure > summary { font-size: var(--size-body) !important; }
+  .architecture-decision .decision-disclosure > p {
+    font-size: var(--size-body);
+    line-height: var(--lh-lead);
+  }
+  .decision-desktop-field { display: none; }
+  @media (min-width: 781px) {
+    .decision-desktop-field { display: block; }
+    .decision-disclosure { display: none; }
+    .architecture-decision .decision-fields > div > p { font-size: var(--size-body); line-height: 1.6; }
+  }
+  .case-conar .decision-fields { gap: 24px; }
+  .case-conar .decision-fields h4 { margin-bottom: 8px; }
+  .case-conar .decision-disclosure > summary { min-height: 24px; }
+  .case-conar .decision-disclosure > summary::after {
+    display: flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px;
+  }
+  .case-conar .decision-fields .decision-disclosure > p { margin-top: 8px; }
+  .case-conar .sitemap-panel {
+    width: calc(100% - 2 * (var(--case-content-inset) - 8px));
+    margin-inline: calc(var(--case-content-inset) - 8px);
+    padding: 32px 32px var(--section-padding-block); gap: 8px;
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+    color: var(--color-heading);
+  }
+  .case-conar :is(#architecture-sitemap-panel, #architecture-decisions-panel) {
+    background:var(--color-neutral) !important;
+    border-color:var(--color-neutral);
+  }
+  .case-conar .sitemap-panel > span {
+    max-width: 728px; padding: 16px 24px 32px; /* 680px of text plus internal padding. */
+  }
+  .case-conar .sitemap-panel .sitemap-images {
+    width: calc(100% - 48px) !important; margin-inline: 24px;
+  }
+  .case-conar .sitemap-images > div {
+    box-sizing:border-box;
+    min-width:0;
+    padding:0;
+    background:transparent;
+    border-radius:var(--radius-card);
+  }
+  .case-conar .sitemap-panel .case-image-title { color: var(--color-heading) !important; }
+  @media (max-width: 780px) {
+    .case-conar [data-om-label="Left Column"] { width: 100% !important; padding-inline: 16px; }
+    .case-conar .architecture-tabbar { margin-left:16px; max-width:calc(100% - 32px); }
+    .case-conar #architecture-decisions-panel { padding: 8px 8px var(--section-padding-block); }
+    .case-conar .decision-intro-frame { padding: 16px 24px; }
+    .case-conar .sitemap-panel { padding: 8px 8px var(--section-padding-block); }
+    .case-conar .sitemap-panel > span { padding: 16px 24px; }
+  }
+  [data-om-label="highlightSectionSecondary"] > .highlight-full-width { max-width: none !important; }
+  /* Desktop comparison matrix; mobile keeps the disclosure cards. */
+  .architecture-matrix-frame { display: none; }
+  @media (min-width: 781px) {
+    #architecture-decisions-panel > .architecture-decisions { display: none; }
+    .architecture-matrix-frame { display: block; width: 100%; padding-inline: 24px; overflow-x: auto; }
+    .architecture-matrix {
+      min-width: 900px; width: 100%;
+      color: var(--color-heading);
+      font-family: var(--font-display); font-size: var(--size-body);
+      font-weight: var(--weight-body); line-height: 1.6;
+    }
+    .architecture-matrix .matrix-row { display: grid; grid-template-columns: 124px repeat(5, minmax(0, 1fr)); }
+    .architecture-matrix .matrix-cell {
+      padding: 24px; vertical-align: top; text-align: left;
+    }
+    .architecture-matrix .matrix-row > :first-child { padding-left: 0; }
+    .architecture-matrix .matrix-row > :last-child { padding-right: 0; }
+    .architecture-matrix .matrix-column-header { display: flex; align-items: flex-end; }
+    .architecture-matrix .matrix-body [role="cell"] { font-size: var(--t-body-sm); }
+    .architecture-matrix .matrix-body .matrix-row > * { border-top: 1px solid var(--color-divider); }
+    .architecture-matrix .matrix-decision-row {
+      position: relative; isolation: isolate; color: var(--color-inverse);
+    }
+    .architecture-matrix .matrix-decision-row::before {
+      content: ""; position: absolute; inset: 0 -24px; z-index: -1;
+      background: var(--color-heading); border-radius: var(--radius-card);
+    }
+    .architecture-matrix .matrix-body .matrix-decision-row > * { border-top-color: transparent; }
+    .architecture-matrix .matrix-row-header { overflow-wrap: break-word; }
+    .architecture-matrix h3, .architecture-matrix p {
+      margin: 0; font-family: inherit; font-size: inherit;
+      font-weight: var(--weight-body) !important; line-height: inherit;
+    }
+  }
+  /* Case hero: fixed desktop/mobile type and composition from Figma. */
+  [data-om-label="Header"] { padding: 23px 0 !important; }
+  .case-nav-spacer { height: 63px !important; }
+  [data-om-label="ContentWidthLock"] { display: flex; flex-direction: column; }
+  [data-om-label="Hero"] {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    padding: 64px 10% !important; text-align: center;
+  }
+  .case-hero-year, .case-hero-areas {
+    margin: 0; font-family: var(--font-display); font-size: var(--t-caption);
+    font-weight: 400; line-height: 1.5; color: var(--color-body);
+  }
+  .case-hero-title {
+    margin: 0; width: 100%; font-family: var(--font-display);
+    font-size: 64px !important; font-weight: var(--weight-hero) !important;
+    line-height: 1.2; letter-spacing: -.03em; overflow-wrap: anywhere;
+  }
+  .case-hero-areas { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .case-hero-areas > span { display: inline-flex; align-items: center; white-space: nowrap; }
+  .case-hero-areas > span:not(:last-child)::after {
+    content: ""; width: 1px; height: 16px; background: var(--color-accent); margin-inline: 16px;
+  }
+  [data-om-label="AberturaVisual"], .case-conar [data-om-label="AberturaVisual"] {
+    width: 100vw; margin-left: calc(50% - 50vw); padding: 0 24px 24px !important;
+  }
+  [data-om-label="AberturaVisual"] > [data-om-label="HighlightImage"] { padding: 0 !important; min-height: 0 !important; }
+  [data-om-label="AberturaVisual"] > div > div { width: 100%; max-width: none !important; }
+  .case-hero-picture { display: block; width: 100%; height: 100%; }
+  .case-conar [data-om-label="AberturaVisual"] img { object-fit: contain !important; }
+  @media (max-width: 780px) {
+    [data-om-label="Header"] { padding: 19px 0 !important; }
+    .case-nav-spacer { height: 0 !important; }
+    [data-om-label="Hero"] { padding: 40px 24px !important; align-items: flex-start; text-align: left; }
+    .case-hero-title { font-size: 48px !important; line-height: 1.1; }
+    .case-hero-areas { justify-content: flex-start; }
+    .case-hero-areas > span:not(:last-child)::after { margin-inline: 8px; }
+    /* Figma Case:hero Mobile-v2: 375×598 outer slot, 8px inset, 359×582 media. */
+    [data-om-label="AberturaVisual"], .case-conar [data-om-label="AberturaVisual"] {
+      order: -1; padding: var(--media-mobile-inset) !important; box-sizing: border-box;
+    }
+    [data-om-label="AberturaVisual"] > [data-om-label="HighlightImage"] { border-radius: 0 !important; }
+    [data-om-label="AberturaVisual"] .case-hero-media {
+      height: calc(100vw * 598 / 375 - 16px) !important;
+      aspect-ratio: auto !important; border-radius: var(--radius-image) !important;
+    }
+    [data-om-label="AberturaVisual"] .case-hero-picture img,
+    .case-conar [data-om-label="AberturaVisual"] img {
+      height: 100% !important; object-fit: cover !important;
+      border-radius: var(--radius-image) !important;
+    }
+  }
+  @media (max-width: 780px) {
+    .component-header-images { width: 100%; margin-left: 0; }
+    .component-header-images img { width: 100% !important; max-width: none !important; }
+  }
+  /* Default for every new top-level content section; nested content is not padded twice. */
+  :root {
+    --case-content-inset: calc(max(0px, (100vw - 1366px) / 2) + var(--section-padding-inline));
+    --section-padding-block: 64px;
+    --section-padding-inline: clamp(40px, 5vw, 60px);
+  }
+  [data-om-label="ContentWidthLock"] > section:not([data-om-label="AberturaVisual"]):not([data-om-label="NavCases"]),
+  .case-section {
+    padding: var(--section-padding-block) var(--section-padding-inline) !important;
+  }
+  [data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"] {
+    padding-block: var(--section-padding-block) !important;
+  }
+  @media (max-width: 780px) {
+    :root { --section-padding-inline: 24px; }
+  }
+  /* Highlights are independent sections, even when they contain a single topic. */
+  .case-feature-section {
+    position:relative;
+    background:var(--color-background);
+    box-shadow:0 0 0 100vmax var(--color-background);
+    clip-path:inset(0 -100vmax);
+    padding:var(--section-padding-block) var(--section-padding-inline) !important;
+  }
+  .case-feature-section + .case-feature-section { border-top:1px solid var(--color-divider); }
+  :root { --section-heading-gap:20px; }
+  [data-om-label="Acao"], [data-om-label="Resultados"] {
+    display:flex; flex-direction:column; gap:var(--section-heading-gap) !important;
+  }
+  .validation-heading, .components-heading, .case-section-heading,
+  [data-om-label="highlightSection"] [data-om-label="Info"],
+  .case-conar [data-om-label="highlightSection"] [data-om-label="Info"] {
+    gap:var(--section-heading-gap) !important;
+  }
+  .case-section-heading { display:flex; flex-direction:column; }
+  .components-heading { display: flex; flex-direction: column; gap: 8px; max-width: 680px; margin-bottom: 8px; }
+  .components-eyebrow {
+    margin: 0; font-family: var(--font-display); font-size: var(--size-sm);
+    font-weight: var(--weight-heading) !important; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--color-accent);
+  }
+  .components-heading .case-highlight-subtitle { margin: 0; }
+  .case-conar .components-legacy-intro { display: none; }
+  .case-content-picture { display:block; width:100%; min-width:0; }
+  .components-overview { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+  .components-overview img {
+    width: calc(100vw - 2 * var(--section-padding-inline));
+    max-width: none !important; height: auto;
+    margin-left: calc(50% - 50vw + var(--section-padding-inline));
+  }
+  .components-legacy { display: flex; flex-direction: column; gap: 24px; }
+  .case-conar .components-legacy { display: none; }
+  [role="tabpanel"][hidden] { display: none !important; }
+  /* Basic keyboard access, without changing the visual palette. */
+  .case-skip-link {
+    position: fixed; top: 8px; left: 16px; z-index: 10000;
+    transform: translateY(-200%); padding: 12px 16px;
+    background: var(--color-white); color: var(--color-heading);
+    font: 400 var(--size-body)/1.4 var(--font-display); border-radius: var(--radius-card);
+  }
+  .case-skip-link:focus { transform: translateY(0); }
+  /* Identificador de case inexistente. */
+  .case-not-found {
+    box-sizing: border-box; width: 100%; max-width: 1366px; min-height: 60vh; margin: 0 auto;
+    padding: 96px clamp(24px, 5vw, 60px); display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  }
+  .case-not-found h1 { margin: 0; font: var(--weight-heading) var(--t-h2, 32px)/1.2 var(--font-display); color: var(--color-heading); }
+  .case-not-found p { margin: 0; max-width: 560px; font: 400 var(--size-body)/1.6 var(--font-text); color: var(--color-body); }
+  .case-not-found-link { margin-top: 8px; color: var(--color-accent); font: 400 var(--size-sm)/1.72 var(--font-display); text-decoration: underline; text-underline-offset: 3px; }
+  [data-om-label="Main"] :is(a, button, summary, [role="region"]):focus-visible {
+    outline: 2px solid var(--color-accent); outline-offset: 3px;
+  }
+  #case-content { scroll-margin-top: 88px; }
+  [data-om-label="Header"] a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; min-height: 24px; padding: 4px; margin: -4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-card::before { transition: none !important; }
+    .card-ripple { display: none !important; }
+  }
+
+  .validation-highlight { display:flex; flex-direction:column; gap:32px; }
+  .validation-heading { max-width:680px; display:flex; flex-direction:column; gap:8px; }
+  .validation-heading h2 { margin:0; font:400 var(--size-sm)/1.5 var(--font-display); letter-spacing:.1em; text-transform:uppercase; color:var(--color-accent); }
+  .validation-highlight p { margin:0; font:400 var(--size-body)/1.6 var(--font-text); color:var(--color-heading); }
+  .validation-tabs { display:flex; flex-direction:column; gap:8px; }
+  .validation-panel { background:var(--color-neutral); border-radius:var(--radius-card,24px); padding:32px; display:flex; flex-direction:column; gap:32px; }
+  .validation-panel > p { max-width:680px; }
+  .validation-panel h3, .validation-panel h4 { margin:0; font:400 var(--size-body)/1.5 var(--font-display); color:var(--color-heading); }
+  .validation-steps { margin:0; padding-left:24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 48px; }
+  .validation-steps li { padding-left:8px; color:var(--color-heading); font-family:var(--font-display); }
+  .validation-steps h3, .validation-change h4 { margin-bottom:8px; }
+  .validation-changes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  @media(max-width:780px) {
+    .validation-panel { padding:24px; border-radius:16px; }
+    .validation-steps, .validation-changes { grid-template-columns:1fr; gap:24px; }
+  }
+
+
+  .standard-highlight-panel { background:var(--color-neutral); }
+  .standard-highlight-standalone { display:flex; flex-direction:column; gap:32px; padding:0; background:transparent; }
+  .standard-highlight-standalone > p { max-width:680px; }
+  .standard-highlight-images { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start; }
+  .standard-highlight-images-asymmetric { grid-template-columns:minmax(0,3fr) minmax(0,7fr); }
+  .standard-highlight-images figure { margin:0; min-width:0; display:flex; flex-direction:column; gap:12px; }
+  .standard-highlight-images img { display:block; width:100%; height:auto; border-radius:var(--radius-image); }
+  @media(max-width:780px) { .standard-highlight-images-asymmetric { grid-template-columns:minmax(0,1fr); } }
+  .validation-comparison { display:grid; grid-template-columns:1fr; gap:8px; }
+  .validation-comparison figure { min-width:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+  .validation-comparison figcaption { font:400 var(--size-sm)/1.5 var(--font-display); color:var(--color-heading); }
+  .validation-comparison figure > p { font:400 var(--size-sm)/1.6 var(--font-display); }
+  .validation-comparison img { display:block; width:100%; height:auto; border-radius:var(--radius-image); }
+  @media(max-width:780px) { .validation-comparison { grid-template-columns:1fr; gap:8px; } }
+
+
+  .journey-points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  .journey-points h4 { margin-bottom:8px; }
+  .journey-image { display:block; width:100%; height:auto; border-radius:var(--radius-image); }
+  @media(max-width:780px) { .journey-points { grid-template-columns:1fr; } }
+
+
+  /* Opt-in image magnifier. Square corners are an explicit control exception. */
+  .case-hero-media { position:relative; }
+  .hero-zoom-toggle {
+    position:absolute; top:40px; right:40px; z-index:3; width:40px; height:40px;
+    display:flex; align-items:center; justify-content:center; padding:8px;
+    border:1px solid var(--color-border); border-radius:4px !important;
+    background:var(--color-neutral); color:var(--color-heading); cursor:pointer;
+  }
+  .hero-zoom-toggle:hover, .hero-zoom-toggle[aria-pressed="true"] { border-color:var(--color-heading); }
+  .hero-zoom-toggle[aria-pressed="true"] { background:var(--color-background); color:var(--color-heading); }
+  .hero-zoom-toggle:focus-visible, .case-hero-media:focus-visible { outline:2px solid var(--color-accent); outline-offset:-4px; }
+  .hero-zoom-toggle svg { width:24px; height:24px; pointer-events:none; }
+  .hero-zoom-lens {
+    display:none; position:absolute; top:0; left:0; z-index:2; pointer-events:none;
+    border:1px solid var(--color-heading); border-radius:50%; background-color:var(--color-white);
+    background-repeat:no-repeat; box-sizing:border-box; contain:paint; will-change:transform,background-position;
+  }
+  .case-hero-media[data-zoom-active="true"] { touch-action:none; cursor:crosshair; }
+  .case-hero-media[data-zoom-active="true"] img { user-select:none; -webkit-user-drag:none; }
+  .hero-zoom-feedback { position:absolute; left:24px; bottom:24px; z-index:3; max-width:calc(100% - 48px); padding:8px 12px; border-radius:8px; background:var(--color-white); color:var(--color-heading); font:400 var(--size-sm)/1.5 var(--font-display); }
+  .hero-zoom-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+  @media(max-width:780px) { .hero-zoom-toggle, .hero-zoom-lens { display:none !important; } }
+
+
+  [data-om-label="Header"] .case-back-link { gap:4px; padding:0 4px; text-transform:uppercase; line-height:1; background:none; border:0; }
+  .case-back-link img { display:block; box-sizing:border-box; width:16px !important; height:16px !important; min-width:16px; max-width:16px; min-height:16px; max-height:16px; flex:0 0 16px; object-fit:contain; pointer-events:none; }
+
+
+  [data-om-label="Header"] > div { display:grid !important; grid-template-columns:1fr auto 1fr; }
+  [data-om-label="Header"] { height:56px; box-sizing:border-box; padding:0 !important; display:flex; align-items:center; backdrop-filter:blur(5px) !important; -webkit-backdrop-filter:blur(5px) !important; }
+  [data-om-label="Header"] .case-back-link { justify-self:start; }
+  .case-header-brand { justify-self:center; font:400 18px/1.25 var(--font-display); white-space:nowrap; }
+  .case-header-brand strong { font-weight:600; }
+  [data-om-label="Header"] nav { justify-self:end; font-size:14px !important; gap:6px !important; letter-spacing:0 !important; line-height:1.25; }
+  [data-om-label="Header"] nav a { font-weight:400 !important; }
+  [data-om-label="Header"] nav a[aria-current="page"] { font-weight:800 !important; }
+  .case-language-divider { display:block; width:1px; height:16px; flex:0 0 1px; background:var(--color-divider); }
+  @media(min-width:781px) { .case-nav-spacer { height:var(--header-h, 76px) !important; } }
+  @media(max-width:780px) {
+    [data-om-label="Header"] {
+      height:64px;
+      box-sizing:border-box;
+      padding:8px 0 !important;
+      display:flex;
+      align-items:center;
+      backdrop-filter:blur(5px) !important;
+      -webkit-backdrop-filter:blur(5px) !important;
+      transform:translateY(calc((1 - var(--case-header-reveal, 0)) * -100%));
+      opacity:var(--case-header-reveal, 0);
+      transition:transform 160ms cubic-bezier(.22,.61,.36,1), opacity 160ms linear;
+      will-change:transform, opacity;
+    }
+    .case-header-brand { font-size:16px; font-weight:400; line-height:1.25; }
+    .case-header-brand strong { font-weight:600; }
+    [data-om-label="Header"] > div { padding-inline:8px !important; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+    [data-om-label="Header"] .case-back-link { box-sizing:border-box; width:48px; height:48px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+    [data-om-label="Header"] nav { font-size:12px !important; gap:4px !important; letter-spacing:0 !important; line-height:1.25; }
+    [data-om-label="Header"] nav a { box-sizing:border-box; font-weight:400 !important; width:48px; min-width:48px; height:48px; padding:0; margin:0; display:inline-flex; align-items:center; justify-content:center; flex:0 0 48px; }
+    [data-om-label="Header"] nav a[aria-current="page"] { font-weight:800 !important; }
+    .case-nav-spacer + svg { display:none !important; }
+    .case-agf .case-hero-picture img { height:100% !important; object-fit:cover !important; object-position:center; }
+  }
+  @media(max-width:360px) {
+    [data-om-label="Header"] > div { grid-template-columns:48px minmax(0,1fr) 105px; }
+  }
+  @media(max-width:780px) and (prefers-reduced-motion:reduce) {
+    [data-om-label="Header"] { transition:none; transform:none; }
+  }
+
+
+  /* Mobile content images follow the hero-v2 inset, without cropping their content. */
+  @media (max-width:780px) {
+    #case-content :not(.case-hero-picture) > img {
+      box-sizing:border-box;
+      width:calc(100vw - 2 * var(--media-mobile-inset)) !important;
+      min-width:0 !important; max-width:none !important; height:auto !important;
+      margin-left:calc(50% - 50vw + var(--media-mobile-inset)) !important;
+      margin-right:0 !important;
+      margin-top:var(--media-mobile-inset); margin-bottom:var(--media-mobile-inset);
+      align-self:flex-start;
+      border-radius:var(--radius-image) !important; object-fit:contain !important;
+    }
+    #case-content .agf-level-image-frame { width:100% !important; max-width:none; }
+    /* Images inside tab/background panels respect the panel's own content width. */
+    #case-content :is(.validation-panel, .sitemap-panel) img {
+      width:100% !important; max-width:100% !important;
+      margin:0 !important; height:auto !important;
+    }
+
+  }
+
+</style>
+</helmet>
+
+<div class="{{ caseClass }}" ref="{{ rootRef }}" style="background: var(--color-background); color: var(--color-heading); font-family: var(--font-text); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column" data-om-label="Main">
+
+  <a class="case-skip-link" href="{{ skipHref }}">{{ skipLabel }}</a>
+
+  <!-- Custom cursor (active on .case-link) -->
+  <div ref="{{ cursorRef }}" style="position: fixed; top: 0; left: 0; width: 48px; height: 48px; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .18s ease; will-change: transform; display: none">
+    <div style="position:absolute; inset:0; border-radius:50%; background:var(--color-hover); filter:blur(8px);"></div>
+    <div style="position:absolute; inset:0; border-radius:50%; background:var(--color-glass); border:1px solid var(--color-border); display:flex; align-items:center; justify-content:center;">
+      <span style="font-size:var(--size-body); font-weight:400; line-height:1; color:var(--color-accent);">+</span>
+    </div>
+  </div>
+
+  <!-- Top nav -->
+  <div ref="{{ headerRef }}" inert="{{ headerInitiallyHidden }}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 32px 0; background-color: var(--color-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--c-line)" data-om-label="Header">
+    <div style="max-width:1366px; margin:0 auto; width:100%; padding:0 clamp(40px, 5vw, 60px); box-sizing:border-box; display:flex; align-items:center; justify-content:space-between;">
+      <a href="{{ homeHref }}" class="case-link case-back-link" aria-label="{{ labels.back }}" style="cursor:none; text-decoration:none; color:var(--color-heading); font-family:var(--font-display); font-size:var(--size-sm); font-weight:400;"><img src="./uploads/icones/arrow-back.svg?v=fe2d5635a2" width="16" height="16" alt="" aria-hidden="true"></a>
+      <span class="case-header-brand">LOUISE <strong>VERGILIO</strong></span>
+      <nav aria-label="{{ languageNavigationLabel }}" style="display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:var(--size-sm);letter-spacing:.08em;">
+        <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR" style="color:var(--color-heading);text-decoration:none;">PT</a>
+        <span class="case-language-divider" aria-hidden="true"></span>
+        <a href="{{ enHref }}" aria-current="{{ enCurrent }}" hreflang="en" style="color:var(--color-heading);text-decoration:none;">EN</a>
+      </nav>
+    </div>
+  </div>
+  <div class="case-nav-spacer" style="height:73px"></div><svg aria-hidden="true" focusable="false" width="373" height="8" viewBox="0 0 373 8" preserveAspectRatio="none" style="position: static; width: 100%; height: 1px; overflow: visible; fill: none; stroke: var(--c-line); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round" data-om-label="Divider"><path d="M 0 5 L 373 3"></path></svg>
+
+  <sc-if value="{{ caseNotFound }}">
+  <main id="case-content" tabindex="-1" class="case-not-found" data-om-label="NotFound">
+    <h1>{{ labels.notFoundTitle }}</h1>
+    <p>{{ labels.notFoundText }}</p>
+    <a href="{{ homeHref }}" class="case-not-found-link">{{ labels.notFoundCta }}</a>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ caseFound }}">
+  <main id="case-content" tabindex="-1" style="max-width:1366px; margin:0 auto; width:100%; box-sizing:border-box;" data-om-label="ContentWidthLock">
+
+  <!-- 1. HEADER -->
+  <header style="padding: 14vh clamp(40px, 5vw, 60px) 0; padding-top: 64px; padding-right: clamp(40px, 5vw, 60px); padding-bottom: 64px; padding-left: clamp(40px, 5vw, 60px)" data-om-label="Hero">
+    <sc-if value="{{ heroYear }}"><p class="case-hero-year">{{ heroYear }}</p></sc-if>
+    <h1 class="case-hero-title">{{ title }}</h1>
+    <div class="case-hero-areas"><sc-for list="{{ heroAreaItems }}" as="area"><span>{{ area }}</span></sc-for></div>
+  </header>
+
+  <!-- 2. MÉTRICAS -->
+  <sc-if value="{{ hasMetrics }}" hint-placeholder-val="{{ true }}" style="display: none">
+    <section style="padding:64px clamp(40px, 5vw, 60px) 0;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:32px;">
+        <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+          <div>
+            <div style="font-size:var(--size-display); font-weight:400; letter-spacing:-0.02em; line-height:1.05;">{{ m.value }}</div>
+            <div style="margin-top:8px; font-size:var(--size-sm); font-weight:400; color:var(--color-body); line-height:1.4;">{{ m.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- 2.5 ABERTURA VISUAL — card Row-desktop (mockup component), 1 imagem/vídeo só -->
+  <sc-if value="{{ hasAberturaVisual }}" hint-placeholder-val="{{ false }}">
+    <section data-om-label="AberturaVisual" style="padding: 0 clamp(40px, 5vw, 60px) 32px">
+      <div style="width: 100%; border-radius:var(--radius-surface, 16px); padding: 32px; box-sizing: border-box; display: flex; justify-content: center; background-color: transparent; opacity: 1; padding-top: 24px; padding-right: 24px; padding-bottom: 24px; padding-left: 24px; height: auto; min-height: 400px; align-items: center" data-om-label="HighlightImage">
+        <div class="case-hero-media" ref="{{ heroZoomFrameRef }}" data-zoom-active="{{ heroZoomActive }}" tabindex="{{ heroZoomTabIndex }}" role="{{ heroZoomRegionRole }}" aria-label="{{ heroZoomRegionLabel }}" aria-describedby="{{ heroZoomDescriptionId }}" onPointerMove="{{ heroZoomMove }}" onPointerDown="{{ heroZoomDown }}" onPointerUp="{{ heroZoomUp }}" onPointerCancel="{{ heroZoomLeave }}" onPointerLeave="{{ heroZoomLeave }}" onKeyDown="{{ heroZoomKeyDown }}" style="width: 100%; max-width: 960px; overflow: hidden; border-radius:var(--radius-surface, 16px); height: auto">
+          <sc-if value="{{ situacaoVideoUrl }}" hint-placeholder-val="{{ false }}">
+            <video ref="{{ aberturaVideoRef }}" src="{{ situacaoVideoUrl }}" style="width: 100%; height: 100%; display: block; object-fit: cover" autoplay="" loop="" muted="" playsinline=""></video>
+          </sc-if>
+          <sc-if value="{{ aberturaImageOnly }}" hint-placeholder-val="{{ false }}">
+            <picture class="case-hero-picture">
+              <sc-if value="{{ heroMobileImage }}"><source media="(max-width: 780px)" srcset="{{ heroMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if>
+              <img src="{{ aberturaImageUrl }}" srcset="{{ aberturaImageSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), calc(100vw - 48px)" width="{{ aberturaImageWidth }}" height="{{ aberturaImageHeight }}" fetchpriority="high" style="display: block; object-fit: contain; width: 100%" alt="{{ labels.showcaseAlt }}">
+            </picture>
+          </sc-if>
+
+          <sc-if value="{{ hasHeroZoom }}" hint-placeholder-val="{{ false }}">
+            <div class="hero-zoom-lens" ref="{{ heroZoomLensRef }}" aria-hidden="true"></div>
+            <button class="hero-zoom-toggle" ref="{{ heroZoomButtonRef }}" type="button" aria-label="{{ heroZoomButtonLabel }}" aria-pressed="{{ heroZoomPressed }}" aria-busy="{{ heroZoomBusy }}" onClick="{{ toggleHeroZoom }}">
+              <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8.5"></circle><path d="m17.2 17.2 3.3 3.3"></path></svg>
+            </button>
+            <span class="hero-zoom-sr" id="hero-zoom-help">{{ heroZoomHelp }}</span>
+            <span class="hero-zoom-sr" role="status" aria-live="polite">{{ heroZoomStatus }}</span>
+            <sc-if value="{{ heroZoomMessage }}"><span class="hero-zoom-feedback" role="alert">{{ heroZoomMessage }}</span></sc-if>
+          </sc-if>
+
+          <sc-if value="{{ needsSituacaoVideoPlaceholder }}" hint-placeholder-val="{{ true }}">
+            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 32px; background: var(--color-neutral);">
+              <span style="font-size:var(--size-sm); font-weight:400; color:var(--color-body);">{{ labels.showcaseSoon }}</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- 3. SITUAÇÃO -->
+  <section id="situacao" data-om-label="Situacao" style="padding-top: 64px; padding-right: clamp(40px, 5vw, 60px); padding-bottom: 64px; padding-left: clamp(40px, 5vw, 60px)">
+    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-accent);">{{ labels.situation }}</h2>
+    <div style="margin-top: var(--section-heading-gap); max-width: 680px; display: flex; flex-direction: column; gap: 16px; width: 100%; height: 100%">
+      <sc-for list="{{ situacao }}" as="p" hint-placeholder-count="2" style="width: 100%; height: 100%">
+        <p style="margin: 0; font-size:var(--size-body); font-weight: 400; line-height: 1.6; letter-spacing: -0.005em; width: 100%; height: 100%">{{ p }}</p>
+      </sc-for>
+    </div>
+  </section>
+
+  <div class="case-divider" data-om-label="Divider" role="separator"></div>
+
+  <!-- 4. TAREFA -->
+  <section style="padding: 64px clamp(40px, 5vw, 60px); display: flex; flex-direction: column" id="tarefa" data-om-label="Tarefa">
+    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); height: 100%">{{ labels.task }}</h2>
+    <div style="margin-top:var(--section-heading-gap); max-width:680px; display:flex; flex-direction:column; gap:16px;">
+      <sc-for list="{{ tarefa }}" as="p" hint-placeholder-count="1">
+        <p style="margin: 0; font-size:var(--size-body); font-weight: 400; line-height: 1.6; letter-spacing: -0.005em">{{ p }}</p>
+      </sc-for>
+    </div>
+  </section><div class="case-divider" data-om-label="Divider" role="separator"></div>
+
+  <!-- 5. AÇÃO -->
+  <section style="padding: 64px clamp(40px, 5vw, 60px); display: flex; width: 100%; flex-direction: column; gap: 24px" id="acao" data-om-label="Acao">
+    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-accent);">{{ labels.action }}</h2>
+    
+      <sc-for list="{{ actions }}" as="a" hint-placeholder-count="5" style="width: 100%; height: 100%">
+        <div id="{{ a.navigationId }}" data-om-label="ActionItem" style="display: flex; position: static; flex-direction: column; align-items: stretch; gap: 8px; max-width: 665px; width: 100%">
+          <h3 style="margin: 0; font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; letter-spacing: -0.005em">{{ a.title }}</h3>
+          <p style="margin: 16px 0 0 0; font-size:var(--size-body); font-weight: 400; margin-top: 0px; line-height: 1.6; letter-spacing: -0.005em">{{ a.text }}</p>
+          <sc-if value="{{ a.researchNote }}"><p class="case-research-note case-action-note">{{ a.researchNote }}</p></sc-if>
+        </div>
+      </sc-for>
+    
+  </section><div class="case-divider" data-om-label="Divider" role="separator"></div>
+
+  <!-- 6. PLACEHOLDER DE IMAGEM (full-bleed, casos sem galeria) -->
+  
+
+  <!-- 6.6 BLOCOS DE IMAGEM INDEPENDENTES (Row-desktop / Grid / 2-mobile / 3-mobile) -->
+  
+
+  <!-- 6.5 HIGHLIGHT ESTRUTURAL (padrão recorrente, abre a seção de imagens) -->
+  <sc-if value="{{ hasHighlight }}" hint-placeholder-val="{{ false }}">
+    
+  </sc-if>
+
+  <!-- 6. TELAS DO PROJETO (galeria detalhada — CONAR) -->
+  <sc-if value="{{ hasGallery }}" hint-placeholder-val="{{ false }}" style="display: none">
+    
+  </sc-if>
+
+
+
+  <!-- Highlights share one hierarchy: a single subject has no tabbar; multiple subjects use accessible tabs. -->
+  <sc-if value="{{ hasStandardHighlights }}">
+    <sc-for list="{{ standardHighlights }}" as="highlight">
+      <section id="{{ highlight.id }}" class="case-section case-feature-section validation-highlight" aria-labelledby="{{ highlight.headingId }}">
+        <div class="validation-heading">
+          <h2 id="{{ highlight.headingId }}" class="section-title">{{ highlight.eyebrow }}</h2>
+          <sc-if value="{{ highlight.intro }}"><p>{{ highlight.intro }}</p></sc-if>
+        </div>
+        <div class="validation-tabs">
+          <sc-if value="{{ highlight.hasTabs }}">
+            <div class="architecture-tabbar" role="tablist" aria-label="{{ highlight.eyebrow }}">
+              <sc-for list="{{ highlight.panels }}" as="panel">
+                <button type="button" class="architecture-tab" id="{{ panel.tabId }}" role="tab" aria-controls="{{ panel.id }}" aria-selected="{{ panel.selected }}" tabindex="{{ panel.tabIndex }}" onClick="{{ panel.select }}" onKeyDown="{{ panel.keyDown }}">{{ panel.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-for list="{{ highlight.panels }}" as="panel">
+            <div class="{{ panel.panelClass }}" id="{{ panel.id }}" role="{{ panel.role }}" aria-labelledby="{{ panel.labelledBy }}" tabindex="{{ panel.panelTabIndex }}" hidden="{{ panel.hidden }}">
+              <sc-if value="{{ panel.heading }}"><h3>{{ panel.heading }}</h3></sc-if>
+              <sc-for list="{{ panel.paragraphs }}" as="paragraph"><p>{{ paragraph }}</p></sc-for>
+              <sc-if value="{{ panel.placeholderLabel }}"><div class="image-placeholder" role="img" aria-label="{{ panel.placeholderLabel }}">{{ panel.placeholderLabel }}</div></sc-if>
+              <sc-if value="{{ panel.hasImages }}">
+                <div class="standard-highlight-images {{ panel.imageClass }}">
+                  <sc-for list="{{ panel.images }}" as="image">
+                    <figure><figcaption class="case-image-title">{{ image.label }}</figcaption><picture class="case-content-picture"><sc-if value="{{ image.mobileImage }}"><source media="(max-width: 780px)" srcset="{{ image.mobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ image.src }}" srcset="{{ image.srcSet }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.label }}" loading="lazy"></picture></figure>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+  </sc-if>
+
+  <sc-if value="{{ hasJourneyHighlight }}" hint-placeholder-val="{{ false }}">
+    <section id="destaque-1" class="case-section case-feature-section validation-highlight" aria-labelledby="journey-heading">
+      <div class="validation-heading">
+        <h2 id="journey-heading" class="section-title">{{ journey.title }}</h2>
+        <p>{{ journey.intro }}</p>
+      </div>
+      <div class="validation-tabs">
+        <div class="architecture-tabbar" role="tablist" aria-label="{{ journey.title }}">
+          <button class="architecture-tab" id="journey-request-tab" type="button" role="tab" aria-controls="journey-request-panel" aria-selected="{{ journeyRequestSelected }}" tabindex="{{ journeyRequestTabIndex }}" onClick="{{ selectJourneyRequest }}" onKeyDown="{{ journeyTabKeyDown }}">{{ journey.requestLabel }}</button>
+          <button class="architecture-tab" id="journey-analysis-tab" type="button" role="tab" aria-controls="journey-analysis-panel" aria-selected="{{ journeyAnalysisSelected }}" tabindex="{{ journeyAnalysisTabIndex }}" onClick="{{ selectJourneyAnalysis }}" onKeyDown="{{ journeyTabKeyDown }}">{{ journey.analysisLabel }}</button>
+        </div>
+        <div class="validation-panel" id="journey-request-panel" role="tabpanel" aria-labelledby="journey-request-tab" tabindex="0" hidden="{{ journeyRequestHidden }}">
+          <h3>{{ journey.requestTitle }}</h3><p>{{ journey.requestIntro }}</p>
+          <div class="journey-points"><sc-for list="{{ journey.requestPoints }}" as="point" hint-placeholder-count="3"><div><h4>{{ point.title }}</h4><p>{{ point.text }}</p></div></sc-for></div>
+          <picture class="case-content-picture"><sc-if value="{{ journey.requestMobileImage }}"><source media="(max-width: 780px)" srcset="{{ journey.requestMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img class="journey-image" src="{{ journey.requestImage }}" srcset="{{ journey.requestSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 64px), 1182px" width="3840" height="2160" alt="{{ journey.requestAlt }}" loading="lazy"></picture>
+        </div>
+        <div class="validation-panel" id="journey-analysis-panel" role="tabpanel" aria-labelledby="journey-analysis-tab" tabindex="0" hidden="{{ journeyAnalysisHidden }}">
+          <h3>{{ journey.analysisTitle }}</h3><p>{{ journey.analysisIntro }}</p>
+          <div class="journey-points"><sc-for list="{{ journey.analysisPoints }}" as="point" hint-placeholder-count="3"><div><h4>{{ point.title }}</h4><p>{{ point.text }}</p></div></sc-for></div>
+          <sc-if value="{{ journey.analysisResearchNote }}"><aside class="case-research-note case-action-note">{{ journey.analysisResearchNote }}</aside></sc-if>
+          <picture class="case-content-picture"><sc-if value="{{ journey.analysisMobileImage }}"><source media="(max-width: 780px)" srcset="{{ journey.analysisMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img class="journey-image" src="{{ journey.analysisImage }}" srcset="{{ journey.analysisSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 64px), 1182px" width="{{ journey.analysisWidth }}" height="{{ journey.analysisHeight }}" alt="{{ journey.analysisAlt }}" loading="lazy"></picture>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ hasValidationHighlight }}" hint-placeholder-val="{{ false }}">
+    <section id="destaque-1" class="case-section case-feature-section validation-highlight" aria-labelledby="validation-heading">
+      <div class="validation-heading">
+        <h2 id="validation-heading" class="section-title">{{ validation.title }}</h2>
+        <p>{{ validation.intro }}</p>
+      </div>
+      <div class="validation-tabs">
+        <div class="architecture-tabbar" role="tablist" aria-label="{{ validation.title }}">
+          <button class="architecture-tab" id="validation-flow-tab" type="button" role="tab" aria-controls="validation-flow-panel" aria-selected="{{ validationFlowSelected }}" tabindex="{{ validationFlowTabIndex }}" onClick="{{ selectValidationFlow }}" onKeyDown="{{ validationTabKeyDown }}">{{ validation.flowLabel }}</button>
+          <button class="architecture-tab" id="validation-case-tab" type="button" role="tab" aria-controls="validation-case-panel" aria-selected="{{ validationCaseSelected }}" tabindex="{{ validationCaseTabIndex }}" onClick="{{ selectValidationCase }}" onKeyDown="{{ validationTabKeyDown }}">{{ validation.caseLabel }}</button>
+        </div>
+        <div class="validation-panel" id="validation-flow-panel" role="tabpanel" aria-labelledby="validation-flow-tab" tabindex="0" hidden="{{ validationFlowHidden }}">
+          <p>{{ validation.flowIntro }}</p>
+          <ol class="validation-steps">
+            <sc-for list="{{ validation.steps }}" as="step" hint-placeholder-count="4">
+              <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+            </sc-for>
+          </ol>
+        </div>
+        <div class="validation-panel" id="validation-case-panel" role="tabpanel" aria-labelledby="validation-case-tab" tabindex="0" hidden="{{ validationCaseHidden }}">
+          <h3>{{ validation.caseTitle }}</h3>
+          <p>{{ validation.caseIntro }}</p>
+          <div class="validation-changes">
+            <sc-for list="{{ validation.changes }}" as="change" hint-placeholder-count="3">
+              <div class="validation-change"><h4>{{ change.title }}</h4><p>{{ change.text }}</p></div>
+            </sc-for>
+          </div>
+          <div class="validation-comparison">
+            <sc-for list="{{ validation.images }}" as="image" hint-placeholder-count="1">
+              <figure>
+                <figcaption>{{ image.label }}</figcaption>
+                <picture class="case-content-picture"><sc-if value="{{ image.mobileImage }}"><source media="(max-width: 780px)" srcset="{{ image.mobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ image.src }}" srcset="{{ image.srcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 64px), 1182px" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.alt }}" loading="lazy" decoding="async"></picture>
+                <p>{{ image.caption }}</p>
+              </figure>
+            </sc-for>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- 7. RESULTADO -->
+  <sc-if value="{{ hasHighlightPrimary }}" hint-placeholder-val="{{ false }}">
+  <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 64px; padding-top: 124px; padding-right: clamp(40px, 5vw, 60px); padding-bottom: 64px; padding-left: clamp(40px, 5vw, 60px); font-size:var(--size-body)" id="destaque-1" data-om-label="highlightSection">
+      <div style="box-sizing: border-box; display: flex; flex-direction: row; gap: 56px; position: relative;">
+        <div style="font-size:var(--size-body); font-family: var(--font-display); display: flex; max-width: 942px; width: 100%; gap: 8px; flex-direction: column;" data-om-label="Left Column">
+          <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--header-h, 80px) + 24px); align-self: flex-start; width: 100%" data-om-label="Info">
+            <div class="section-title" style="font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent);">{{ highlightPrimary.eyebrow }}</div>
+            <sc-if value="{{ highlightPrimary.summary }}" hint-placeholder-val="{{ true }}">
+            <span class="case-highlight-subtitle" style="white-space: pre-wrap; width: 100%; display: block; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; letter-spacing:-0.005em; color:var(--color-heading); line-height:1.6">{{ highlightPrimary.summary }}</span>
+            </sc-if>
+          </div>
+        </div>
+        <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; width: 100%;" data-om-label="Right Column">
+          <sc-if value="{{ hasArchitectureTabs }}" hint-placeholder-val="{{ false }}">
+            <div class="architecture-tabbar" role="tablist" aria-label="{{ architectureTabsLabel }}">
+              <button class="architecture-tab" id="architecture-sitemap-tab" type="button" role="tab" aria-controls="architecture-sitemap-panel" aria-selected="{{ sitemapSelected }}" tabindex="{{ sitemapTabIndex }}" onClick="{{ selectSitemap }}" onKeyDown="{{ architectureTabKeyDown }}">{{ sitemapTabLabel }}</button>
+              <button class="architecture-tab" id="architecture-decisions-tab" type="button" role="tab" aria-controls="architecture-decisions-panel" aria-selected="{{ decisionsSelected }}" tabindex="{{ decisionsTabIndex }}" onClick="{{ selectDecisions }}" onKeyDown="{{ architectureTabKeyDown }}">{{ decisionsTabLabel }}</button>
+              <button class="architecture-tab" id="architecture-progressive-tab" type="button" role="tab" aria-controls="architecture-progressive-panel" aria-selected="{{ progressiveSelected }}" tabindex="{{ progressiveTabIndex }}" onClick="{{ selectProgressive }}" onKeyDown="{{ architectureTabKeyDown }}">{{ progressiveTabLabel }}</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasHighlightPrimary }}" hint-placeholder-val="{{ true }}">
+            <div class="sitemap-panel" id="architecture-sitemap-panel" hidden="{{ sitemapHidden }}" role="{{ sitemapPanelRole }}" aria-labelledby="{{ sitemapPanelLabel }}" tabindex="{{ sitemapPanelTabIndex }}">
+          <span style="white-space: pre-wrap; width: 100%; display: inline-block; font-size:var(--size-body); line-height: 1.6; letter-spacing: -0.005em">{{ highlightPrimary.text }}</span>
+
+          <sc-if value="{{ highlightPrimary.isLabeled }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 32px; width: 100%; flex-direction: column">
+              <sc-for list="{{ highlightPrimary.images }}" as="img" hint-placeholder-count="3">
+                <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+                  <span class="case-image-title" style="color: var(--color-heading); font-size:var(--size-sm); letter-spacing: -0.08px; font-weight: 400">{{ img.label }}</span>
+                  <img src="{{ img.src }}" style="box-sizing: border-box; width: 100%; height: auto; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ img.label }}">
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ highlightPrimary.isFull }}" hint-placeholder-val="{{ false }}">
+            <img src="{{ highlightPrimary.fullImage.src }}" data-om-label="HighlightFullImage" style="box-sizing: border-box; width: 100%; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ highlightPrimary.fullImage.label }}">
+          </sc-if>
+
+          <sc-if value="{{ highlightPrimary.isGrid2 }}" hint-placeholder-val="{{ false }}">
+            <div class="sitemap-images" style="display: flex; flex-direction: column; gap: 24px; width: 100%">
+              <sc-for list="{{ highlightPrimary.images }}" as="img" hint-placeholder-count="2">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+                  <span class="case-image-title" style="font-size:var(--size-sm); color: var(--color-heading); font-weight: 400">{{ img.label }}</span><img src="{{ img.src }}" srcset="{{ img.srcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width: 1366px) calc((100vw - 2 * clamp(40px, 5vw, 60px) - 136px) / 2), 555px" style="width: 100%; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ img.label }}">
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+            </div>
+          </sc-if>
+      <sc-if value="{{ hasArchitectureTabs }}" hint-placeholder-val="{{ false }}">
+        <div id="architecture-decisions-panel" hidden="{{ decisionsHidden }}" role="tabpanel" aria-labelledby="architecture-decisions-tab" tabindex="0">
+        <div class="decision-intro-frame"><p class="decision-intro">{{ highlightSecondary.text }}</p></div>
+        <div class="architecture-matrix-frame" role="region" aria-label="{{ decisionsTabLabel }}" tabindex="0">
+        <div role="table" class="architecture-matrix" aria-label="{{ decisionsTabLabel }}">
+          <div role="rowgroup" class="matrix-head"><div role="row" class="matrix-row">
+            <div role="cell" class="matrix-cell matrix-corner"></div>
+            <sc-for list="{{ highlightSecondary.decisions }}" as="d" hint-placeholder-count="5">
+              <div role="columnheader" class="matrix-cell matrix-column-header">{{ d.category }}</div>
+            </sc-for>
+          </div></div>
+          <div role="rowgroup" class="matrix-body">
+            <div role="row" class="matrix-row">
+              <div role="rowheader" class="matrix-cell matrix-row-header">{{ matrixTitleLabel }}</div>
+              <sc-for list="{{ highlightSecondary.decisions }}" as="d" hint-placeholder-count="5"><div role="cell" class="matrix-cell"><h3>{{ d.title }}</h3></div></sc-for>
+            </div>
+            <div role="row" class="matrix-row matrix-decision-row">
+              <div role="rowheader" class="matrix-cell matrix-row-header">{{ highlightSecondary.decisionLabels.decision }}</div>
+              <sc-for list="{{ highlightSecondary.decisions }}" as="d" hint-placeholder-count="5"><div role="cell" class="matrix-cell"><p>{{ d.decision }}</p></div></sc-for>
+            </div>
+            <div role="row" class="matrix-row">
+              <div role="rowheader" class="matrix-cell matrix-row-header">{{ highlightSecondary.decisionLabels.context }}</div>
+              <sc-for list="{{ highlightSecondary.decisions }}" as="d" hint-placeholder-count="5"><div role="cell" class="matrix-cell"><p>{{ d.context }}</p></div></sc-for>
+            </div>
+            <div role="row" class="matrix-row">
+              <div role="rowheader" class="matrix-cell matrix-row-header">{{ highlightSecondary.decisionLabels.impact }}</div>
+              <sc-for list="{{ highlightSecondary.decisions }}" as="d" hint-placeholder-count="5"><div role="cell" class="matrix-cell"><p>{{ d.impact }}</p></div></sc-for>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="architecture-decisions">
+          <sc-for list="{{ highlightSecondary.decisions }}" as="d" hint-placeholder-count="5">
+            <article class="architecture-decision">
+              <div class="decision-card-header">
+                <h3 class="case-image-title">{{ d.title }}</h3>
+                <div class="decision-category">{{ d.category }}</div>
+              </div>
+              <div class="decision-fields">
+                <div><h4 class="case-image-title">{{ highlightSecondary.decisionLabels.decision }}</h4><p>{{ d.decision }}</p></div>
+                <div class="decision-desktop-field"><h4 class="case-image-title">{{ highlightSecondary.decisionLabels.context }}</h4><p>{{ d.context }}</p></div>
+                <details class="decision-disclosure">
+                  <summary class="case-image-title">{{ highlightSecondary.decisionLabels.context }}</summary>
+                  <p>{{ d.context }}</p>
+                </details>
+                <div class="decision-desktop-field"><h4 class="case-image-title">{{ highlightSecondary.decisionLabels.impact }}</h4><p>{{ d.impact }}</p></div>
+                <details class="decision-disclosure">
+                  <summary class="case-image-title">{{ highlightSecondary.decisionLabels.impact }}</summary>
+                  <p>{{ d.impact }}</p>
+                </details>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+        </div>
+        <div id="architecture-progressive-panel" hidden="{{ progressiveHidden }}" role="tabpanel" aria-labelledby="architecture-progressive-tab" tabindex="0">
+          <sc-for list="{{ progressiveDisclosure.flows }}" as="flow" hint-placeholder-count="2">
+            <figure class="conar-progressive-flow">
+              <figcaption>
+                <h3 class="case-image-title">{{ flow.title }}</h3>
+                <p>{{ flow.text }}</p>
+                <sc-if value="{{ flow.note }}"><p>{{ flow.note }}</p></sc-if>
+              </figcaption>
+              <img src="{{ flow.src }}" srcset="{{ flow.srcSet }}" sizes="(max-width:780px) calc(100vw - 48px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 128px), 1118px" width="{{ flow.width }}" height="{{ flow.height }}" loading="lazy" decoding="async" alt="{{ flow.alt }}">
+            </figure>
+          </sc-for>
+        </div>
+        <p class="case-research-note">{{ architectureResearch.note }}</p>
+      </sc-if>
+        </div>
+      </div>
+  </div>
+  <div class="case-divider" data-om-label="Divider" role="separator"></div>
+</sc-if>
+
+  <!-- 6.7 HIGHLIGHT SECUNDÁRIO (vertical: título > imagem grande OU 2 lado a lado > texto) -->
+  <sc-if value="{{ hasHighlightSecondary }}" hint-placeholder-val="{{ false }}">
+  <div style="box-sizing: border-box; padding: 0 clamp(40px, 5vw, 60px) 64px; font-size:var(--size-body); display: flex" id="destaque-2" data-om-label="highlightSectionSecondary">
+    <div class="{{ highlightSecondary.contentClass }}" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 942px; width: 100%">
+      <div class="case-section-heading">
+      <div class="section-title" style="font-family:var(--font-display); font-size:var(--size-sm); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent);">{{ highlightSecondary.eyebrow }}</div>
+      <sc-if value="{{ highlightSecondary.title }}" hint-placeholder-val="{{ false }}">
+        <span class="case-highlight-subtitle" style="white-space: pre-wrap; width: 100%; display: block; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; letter-spacing:-0.005em; color:var(--color-heading); line-height:1.6">{{ highlightSecondary.title }}</span>
+      </sc-if>
+      
+
+      </div>
+      <sc-if value="{{ highlightSecondary.isGrid2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: row; gap: 24px; flex-wrap: wrap;">
+          <sc-for list="{{ highlightSecondary.images }}" as="img" hint-placeholder-count="2">
+            <div style="flex: 1; min-width: clamp(200px, 100%, 500px); display: flex; flex-direction: column; gap: 10px;">
+              <span class="case-image-title" style="font-size:var(--size-sm); color: var(--color-heading); font-weight: 400">{{ img.label }}</span><img src="{{ img.src }}" style="width: 100%; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ img.label }}">
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ highlightSecondary.isGrid30_70 }}" hint-placeholder-val="{{ false }}">
+        <div class="agf-level-images" style="display: flex; flex-direction: row; gap: 24px; width: 100%;">
+          <sc-for list="{{ highlightSecondary.images }}" as="img" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+              <span class="case-image-title" style="font-size:var(--size-sm); color: var(--color-heading); font-weight: 400">{{ img.label }}</span><div class="agf-level-image-frame"><img src="{{ img.src }}" style="width: 100%; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ img.label }}"></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ highlightSecondary.isFull }}" hint-placeholder-val="{{ false }}" style="width: 100%">
+      <img src="{{ highlightSecondary.fullImage.src }}" data-om-label="HighlightFullImage" style="box-sizing: border-box; width: 100%; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ highlightSecondary.fullImage.label }}">
+      </sc-if>
+
+      <sc-if value="{{ highlightSecondary.isText }}" hint-placeholder-val="{{ false }}">
+        <div class="decision-intro-frame"><p class="decision-intro">{{ highlightSecondary.text }}</p></div>
+        <div class="architecture-decisions">
+          <sc-for list="{{ highlightSecondary.decisions }}" as="d" hint-placeholder-count="5">
+            <article class="architecture-decision">
+              <div class="decision-card-header">
+                <h3 class="case-image-title">{{ d.title }}</h3>
+                <div class="decision-category">{{ d.category }}</div>
+              </div>
+              <div class="decision-fields">
+                <div><h4 class="case-image-title">{{ highlightSecondary.decisionLabels.decision }}</h4><p>{{ d.decision }}</p></div>
+                <div class="decision-desktop-field"><h4 class="case-image-title">{{ highlightSecondary.decisionLabels.context }}</h4><p>{{ d.context }}</p></div>
+                <details class="decision-disclosure">
+                  <summary class="case-image-title">{{ highlightSecondary.decisionLabels.context }}</summary>
+                  <p>{{ d.context }}</p>
+                </details>
+                <div class="decision-desktop-field"><h4 class="case-image-title">{{ highlightSecondary.decisionLabels.impact }}</h4><p>{{ d.impact }}</p></div>
+                <details class="decision-disclosure">
+                  <summary class="case-image-title">{{ highlightSecondary.decisionLabels.impact }}</summary>
+                  <p>{{ d.impact }}</p>
+                </details>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ highlightSecondary.showTrailingText }}" hint-placeholder-val="{{ true }}">
+      <span style="white-space: pre-wrap; width: 100%; display: inline-block; font-size:var(--size-body); line-height: 1.6; letter-spacing: -0.005em">{{ highlightSecondary.text }}</span>
+      </sc-if>
+    </div>
+  </div>
+  <div class="case-divider" data-om-label="Divider" role="separator"></div>
+</sc-if>
+
+  <sc-if value="{{ hasComponentsGallery }}" hint-placeholder-val="{{ false }}">
+    <section id="feature-components" class="case-section case-feature-section" aria-labelledby="components-heading" style="display:flex; flex-direction:column; gap:32px" data-om-label="Components">
+      <div class="components-content" style="display:flex; flex-direction:column; gap:32px;">
+        <div class="components-heading">
+          <h2 id="components-heading" class="components-eyebrow section-title">{{ componentsTitle }}</h2>
+          <sc-if value="{{ gallery.overviewCaption }}"><p class="case-highlight-subtitle">{{ gallery.overviewCaption }}</p></sc-if>
+          <sc-if value="{{ gallery.researchNote }}"><p class="case-research-note case-action-note">{{ gallery.researchNote }}</p></sc-if>
+        </div>
+        <sc-if value="{{ gallery.overviewImage }}">
+          <figure class="components-overview">
+            <picture class="case-content-picture"><sc-if value="{{ gallery.overviewMobileImage }}"><source media="(max-width: 780px)" srcset="{{ gallery.overviewMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ gallery.overviewImage }}" srcset="{{ gallery.overviewSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), calc(100vw - 2 * clamp(40px, 5vw, 60px))" width="{{ gallery.overviewWidth }}" height="{{ gallery.overviewHeight }}" loading="lazy" alt="{{ gallery.overviewAlt }}"></picture>
+          </figure>
+        </sc-if>
+        <sc-if value="{{ hasLegacyComponents }}" hint-placeholder-val="{{ false }}">
+        <div class="components-legacy">
+        <div class="cn-dg" style="grid-template-columns:repeat(3, 1fr); gap:16px;">
+          <sc-for list="{{ gallery.block5Headers }}" as="h" hint-placeholder-count="3">
+            <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><div class="case-image-title" style="font-size:var(--size-sm); color: var(--color-body)">{{ h.name }} <span style="color:var(--color-heading);">— {{ h.note }}</span></div><div style="display: flex; flex-direction: column; gap: 8px; background-color: var(--color-neutral); align-items: center; justify-content: space-between; padding-top: 24px; padding-right: 24px; padding-bottom: 24px; padding-left: 24px; border-radius:var(--radius-card); height: 100%">
+              <img src="{{ h.desktop }}" style="width: 100%; border-radius:var(--radius-surface, 16px); display: block" alt="{{ h.name }}">
+              <img src="{{ h.mobile }}" style="width: 60%; display: block" alt="{{ h.name }} mobile">
+              
+            </div></div>
+          </sc-for>
+        </div><p class="components-legacy-intro" style="margin: 0; font-size:var(--size-sm); line-height: 1.6; color: var(--color-body); max-width: 680px">{{ gallery.headersCaption }}</p>
+        <div class="cn-m component-header-previews" style="flex-direction:column; gap:20px;">
+          <sc-for list="{{ gallery.block5Headers }}" as="h" hint-placeholder-count="3">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="component-header-images" style="display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap;">
+                <img src="{{ h.desktop }}" style="width:100%; max-width: 100%; border-radius:var(--radius-surface, 16px); display:block;" alt="{{ h.name }}">
+                <img src="{{ h.mobile }}" style="width:100%; max-width: 100%; border-radius:var(--radius-surface, 16px); display:block;" alt="{{ h.name }} mobile">
+              </div>
+              <div class="case-image-title" style="font-size:var(--size-sm); color:var(--color-body);">{{ h.name }} <span style="color:var(--color-heading);">— {{ h.note }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+        
+
+        <img src="{{ gallery.buttonsImg }}" style="width: 100%; border-radius:var(--radius-surface, 16px); display: block" alt="Buttons" data-om-label="Button-img"><p style="margin: 0; font-size:var(--size-sm); line-height: 1.6; color: var(--color-body); max-width: 680px">{{ gallery.buttonsCaption }}</p>
+        </div>
+        </sc-if>
+        
+
+        
+        
+      </div>
+    </section>
+    <div class="case-divider" data-om-label="Divider" role="separator"></div>
+  </sc-if>
+  <sc-if value="{{ hasImageBlocks }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 0 clamp(40px, 5vw, 60px) 64px; padding-top: 64px; display: flex; flex-direction: column; gap: 64px" data-om-label="ImageBlocks">
+      <sc-for list="{{ imageBlocks }}" as="ib" hint-placeholder-count="1">
+        <section style="display:flex; flex-direction:column; gap:16px; margin-bottom:32px" data-om-label="ImageBlock">
+          <sc-if value="{{ ib.isFirst }}" hint-placeholder-val="{{ true }}">
+      <div class="section-title" style="font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-accent); margin-bottom:32px">{{ imageLabel }}</div>
+          </sc-if>
+          <sc-if value="{{ ib.caption }}" hint-placeholder-val="{{ false }}">
+            <span class="case-image-caption" style="font-size:var(--size-sm); color:var(--color-body); line-height:1.5">{{ ib.caption }}</span>
+          </sc-if>
+          <sc-if value="{{ ib.isRowDesktop }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:row; gap:24px; background:var(--color-background); border-radius:var(--radius-card); padding:32px; box-sizing:border-box; flex-wrap: wrap;">
+              <sc-for list="{{ ib.images }}" as="src" hint-placeholder-count="3">
+                <img src="{{ src }}" style="flex:1; min-width: clamp(200px, 100%, 400px); width:100%; height:auto; box-sizing:border-box; border-radius:var(--radius-surface, 16px); display:block; object-fit:contain;" alt="">
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ib.isFull }}" hint-placeholder-val="{{ false }}">
+            <img src="{{ ib.src }}" style="width:100%; border-radius:var(--radius-surface, 16px); display:block" alt="">
+          </sc-if><sc-if value="{{ ib.text }}" hint-placeholder-val="{{ false }}">
+            
+          </sc-if>
+          <sc-if value="{{ ib.isTitled }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; gap:24px">
+              <h3 class="case-image-title" style="margin:0; font-family:var(--font-text); font-size:var(--size-sm); font-weight:400; letter-spacing:-0.08px; color:var(--color-heading)">{{ ib.title }}</h3>
+              <img src="{{ ib.src }}" style="width:100%; border-radius:var(--radius-surface, 16px); display:block" alt="{{ ib.title }}"><p style="margin:0; font-size:var(--size-body); font-weight:400; line-height:1.6; letter-spacing: -0.005em; max-width:680px">{{ ib.text }}</p>
+            </div>
+          </sc-if>
+          
+        </section>
+        <div class="case-divider" data-om-label="Divider" role="separator"></div>
+      </sc-for>
+    </div>
+    <div class="case-divider" data-om-label="Divider" role="separator"></div>
+  </sc-if>
+
+  <section id="resultados" data-om-label="Resultados" style="padding:64px clamp(40px,5vw,60px)">
+    <h2 class="section-title" style="margin:0; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; text-transform:uppercase; letter-spacing:.1em; color:var(--color-accent)">{{ labels.result }}</h2>
+    <div style="margin-top:var(--section-heading-gap); max-width:680px; display:flex; flex-direction:column; gap:16px">
+      <sc-for list="{{ resultadoPara }}" as="p"><p style="margin:0; font-size:var(--size-body); line-height:1.6; letter-spacing:-.005em">{{ p }}</p></sc-for>
+    </div>
+    <sc-if value="{{ hasResultMetrics }}"><div style="margin-top:32px; max-width:680px; display:flex; flex-direction:column; gap:14px"><sc-for list="{{ resultMetrics }}" as="m"><div style="display:flex; align-items:baseline; gap:14px"><span style="font-size:var(--size-lead); white-space:nowrap; min-width:88px">{{ m.value }}</span><span style="font-size:var(--size-sm); color:var(--color-body)">{{ m.label }}</span></div></sc-for></div></sc-if>
+    <sc-if value="{{ hasResultList }}"><div style="margin-top:32px; max-width:680px; display:flex; flex-direction:column"><sc-for list="{{ resultList }}" as="r"><p class="result-item" style="margin:0; padding:14px 0; font-size:var(--size-body); line-height:1.6; letter-spacing:-.005em">{{ r }}</p></sc-for></div></sc-if>
+    <sc-if value="{{ hasNote }}"><p style="margin:36px 0 0; max-width:680px; font-style:italic; font-size:var(--size-sm); color:var(--color-body); line-height:1.6">{{ note }}</p></sc-if>
+  </section><div class="case-divider" data-om-label="Divider" role="separator"></div>
+
+  <!-- Same visual component as the home’s other projects, with live case links. -->
+  <dc-import name="ProjectList" items="{{ navCases }}" title="{{ labels.otherCases }}" cta="{{ labels.viewProject }}"></dc-import>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div style="max-width:1366px; margin:0 auto; width:100%;">
+  <dc-import name="Footer" case-navigation="{{ true }}" sections="{{ caseNavigationItems }}" floating="{{ true }}" back-to-top="{{ backToTop }}" hint-size="100%,260px"></dc-import>
+
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;case&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;conar&quot;,&quot;options&quot;:[&quot;agf&quot;,&quot;conar&quot;,&quot;junto&quot;,&quot;potence&quot;,&quot;ccr&quot;,&quot;bauducco&quot;,&quot;allie&quot;,&quot;genial&quot;,&quot;fabi&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.rootRef = React.createRef();
+    this.cursorRef = React.createRef();
+    this.aberturaVideoRef = React.createRef();
+    this.headerRef = React.createRef();
+    this.heroZoomFrameRef = React.createRef();
+    this.heroZoomLensRef = React.createRef();
+    this.heroZoomButtonRef = React.createRef();
+    let slug = props.case || null;
+    let requested = null;
+    try {
+      requested = new URLSearchParams(window.location.search).get("case");
+      if (requested) slug = requested;
+    } catch (e) {}
+    this.state = { heroZoomDesktop: !window.matchMedia("(max-width: 780px)").matches, slug: slug || "agf", standardHighlightTabs: {}, architectureTab: "sitemap", validationTab: "flow", journeyTab: "request", heroZoomActive: false, heroZoomLoading: false, heroZoomError: false };
+    this.ORDER = (window.CASES_DATA && window.CASES_DATA.ORDER) || [];
+    this.CASES = (window.CASES_DATA && window.CASES_DATA.CASES) || {};
+    // Identificador pedido no endereço que não existe na base: não renderiza o
+    // modelo vazio nem conta como abertura de case.
+    this.state.notFound = !!requested && !Object.prototype.hasOwnProperty.call(this.CASES, requested);
+    this.trackCaseViewed = (s) => {
+      if (!Object.prototype.hasOwnProperty.call(this.CASES, s)) return;
+      try { window.posthog && window.posthog.capture("case_viewed", { case: s }); } catch (e) {}
+    };
+  }
+
+  ORDER = ["conar", "ccr", "junto", "agf", "potence", "minhaxbz"];
+  CASES = {};
+
+
+  nav(slug) {
+    return (e) => {
+      if (e) e.preventDefault();
+      this.stopHeroZoom();
+      this.setState({ slug, standardHighlightTabs: {}, architectureTab: "sitemap", validationTab: "flow", journeyTab: "request", heroZoomActive: false, heroZoomLoading: false, heroZoomError: false });
+      try { window.history.replaceState(null, "", window.PORTFOLIO_I18N.caseHref(slug)); } catch (er) {}
+      try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (er) {}
+      const selected = this.CASES[slug];
+      if (selected) window.PORTFOLIO_I18N.setMeta({ title: selected.title + " — Louise Vergilio", description: selected.cardDescription || selected.subtitle });
+      this.trackCaseViewed(slug);
+    };
+  }
+
+
+  selectStandardHighlightTab(blockIndex, panelIndex) {
+    this.setState({ standardHighlightTabs:{...(this.state.standardHighlightTabs || {}), [blockIndex]:panelIndex} });
+  }
+
+  standardHighlightTabKeyDown(event, blockIndex) {
+    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+    const tabs = Array.from(event.currentTarget.parentElement.querySelectorAll('[role="tab"]'));
+    const current = tabs.indexOf(event.currentTarget);
+    const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    this.selectStandardHighlightTab(blockIndex, next);
+    tabs[next]?.focus();
+  }
+
+  stopHeroZoom() {
+    this._heroZoomActive = false;
+    this._heroZoomLoadId = (this._heroZoomLoadId || 0) + 1;
+    if (this.heroZoomLensRef.current) this.heroZoomLensRef.current.style.display = "none";
+    this.setState({ heroZoomActive: false, heroZoomLoading: false, heroZoomError: false });
+  }
+
+  toggleHeroZoom(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (this._heroZoomActive) { this.stopHeroZoom(); return; }
+    const frame = this.heroZoomFrameRef.current;
+    const image = frame && frame.querySelector(".case-hero-picture img");
+    const config = this.CASES[this.state.slug] || {};
+    if (!image || !config.heroZoom?.enabled || !this.state.heroZoomDesktop) return;
+    this._heroZoomActive = true;
+    this._heroZoomPoint = { x: 0.5, y: 0.5 };
+    const mobile = window.matchMedia("(max-width: 780px)").matches;
+    const source = (mobile && (config.heroZoom.mobileImage || config.heroMobileImage)) || config.heroZoom.image || config.aberturaImageUrl || image.currentSrc;
+    const loadId = this._heroZoomLoadId = (this._heroZoomLoadId || 0) + 1;
+    this.setState({ heroZoomActive: true, heroZoomLoading: true, heroZoomError: false });
+    const fullImage = new Image();
+    fullImage.onload = () => {
+      if (!this._heroZoomActive || loadId !== this._heroZoomLoadId) return;
+      this._heroZoomSource = fullImage.src;
+      this._heroZoomReady = loadId;
+      this.setState({ heroZoomLoading: false }, () => this.paintHeroZoom());
+    };
+    fullImage.onerror = () => {
+      if (loadId !== this._heroZoomLoadId) return;
+      this._heroZoomActive = false;
+      this.setState({ heroZoomActive: false, heroZoomLoading: false, heroZoomError: true });
+    };
+    fullImage.src = source;
+  }
+
+  paintHeroZoom() {
+    if (!this._heroZoomActive || this._heroZoomReady !== this._heroZoomLoadId) return;
+    const frame = this.heroZoomFrameRef.current;
+    const lens = this.heroZoomLensRef.current;
+    const image = frame && frame.querySelector(".case-hero-picture img");
+    if (!lens || !image) return;
+    const rect = image.getBoundingClientRect(), parent = frame.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const config = this.CASES[this.state.slug]?.heroZoom || {};
+    const scale = Math.max(1.5, Math.min(6, Number(config.scale) || 3));
+    const width = Math.min(280, rect.width * 0.75, rect.height * 0.9), height = width;
+    const point = this._heroZoomPoint || { x: 0.5, y: 0.5 };
+    const x = point.x * rect.width, y = point.y * rect.height;
+    const left = Math.max(0, Math.min(rect.width - width, x - width / 2));
+    const top = Math.max(0, Math.min(rect.height - height, y - height / 2));
+    const bgX = -Math.max(0, Math.min(rect.width * scale - width, x * scale - width / 2));
+    const bgY = -Math.max(0, Math.min(rect.height * scale - height, y * scale - height / 2));
+    Object.assign(lens.style, {
+      display: "block", width: width + "px", height: height + "px",
+      transform: `translate(${left + rect.left - parent.left}px, ${top + rect.top - parent.top}px)`,
+      backgroundImage: `url(${JSON.stringify(this._heroZoomSource)})`,
+      backgroundSize: `${rect.width * scale}px ${rect.height * scale}px`,
+      backgroundPosition: `${bgX}px ${bgY}px`
+    });
+  }
+
+  moveHeroZoom(event) {
+    if (!this._heroZoomActive || event.target.closest(".hero-zoom-toggle")) return;
+    const image = this.heroZoomFrameRef.current?.querySelector(".case-hero-picture img");
+    if (!image) return;
+    const rect = image.getBoundingClientRect();
+    this._heroZoomPoint = {
+      x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+      y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+    };
+    this.paintHeroZoom();
+  }
+
+  keyHeroZoom(event) {
+    if (!this._heroZoomActive) return;
+    if (event.key === "Escape") {
+      event.preventDefault(); this.stopHeroZoom(); this.heroZoomButtonRef.current?.focus(); return;
+    }
+    if (event.target.closest(".hero-zoom-toggle")) return;
+    const directions = { ArrowLeft: [-0.05, 0], ArrowRight: [0.05, 0], ArrowUp: [0, -0.05], ArrowDown: [0, 0.05] };
+    if (!directions[event.key]) return;
+    event.preventDefault();
+    const point = this._heroZoomPoint || { x: 0.5, y: 0.5 }, delta = directions[event.key];
+    this._heroZoomPoint = { x: Math.max(0, Math.min(1, point.x + delta[0])), y: Math.max(0, Math.min(1, point.y + delta[1])) };
+    this.paintHeroZoom();
+  }
+
+  renderVals() {
+    const i18n = window.PORTFOLIO_I18N;
+    const order = this.ORDER.length ? this.ORDER : ["agf"];
+    const hasData = this.CASES[this.state.slug || "agf"];
+    const slug = hasData ? this.state.slug : (this.ORDER[0] || "agf");
+    const c = hasData ? this.CASES[slug] : {};
+    const heroZoomAvailable = !!c.heroZoom?.enabled && !c.situacaoVideoUrl && this.state.heroZoomDesktop;
+    const idx = order.indexOf(slug);
+    const prevSlug = order[(idx - 1 + order.length) % order.length];
+    const nextSlug = order[(idx + 1) % order.length];
+
+    return {
+      skipHref: window.location.pathname + window.location.search + '#case-content',
+      skipLabel: i18n.isEnglish ? 'Skip to content' : 'Pular para o conteúdo',
+      languageNavigationLabel: i18n.isEnglish ? 'Language' : 'Idioma',
+      rootRef: this.rootRef,
+      cursorRef: this.cursorRef,
+      aberturaVideoRef: this.aberturaVideoRef,
+      headerRef: this.headerRef,
+      headerInitiallyHidden: window.matchMedia("(max-width: 780px)").matches && window.scrollY <= 0 ? true : undefined,
+
+      heroZoomFrameRef: this.heroZoomFrameRef,
+      heroZoomLensRef: this.heroZoomLensRef,
+      heroZoomButtonRef: this.heroZoomButtonRef,
+      hasHeroZoom: heroZoomAvailable,
+      heroZoomActive: this.state.heroZoomActive ? "true" : "false",
+      heroZoomPressed: this.state.heroZoomActive ? "true" : "false",
+      heroZoomBusy: this.state.heroZoomLoading ? "true" : "false",
+      heroZoomTabIndex: heroZoomAvailable && this.state.heroZoomActive ? 0 : undefined,
+      heroZoomRegionRole: heroZoomAvailable ? "region" : undefined,
+      heroZoomRegionLabel: heroZoomAvailable ? (i18n.isEnglish ? "Project image with optional magnifier" : "Imagem do projeto com lupa opcional") : undefined,
+      heroZoomDescriptionId: heroZoomAvailable ? "hero-zoom-help" : undefined,
+      heroZoomButtonLabel: i18n.isEnglish ? (this.state.heroZoomActive ? "Disable image magnifier" : "Enable image magnifier") : (this.state.heroZoomActive ? "Desativar lupa da imagem" : "Ativar lupa da imagem"),
+      heroZoomHelp: i18n.isEnglish ? "Enable the magnifier, then move the pointer or drag on the image. With the image focused, use arrow keys to explore. Press Escape to turn it off." : "Ative a lupa e mova o cursor ou arraste sobre a imagem. Com a imagem em foco, use as setas para explorar. Pressione Escape para desativar.",
+      heroZoomStatus: this.state.heroZoomLoading ? (i18n.isEnglish ? "Loading detailed image" : "Carregando imagem em detalhe") : this.state.heroZoomActive ? (i18n.isEnglish ? "Magnifier enabled" : "Lupa ativada") : "",
+      heroZoomMessage: this.state.heroZoomError ? (i18n.isEnglish ? "Could not load the detailed image. Please try again." : "Não foi possível carregar a imagem em detalhe. Tente novamente.") : "",
+      toggleHeroZoom: (event) => this.toggleHeroZoom(event),
+      heroZoomMove: (event) => this.moveHeroZoom(event),
+      heroZoomDown: (event) => {
+        if (!this._heroZoomActive || event.target.closest(".hero-zoom-toggle")) return;
+        if (event.pointerType !== "mouse") { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); }
+        this.moveHeroZoom(event);
+      },
+      heroZoomUp: (event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); },
+      heroZoomLeave: () => { if (this.heroZoomLensRef.current) this.heroZoomLensRef.current.style.display = "none"; },
+      heroZoomKeyDown: (event) => this.keyHeroZoom(event),
+      labels: i18n.messages.casePage,
+      homeHref: i18n.homeHref(),
+      caseFound: !this.state.notFound,
+      caseNotFound: this.state.notFound,
+      ptHref: i18n.languageHref("pt"),
+      enHref: i18n.languageHref("en"),
+      ptCurrent: i18n.language === "pt" ? "page" : undefined,
+      enCurrent: i18n.language === "en" ? "page" : undefined,
+      backToTop: () => { try { window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) {} },
+      caseClass: slug === "conar" ? "case-conar" : slug === "agf" ? "case-agf" : slug === "ccr" ? "case-ccr" : "",
+      caseNavigationItems: [
+        { id: 'situacao', label: i18n.messages.casePage.situation },
+        { id: 'tarefa', label: i18n.messages.casePage.task },
+        { id: 'acao', label: i18n.messages.casePage.action },
+        ...(c.navigationTopics || []).map(topic => ({ id: topic.id, label: i18n.isEnglish ? topic.labelEn : topic.label })),
+        { id: 'resultados', label: i18n.isEnglish ? 'Outcomes' : 'Resultados' },
+      ],
+
+
+      hasJourneyHighlight: !!c.journeyHighlight,
+      journey: c.journeyHighlight || {},
+      journeyRequestSelected: this.state.journeyTab !== "analysis" ? "true" : "false",
+      journeyAnalysisSelected: this.state.journeyTab === "analysis" ? "true" : "false",
+      journeyRequestTabIndex: this.state.journeyTab !== "analysis" ? 0 : -1,
+      journeyAnalysisTabIndex: this.state.journeyTab === "analysis" ? 0 : -1,
+      journeyRequestHidden: this.state.journeyTab === "analysis",
+      journeyAnalysisHidden: this.state.journeyTab !== "analysis",
+      selectJourneyRequest: () => this.setState({ journeyTab: "request", heroZoomActive: false, heroZoomLoading: false, heroZoomError: false }),
+      selectJourneyAnalysis: () => this.setState({ journeyTab: "analysis" }),
+      journeyTabKeyDown: (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const tabs = Array.from(event.currentTarget.parentElement.querySelectorAll('[role="tab"]'));
+        const index = event.key === "Home" ? 0 : event.key === "End" ? 1 : (tabs.indexOf(event.currentTarget) + 1) % 2;
+        this.setState({ journeyTab: index === 0 ? "request" : "analysis" });
+        tabs[index].focus();
+      },
+      hasValidationHighlight: !!c.validationHighlight,
+      validation: c.validationHighlight || {},
+      validationFlowSelected: this.state.validationTab !== "case" ? "true" : "false",
+      validationCaseSelected: this.state.validationTab === "case" ? "true" : "false",
+      validationFlowTabIndex: this.state.validationTab !== "case" ? 0 : -1,
+      validationCaseTabIndex: this.state.validationTab === "case" ? 0 : -1,
+      validationFlowHidden: this.state.validationTab === "case",
+      validationCaseHidden: this.state.validationTab !== "case",
+      selectValidationFlow: () => this.setState({ validationTab: "flow" }),
+      selectValidationCase: () => this.setState({ validationTab: "case" }),
+      validationTabKeyDown: (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const tabs = Array.from(event.currentTarget.parentElement.querySelectorAll('[role="tab"]'));
+        const index = event.key === "Home" ? 0 : event.key === "End" ? 1 : (tabs.indexOf(event.currentTarget) + 1) % 2;
+        this.setState({ validationTab: index === 0 ? "flow" : "case" });
+        tabs[index].focus();
+      },
+      hasArchitectureTabs: slug === "conar",
+      sitemapPanelRole: slug === "conar" ? "tabpanel" : undefined,
+      sitemapPanelLabel: slug === "conar" ? "architecture-sitemap-tab" : undefined,
+      sitemapPanelTabIndex: slug === "conar" ? 0 : undefined,
+      sitemapHidden: slug === "conar" && this.state.architectureTab !== "sitemap",
+      decisionsHidden: this.state.architectureTab !== "decisions",
+      showSitemap: slug !== "conar" || this.state.architectureTab === "sitemap",
+      showArchitectureDecisions: slug === "conar" && this.state.architectureTab === "decisions",
+      sitemapSelected: this.state.architectureTab === "sitemap" ? "true" : "false",
+      decisionsSelected: this.state.architectureTab === "decisions" ? "true" : "false",
+      sitemapTabIndex: this.state.architectureTab === "sitemap" ? 0 : -1,
+      decisionsTabIndex: this.state.architectureTab === "decisions" ? 0 : -1,
+      architectureResearch: c.architectureResearch || {},
+      progressiveDisclosure: c.progressiveDisclosure || { flows: [] },
+      progressiveHidden: this.state.architectureTab !== "progressive",
+      progressiveSelected: this.state.architectureTab === "progressive" ? "true" : "false",
+      progressiveTabIndex: this.state.architectureTab === "progressive" ? 0 : -1,
+      progressiveTabLabel: i18n.isEnglish ? "Progressive disclosure" : "Apresentação progressiva",
+      selectProgressive: () => this.setState({ architectureTab: "progressive" }),
+      architectureTabsLabel: i18n.isEnglish ? "Information architecture" : "Arquitetura da informação",
+      sitemapTabLabel: "Sitemap",
+      matrixTitleLabel: i18n.isEnglish ? "Title" : "Título",
+      decisionsTabLabel: i18n.isEnglish ? "Architecture decisions" : "Decisões de arquitetura",
+      selectSitemap: () => this.setState({ standardHighlightTabs: {}, architectureTab: "sitemap", validationTab: "flow", journeyTab: "request", heroZoomActive: false, heroZoomLoading: false, heroZoomError: false }),
+      selectDecisions: () => this.setState({ architectureTab: "decisions" }),
+      architectureTabKeyDown: (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const tabs = Array.from(event.currentTarget.parentElement.querySelectorAll('[role="tab"]'));
+        const step = event.key === "ArrowLeft" ? -1 : 1;
+        const index = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (tabs.indexOf(event.currentTarget) + step + tabs.length) % tabs.length;
+        this.setState({ architectureTab: ["sitemap", "decisions", "progressive"][index] });
+        tabs[index].focus();
+      },
+      title: c.title,
+      heroYear: c.heroYear || "",
+      heroAreaItems: c.cardAreas?.length ? c.cardAreas : (c.tags || "").split(" · "),
+      heroMobileImage: c.heroMobileImage || "",
+      heroMobileSrcSet: c.heroMobileSrcSet || c.heroMobileImage || undefined,
+      subtitle: c.subtitle,
+      heroAreas: c.cardAreas?.length ? c.cardAreas.join(" · ") : c.tags,
+      tags: c.tags,
+      hasMetrics: !!(c.metrics && c.metrics.length),
+      metrics: c.metrics || [],
+      situacao: c.situacao,
+      hasSituacaoVideo: !!c.hasSituacaoVideo,
+      situacaoVideoUrl: c.situacaoVideoUrl || "",
+      aberturaImageUrl: c.aberturaImageUrl || "",
+      aberturaImageSrcSet: c.aberturaImageSrcSet || undefined,
+      aberturaImageWidth: c.aberturaImageWidth || undefined,
+      aberturaImageHeight: c.aberturaImageHeight || undefined,
+      aberturaImageOnly: !c.situacaoVideoUrl && !!c.aberturaImageUrl,
+      hasAberturaVisual: !!(c.situacaoVideoUrl || c.aberturaImageUrl || c.hasSituacaoVideo),
+      needsSituacaoVideoPlaceholder: !!c.hasSituacaoVideo && !c.situacaoVideoUrl && !c.aberturaImageUrl,
+      tarefa: c.tarefa,
+      actions: (c.actions || []).map((a, index) => ({ ...a, navigationId: "acao-topico-" + (index + 1) })),
+      imageLabel: c.imageLabel,
+      hasImageBlocks: !!(c.imageBlocks && c.imageBlocks.length),
+      imageBlocks: (c.imageBlocks || []).map((ib, index) => ({ ...ib, isFirst: index === 0, isRowDesktop: ib.type === "row-desktop", isFull: ib.type === "full", isTitled: ib.type === "titled" })),
+      hasHighlightBlocks: !!(c.highlightBlocks && c.highlightBlocks.length),
+      highlightBlocks: (c.highlightBlocks || []).map((hb) => ({
+        ...hb,
+        isLabeled: hb.layout === "labeled",
+        isGrid2: hb.layout === "grid2",
+        isFull: hb.layout === "full",
+      })),
+      hasStandardHighlights: ["agf", "potence", "minhaxbz"].includes(slug) && !!c.highlightBlocks?.length,
+      standardHighlights: ["agf", "potence", "minhaxbz"].includes(slug) ? (c.highlightBlocks || []).map((block, index) => {
+        const hasTabs = (block.tabs || []).length > 1;
+        const headingId = "standard-highlight-heading-" + (index + 1);
+        const intro = block.summary || block.title || block.text || "";
+        const activeIndex = this.state.standardHighlightTabs?.[index] || 0;
+        return {
+          ...block, id: "destaque-" + (index + 1), headingId, intro, hasTabs,
+          panels: (block.tabs?.length ? block.tabs : [block]).map((panel, panelIndex) => {
+            const id = "standard-highlight-" + index + "-panel-" + panelIndex;
+            const tabId = "standard-highlight-" + index + "-tab-" + panelIndex;
+            const text = block.tabs?.length ? panel.text : ((block.summary || block.title) ? block.text : "");
+            return {
+              ...panel, id, tabId, heading: block.tabs?.length ? panel.heading : "",
+              panelClass:hasTabs ? "validation-panel standard-highlight-panel" : "standard-highlight-standalone",
+              role:hasTabs ? "tabpanel" : undefined, labelledBy:hasTabs ? tabId : headingId,
+              selected:activeIndex === panelIndex ? "true" : "false",
+              tabIndex:activeIndex === panelIndex ? 0 : -1, panelTabIndex:hasTabs ? 0 : undefined,
+              hidden:hasTabs && activeIndex !== panelIndex,
+              paragraphs:(text || "").split(/\n\n+/).filter(Boolean),
+              images:panel.images || (panel.fullImage ? [panel.fullImage] : []),
+              hasImages:!!(panel.images?.length || panel.fullImage),
+              imageClass:panel.layout === "grid30-70" ? "standard-highlight-images-asymmetric" : "",
+              select:()=>this.selectStandardHighlightTab(index, panelIndex),
+              keyDown:(event)=>this.standardHighlightTabKeyDown(event, index),
+            };
+          }),
+        };
+      }) : [],
+      hasHighlightPrimary: !["agf", "potence", "minhaxbz"].includes(slug) && !!(c.highlightBlocks && c.highlightBlocks[0]),
+      highlightPrimary: c.highlightBlocks && c.highlightBlocks[0] ? { ...c.highlightBlocks[0], summary: c.highlightBlocks[0].summary || c.highlightBlocks[0].title || "", isLabeled: c.highlightBlocks[0].layout === "labeled", isGrid2: c.highlightBlocks[0].layout === "grid2", isFull: c.highlightBlocks[0].layout === "full" } : {},
+      hasHighlightSecondary: !["conar", "agf", "potence", "minhaxbz"].includes(slug) && !!(c.highlightBlocks && c.highlightBlocks[1]),
+      highlightSecondary: c.highlightBlocks && c.highlightBlocks[1] ? { ...c.highlightBlocks[1], isText: c.highlightBlocks[1].layout === "text", showTrailingText: c.highlightBlocks[1].layout !== "text", isLabeled: c.highlightBlocks[1].layout === "labeled", isGrid2: c.highlightBlocks[1].layout === "grid2", isGrid30_70: c.highlightBlocks[1].layout === "grid30-70", isFull: c.highlightBlocks[1].layout === "full", contentClass: ["full", "text"].includes(c.highlightBlocks[1].layout) ? "highlight-full-width" : c.highlightBlocks[1].layout === "grid30-70" ? "agf-wide-content" : "" } : {},
+      hasGallery: !!c.gallery,
+      hasComponentsGallery: !!(c.gallery && (c.gallery.overviewImage || (c.gallery.block5Headers && c.gallery.block5Headers.length))),
+      hasLegacyComponents: !!(c.gallery && !c.gallery.overviewImage),
+      showPlaceholder: !c.gallery,
+      componentsTitle: c.gallery?.title || (i18n.isEnglish ? "Functional components" : "Componentes funcionais"),
+      gallery: c.gallery || {},
+      resultadoPara: c.resultadoPara,
+      hasResultMetrics: !!(c.resultMetrics && c.resultMetrics.length),
+      resultMetrics: c.resultMetrics || [],
+      hasResultList: !!(c.resultList && c.resultList.length),
+      resultList: c.resultList || [],
+      hasNote: !!c.note,
+      note: c.note || "",
+      prevName: this.CASES[prevSlug].title,
+      nextName: this.CASES[nextSlug].title,
+      prevHref: i18n.caseHref(prevSlug),
+      nextHref: i18n.caseHref(nextSlug),
+      navCases: (() => {
+        const summariesPt = {
+          conar: "Do pedido de atualização visual à redefinição da arquitetura: investigação, jornada de queixas guiada e UI com padrões reutilizáveis para conteúdo complexo.",
+          junto: "De formulário denso a jornada em etapas — redesign dos fluxos críticos de cotação, apólice e dashboard de uma seguradora digital.",
+          ccr: "Biblioteca de Aeroportos em um Design System em camadas, aplicação de conteúdo com apoio de IA e coordenação da validação de quatro frentes com stakeholders e Engenharia.",
+        };
+        const primaryOrder = ["conar", "ccr", "junto", "agf", "potence", "minhaxbz"].filter((s) => this.CASES[s]);
+        const others = primaryOrder.filter((s) => s !== slug);
+        const startIdx = primaryOrder.indexOf(slug);
+        const next2 = startIdx === -1 ? [] : [0, 1].map((i) => primaryOrder[(startIdx + 1 + i) % primaryOrder.length]).filter((s) => s !== slug);
+        const picks = next2.length ? next2 : others.slice(0, 2);
+        return picks.map((s, i) => ({
+          slug: s,
+          title: this.CASES[s].title,
+          desc: this.CASES[s].cardDescription || (i18n.language === "pt" && summariesPt[s]) || this.CASES[s].subtitle,
+          area: (this.CASES[s].cardAreas || []).join(" · ") || this.CASES[s].tags || "",
+          href: i18n.caseHref(s),
+          onClick: this.nav(s),
+          borderTop: i === 0 ? "none" : "1px solid var(--c-line)",
+        }));
+      })(),
+      goPrev: this.nav(prevSlug),
+      goNext: this.nav(nextSlug),
+    };
+  }
+
+  componentDidMount() {
+    const initialCase = this.CASES[this.state.slug];
+    if (this.state.notFound) {
+      const labels = window.PORTFOLIO_I18N.messages.casePage;
+      window.PORTFOLIO_I18N.setMeta({ title: labels.notFoundTitle + " — Louise Vergilio", description: labels.notFoundText });
+      const robots = document.querySelector('meta[name="robots"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "robots" }));
+      robots.content = "noindex";
+    } else {
+      if (initialCase) window.PORTFOLIO_I18N.setMeta({ title: initialCase.title + " — Louise Vergilio", description: initialCase.cardDescription || initialCase.subtitle });
+      this.trackCaseViewed(this.state.slug);
+    }
+    this._updateHeaderReveal = () => {
+      this._headerRevealFrame = null;
+      const header = this.headerRef.current;
+      if (!header) return;
+      const mobile = window.matchMedia("(max-width: 780px)").matches;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const progress = mobile ? (reduced ? (window.scrollY > 0 ? 1 : 0) : Math.max(0, Math.min(1, window.scrollY / 80))) : 1;
+      header.style.setProperty("--case-header-reveal", String(progress));
+      header.inert = mobile && progress === 0;
+      header.style.pointerEvents = mobile && progress === 0 ? "none" : "";
+    };
+    this._scheduleHeaderReveal = () => {
+      if (this._headerRevealFrame == null) this._headerRevealFrame = requestAnimationFrame(this._updateHeaderReveal);
+    };
+    this._updateHeaderReveal();
+    window.addEventListener("scroll", this._scheduleHeaderReveal, { passive: true });
+    window.addEventListener("resize", this._scheduleHeaderReveal);
+
+    this._resizeHeroZoom = () => {
+      if (this._heroZoomActive) this.stopHeroZoom();
+      const desktop = !window.matchMedia("(max-width: 780px)").matches;
+      if (desktop !== this.state.heroZoomDesktop) this.setState({ heroZoomDesktop: desktop });
+    };
+    window.addEventListener("resize", this._resizeHeroZoom);
+    const syncHeaderH = () => {
+      if (this.headerRef.current && this.rootRef.current) {
+        this.rootRef.current.style.setProperty("--header-h", this.headerRef.current.getBoundingClientRect().height + "px");
+      }
+    };
+    syncHeaderH();
+    window.addEventListener("resize", syncHeaderH);
+    this._syncHeaderH = syncHeaderH;
+    const levelImages = this.rootRef.current && this.rootRef.current.querySelector(".agf-level-images");
+    if (levelImages) {
+      const level1Image = levelImages.children[0].querySelector("img");
+      const level1Item = levelImages.children[0];
+      const level1Label = level1Item.querySelector("span");
+      const level1Frame = level1Item.querySelector(".agf-level-image-frame");
+      const level2Image = levelImages.children[1].querySelector("img");
+      const syncLevel1Height = () => {
+        if (!level1Image.naturalWidth || !level1Image.naturalHeight || !level2Image.naturalWidth || !level2Image.naturalHeight) return;
+        const level1Ratio = level1Image.naturalWidth / level1Image.naturalHeight;
+        const level2Ratio = level2Image.naturalWidth / level2Image.naturalHeight;
+        const isStacked = getComputedStyle(levelImages).flexDirection === "column";
+        const gap = parseFloat(getComputedStyle(levelImages).rowGap) || 0;
+        const targetWidth = isStacked
+          ? levelImages.clientWidth
+          : Math.max(0, (levelImages.clientWidth - gap) * level1Ratio / (level1Ratio + level2Ratio));
+        if (!targetWidth) return;
+        level1Item.style.width = targetWidth + "px";
+        level1Label.style.width = targetWidth + "px";
+        level1Frame.style.width = targetWidth + "px";
+        level1Image.style.setProperty("width", targetWidth + "px", "important");
+      };
+      level1Image.addEventListener("load", syncLevel1Height);
+      level2Image.addEventListener("load", syncLevel1Height);
+      window.addEventListener("resize", syncLevel1Height);
+      this._syncLevel1Height = syncLevel1Height;
+      this._levelImageLoadHandlers = [[level1Image, syncLevel1Height], [level2Image, syncLevel1Height]];
+      if (window.ResizeObserver) {
+        this._level2ResizeObserver = new ResizeObserver(syncLevel1Height);
+        this._level2ResizeObserver.observe(level2Image);
+      }
+      syncLevel1Height();
+    }
+    if (this.aberturaVideoRef && this.aberturaVideoRef.current) {
+      const v = this.aberturaVideoRef.current;
+      v.muted = true;
+      v.loop = true;
+      v.play && v.play().catch(() => {});
+    }
+    const cursor = this.cursorRef.current;
+    if (!cursor) return;
+
+    let x = window.innerWidth / 2, y = window.innerHeight / 2;
+    let tx = x, ty = y;
+
+    this._onMove = (e) => {
+      x = e.clientX; y = e.clientY;
+      const over = e.target && e.target.closest && e.target.closest(".case-link, [style*=\"cursor: none\"], [style*=\"cursor:none\"]");
+      cursor.style.opacity = over ? "1" : "0";
+    };
+    window.addEventListener("mousemove", this._onMove);
+
+    const root = this.rootRef.current;
+    if (root) {
+      this._cards = Array.from(root.querySelectorAll(".project-card"));
+      this._liquidEls = this._cards.map((card) => {
+        const old = card.querySelector(".card-ripple");
+        if (old) old.remove();
+        const ripple = document.createElement("div");
+        ripple.className = "card-ripple";
+        ripple.style.cssText = `position:absolute; border-radius:50%; background:var(--color-hover); pointer-events:none; z-index:1; width:0; height:0; transform:translate(-50%,-50%) scale(0);`;
+        card.style.position = "relative";
+        card.style.overflow = "hidden";
+        card.appendChild(ripple);
+
+        function place(x, y) {
+          const w = card.offsetWidth, h = card.offsetHeight;
+          const size = Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y)) * 2;
+          ripple.style.width = size + "px";
+          ripple.style.height = size + "px";
+          ripple.style.left = x + "px";
+          ripple.style.top = y + "px";
+        }
+        const onEnter = (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          if (ripple._enterAnim) ripple._enterAnim.cancel();
+          ripple.style.transition = "none";
+          place(x, y);
+          const cs = getComputedStyle(ripple);
+          const currentTransform = cs.transform === "none" ? "matrix(0,0,0,0,0,0)" : cs.transform;
+          ripple._enterAnim = ripple.animate(
+            [
+              { transform: `translate(-50%, -50%) ${currentTransform.startsWith("matrix") ? "scale(0)" : currentTransform}` },
+              { transform: "translate(-50%, -50%) scale(1)" },
+            ],
+            { duration: 650, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+          );
+          ripple._enterAnim.onfinish = () => { ripple.style.transform = "translate(-50%, -50%) scale(1)"; };
+        };
+        const onLeave = (e) => {
+          if (ripple._enterAnim) { ripple._enterAnim.cancel(); ripple._enterAnim = null; }
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          ripple.style.transition = "none";
+          place(x, y);
+          ripple.style.transform = "translate(-50%, -50%) scale(1)";
+          void ripple.offsetWidth;
+          ripple.style.transition = "transform 0.65s cubic-bezier(0.4, 0, 0.2, 1)";
+          ripple.style.transform = "translate(-50%, -50%) scale(0)";
+        };
+        const onMove = (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        };
+        card.addEventListener("mouseenter", onEnter);
+        card.addEventListener("mouseenter", onMove);
+        card.addEventListener("mouseleave", onLeave);
+        return { card, ripple, onEnter, onLeave, onMove };
+      });
+    }
+
+    const loop = () => {
+      tx += (x - tx) * 0.2;
+      ty += (y - ty) * 0.2;
+      cursor.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)`;
+      this._raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  componentWillUnmount() {
+    if (this._headerRevealFrame != null) cancelAnimationFrame(this._headerRevealFrame);
+    if (this._scheduleHeaderReveal) {
+      window.removeEventListener("scroll", this._scheduleHeaderReveal);
+      window.removeEventListener("resize", this._scheduleHeaderReveal);
+    }
+    this._heroZoomActive = false;
+    this._heroZoomLoadId = (this._heroZoomLoadId || 0) + 1;
+    if (this._resizeHeroZoom) window.removeEventListener("resize", this._resizeHeroZoom);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._onMove) window.removeEventListener("mousemove", this._onMove);
+    if (this._syncHeaderH) window.removeEventListener("resize", this._syncHeaderH);
+    if (this._syncLevel1Height) window.removeEventListener("resize", this._syncLevel1Height);
+    if (this._level2ResizeObserver) this._level2ResizeObserver.disconnect();
+    if (this._levelImageLoadHandlers) {
+      this._levelImageLoadHandlers.forEach(([image, handler]) => image.removeEventListener("load", handler));
+    }
+    if (this._liquidEls) {
+      this._liquidEls.forEach(({ card, onEnter, onLeave, onMove, ripple }) => {
+        card.removeEventListener("mouseenter", onEnter);
+        card.removeEventListener("mouseenter", onMove);
+        card.removeEventListener("mouseleave", onLeave);
+        ripple.remove();
+      });
+    }
+  }
+}
+</script>
+</body>
+</html>
