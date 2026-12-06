@@ -1022,11 +1022,34 @@
     letter-spacing: 0 !important; text-transform: none !important; text-decoration: none !important; white-space: nowrap;
   }
   .architecture-tab[aria-selected="true"] { background: var(--color-state-selected) !important; color: var(--color-ink) !important; }
-  .validation-panel, .standard-highlight-panel, .sitemap-panel, [role="tabpanel"] { background: transparent !important; border: var(--border-width-default) solid var(--color-border) !important; border-radius: var(--radius-media) !important; padding: var(--space-16) !important; box-sizing: border-box; }
+  .validation-panel, .standard-highlight-panel, .sitemap-panel, [role="tabpanel"] { background: transparent !important; border: var(--border-width-default) solid var(--color-border) !important; border-radius: var(--radius-media) !important; padding: var(--space-32) !important; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-32); }
   .case-feature-section img, .standard-highlight-images img, .case-content-picture img { border-radius: var(--radius-media) !important; }
 
   /* Outros projetos na página de case: Title Highlight */
   .ds-project-list .ds-title { color: var(--color-accent); }
+
+  [data-om-label="Main"] { overflow-x: clip; }
+  /* Dividers entre seções (Figma: borda inferior de 1px em color/border, largura total) */
+  #situacao, #tarefa, #acao, #resultados { position: relative; clip-path: inset(0 -100vmax) !important; }
+  #situacao::after, #tarefa::after, #acao::after, #resultados::after {
+    content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: 0;
+    height: var(--border-width-default); background: var(--color-border);
+  }
+  /* Destaque: Title → Text-block → (Tabbar + Infos com 8px entre eles) */
+  .case-feature-section, [data-om-label="highlightSection"] { display: flex; flex-direction: column; gap: var(--space-32); }
+  .validation-tabs, [data-om-label="Right Column"] { display: flex; flex-direction: column; gap: var(--space-8) !important; }
+  .architecture-tabbar { align-self: flex-start; margin: 0 !important; }
+  [role="tabpanel"] > p, .validation-panel p, .sitemap-panel > span { margin: 0; max-width: 668px; font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
+  [role="tabpanel"] h3 { margin: 0; font: var(--font-weight-600) var(--font-size-14)/var(--font-line-20) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-paragraph-label); }
+  .sitemap-panel { width: 100% !important; margin: 0 !important; }
+  .sitemap-panel > span { padding: 0 !important; }
+  .sitemap-images { width: 100% !important; margin: 0 !important; display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--space-16) !important; }
+  .case-image-title { font: var(--font-weight-400) var(--font-size-12)/var(--font-line-20) var(--font-family-sans) !important; color: var(--color-ink) !important; }
+  [data-om-label="Info"] { position: static !important; gap: var(--space-32) !important; }
+  .case-highlight-subtitle { max-width: 668px; font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
+  [data-om-label="highlightSection"] { padding: var(--layout-section-inset) var(--fluid-page-inset) !important; }
+  [data-om-label="Left Column"], [data-om-label="Right Column"] { max-width: none !important; width: 100% !important; }
+  @media (max-width: 780px) { .sitemap-images { grid-template-columns: 1fr; } [role="tabpanel"] { padding: var(--space-16) !important; } }
 </style>
 </helmet>
 
@@ -1281,7 +1304,7 @@
   <!-- 7. RESULTADO -->
   <sc-if value="{{ hasHighlightPrimary }}" hint-placeholder-val="{{ false }}">
   <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 64px; padding-top: 124px; padding-right: clamp(40px, 5vw, 60px); padding-bottom: 64px; padding-left: clamp(40px, 5vw, 60px); font-size:var(--size-body)" id="destaque-1" data-om-label="highlightSection">
-      <div style="box-sizing: border-box; display: flex; flex-direction: row; gap: 56px; position: relative;">
+      <div class="ds-highlight-stack" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; position: relative;">
         <div style="font-size:var(--size-body); font-family: var(--font-display); display: flex; max-width: 942px; width: 100%; gap: 8px; flex-direction: column;" data-om-label="Left Column">
           <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--header-h, 80px) + 24px); align-self: flex-start; width: 100%" data-om-label="Info">
             <div class="section-title ds-title ds-title--highlight">{{ highlightPrimary.eyebrow }}</div>
@@ -1786,7 +1809,8 @@ class Component extends DCLogic {
       ptCurrent: i18n.language === "pt" ? "page" : undefined,
       enCurrent: i18n.language === "en" ? "page" : undefined,
       backToTop: () => { try { window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) {} },
-      caseClass: slug === "conar" ? "case-conar" : slug === "agf" ? "case-agf" : slug === "ccr" ? "case-ccr" : "",
+      // Template único: nenhum case recebe estilo próprio fora dos destaques.
+      caseClass: "case-template",
       caseNavigationItems: [
         { id: 'situacao', label: i18n.messages.casePage.situation },
         { id: 'tarefa', label: i18n.messages.casePage.task },
