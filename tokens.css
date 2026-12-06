@@ -103,8 +103,6 @@
   --color-image-placeholder: var(--color-surface-neutral);
   --color-glass: var(--color-surface-opacity);
   --color-hover: var(--color-state-selected);
-  /* Sem equivalente no Figma: caso descontinuado. Some com o redesign dos cases. */
-  --color-inverse: rgb(255 255 255 / .7);
   --c-ink: var(--color-ink);
   --c-ink-soft: var(--color-ink);
   --c-ink-mute: var(--color-ink);
@@ -154,7 +152,8 @@
   --section-padding-inline: var(--fluid-page-inset);
   --section-heading-gap: var(--space-32);
 
-  /* Largura de leitura: regra de layout do código, não existe no Figma */
+  /* Largura máxima de leitura (em caracteres): evita linhas longas demais.
+     No redesign, passa a seguir as larguras dos frames do Figma. */
   --measure-body: 66ch;
   --measure-lead: 52ch;
   --measure-h1: 19ch;
