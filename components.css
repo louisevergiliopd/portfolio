@@ -101,7 +101,8 @@ body {
 
 /* ---------- Header (Type=Primary | Secondary) ---------- */
 .ds-header {
-  position: sticky; top: 0; z-index: 30;
+  /* Primary fica no topo (não acompanha o scroll); o Secondary é fixado na página de case. */
+  position: relative; z-index: 30;
   box-sizing: border-box;
   display: flex; align-items: center; justify-content: space-between;
   height: var(--size-header);
@@ -228,7 +229,7 @@ body {
   width: 100%;
   padding: var(--space-40) var(--fluid-page-inset);
   background: var(--color-bg);
-  border: 0; border-radius: 0;
+  border: 0; border-bottom: var(--border-width-default) solid var(--color-border); border-radius: 0;
   color: inherit; text-align: left; text-decoration: none; font: inherit; cursor: pointer;
 }
 .ds-list-item .ds-text-block { flex: 1 1 0; min-width: 0; max-width: none; }
@@ -273,7 +274,10 @@ body {
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: var(--border-width-default) solid var(--color-border);
   border-radius: var(--radius-full);
-  transition: opacity .2s ease;
+}
+/* Transição barra flutuante ↔ footer: a mesma da versão anterior */
+.ds-footer__actions {
+  transition: background .25s, border-color .25s, opacity .2s, width .3s ease, left .3s ease, padding .3s ease, border-radius .3s ease;
 }
 .ds-footer__actions[data-floating][data-docked] {
   width: var(--footer-content-width); left: var(--footer-content-center);
