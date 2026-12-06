@@ -1,37 +1,4 @@
 /* Shared weight hierarchy for the home, cases and footer. */
-:root {
-  /* Shared portfolio palette: six solid colors and four alpha treatments. */
-  --color-heading: #1A0F2E;
-  --color-body: var(--color-heading);
-  --color-accent: #DA016A;
-  --color-border: var(--color-divider);
-  --color-divider: #E0DEE3;
-  --color-background: #F9F9FB;
-  --color-white: #FFFFFF;
-  --color-neutral: #D3D0D8;
-  --color-image-placeholder: rgba(24, 10, 51, .05);
-  --color-glass: rgba(249, 249, 251, .8);
-  --color-backdrop: rgba(26, 15, 46, .48);
-  --color-hover: rgba(218, 1, 106, .06);
-  --color-inverse: rgba(255, 255, 255, .7);
-  /* Compatibility aliases use the same palette, without extra shades. */
-  --c-ink: var(--color-heading);
-  --c-ink-soft: var(--color-heading);
-  --c-ink-mute: var(--color-heading);
-  --c-line: var(--color-divider);
-  --c-bg: var(--color-background);
-  --c-logo: var(--color-neutral);
-  --radius-image: 16px;
-  --media-mobile-inset: 8px;
-  --radius-card: 24px;
-  --radius-surface: var(--radius-image);
-  --radius-full: 999px;
-  --size-control: 14px;
-  --weight-heading: 600;
-  --weight-hero: 500;
-  --weight-label: 400;
-  --weight-body: 400;
-}
 h1, h2, h3, h4, h5, h6,
 .t-display, .t-h2, .t-h3,
 .pt-title, .other-project-content > div:first-child > div:first-child {
@@ -66,10 +33,6 @@ h1, h2, h3, h4, h5, h6,
 /* Section headings use 600; navigation and supporting labels use 400. */
 .t-label { font-weight: var(--weight-heading) !important; }
 
-/* Media and cards step down once on mobile; controls stay fully rounded. */
-@media (max-width: 780px) {
-  :root { --radius-image: 8px; --radius-card: 16px; }
-}
 button, [role="tab"] { border-radius: var(--radius-full) !important; }
 
 /* Shared section titles: highlight and semibold across the portfolio. */

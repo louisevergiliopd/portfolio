@@ -1,0 +1,161 @@
+/* ==========================================================================
+   tokens.css — fonte única de tokens do portfólio
+   Fonte da verdade: Figma "Portfólio - Library", coleção de variáveis "Portfolio".
+   Regra de nomes: a variável `grupo/nome` no Figma vira `--grupo-nome` aqui.
+   Não criar valores locais nas páginas: se faltar um token, ele nasce no Figma.
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Figma: color ---------- */
+  --color-bg: #F9F9FB;
+  --color-ink: #1A0F2E;
+  --color-accent: #DA016A;
+  --color-border: #E0DEE3;
+  --color-surface-neutral: #FFFFFF;
+  --color-state-selected: var(--color-border);
+  --opacity-floating: 80;   /* % no Figma */
+  --opacity-backdrop: 48;   /* % no Figma */
+  --color-surface-opacity: rgb(249 249 251 / .8);  /* color/bg a opacity/floating */
+  --color-backdrop: rgb(26 15 46 / .48);           /* color/ink a opacity/backdrop */
+
+  /* ---------- 2. Figma: space e layout ---------- */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-88: 88px;
+  --layout-page-inset: var(--space-48);
+  --layout-hero-inset: var(--space-88);
+  --layout-section-inset: var(--space-64);
+  --layout-control-padding: var(--space-16);
+  --layout-content-gap: var(--space-8);
+
+  /* ---------- 3. Figma: radius, border, size ---------- */
+  --radius-none: 0px;
+  --radius-subtle: 4px;
+  --radius-media: 8px;
+  --radius-full: 1000px;
+  --border-width-none: 0px;
+  --border-width-default: 1px;
+  --icon-stroke-width: 2px;
+  --size-icon: 24px;
+  --size-control-min: 64px;
+  --size-divider-width: 1px;
+  --size-divider-height: 16px;
+  --size-header: 64px;
+  --size-header-primary: var(--size-header);
+  --size-header-secondary: var(--size-header);
+
+  /* ---------- 4. Figma: font ---------- */
+  --font-family-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-800: 800;
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-48: 48px;
+  --font-size-64: 64px;
+  --font-line-20: 20px;
+  --font-line-24: 24px;
+  --font-line-56: 56px;
+  --font-line-76: 76px;
+  --font-tracking-zero: 0px;
+  --font-tracking-body: -0.08px;
+  --font-tracking-paragraph-label: -0.06px;
+  --font-tracking-display: -1.92px;
+  --font-tracking-section-label: 1.4px;
+
+  /* ---------- 5. Fluido (só no código) ----------
+     O Figma desenha o desktop. Aqui o valor do Figma é o máximo e o clamp()
+     reduz em telas menores. */
+  --fluid-font-display: clamp(var(--font-size-48), 2.25rem + 2.5vw, var(--font-size-64));
+  --fluid-font-title: clamp(2rem, 1.5rem + 2vw, var(--font-size-48));
+  --fluid-page-inset: clamp(var(--space-24), 1rem + 2.5vw, var(--layout-page-inset));
+  --fluid-section-inset: clamp(var(--space-40), 1.5rem + 3vw, var(--layout-section-inset));
+  --fluid-hero-inset: clamp(var(--space-48), 2rem + 4vw, var(--layout-hero-inset));
+  /* Line-height em proporção, derivada dos pares do Figma, para acompanhar o clamp() */
+  --ratio-line-display: calc(76 / 64);  /* font/line/76 ÷ font/size/64 */
+  --ratio-line-title: calc(56 / 48);    /* font/line/56 ÷ font/size/48 */
+  --ratio-line-body: 1.5;               /* font/line/24 ÷ font/size/16 */
+  --ratio-line-ui: calc(20 / 14);       /* font/line/20 ÷ font/size/14 */
+  --tracking-display-em: -0.03em;       /* font/tracking/display ÷ 64 */
+
+  /* ==========================================================================
+     6. LEGADO — nomes antigos apontando para os tokens do Figma.
+     Mantidos só para nada quebrar durante o redesign dos componentes.
+     Ao redesenhar um componente, trocar pelo token do Figma e apagar o alias.
+     ========================================================================== */
+  --color-heading: var(--color-ink);
+  --color-body: var(--color-ink);
+  --color-background: var(--color-bg);
+  --color-divider: var(--color-border);
+  --color-white: var(--color-surface-neutral);
+  --color-neutral: var(--color-border);              /* logos: decisão 06/12 */
+  --color-image-placeholder: var(--color-surface-neutral);
+  --color-glass: var(--color-surface-opacity);
+  --color-hover: var(--color-state-selected);
+  /* Sem equivalente no Figma: caso descontinuado. Some com o redesign dos cases. */
+  --color-inverse: rgb(255 255 255 / .7);
+  --c-ink: var(--color-ink);
+  --c-ink-soft: var(--color-ink);
+  --c-ink-mute: var(--color-ink);
+  --c-line: var(--color-border);
+  --c-bg: var(--color-bg);
+  --c-logo: var(--color-border);
+
+  --radius-image: var(--radius-media);
+  --radius-card: var(--radius-media);
+  --radius-surface: var(--radius-media);
+  --media-mobile-inset: var(--space-8);
+
+  --font-display: var(--font-family-sans);
+  --font-text: var(--font-family-sans);   /* corpo passa a ser sans, como no Figma */
+  --weight-heading: var(--font-weight-600);
+  --weight-hero: var(--font-weight-500);
+  --weight-label: var(--font-weight-400);
+  --weight-body: var(--font-weight-400);
+
+  --size-sm: var(--font-size-12);
+  --size-control: var(--font-size-14);
+  --size-body: var(--font-size-16);
+  --size-lead: var(--font-size-16);
+  --size-display: var(--fluid-font-title);
+  --size-hero: var(--fluid-font-display);
+  --t-h2: var(--fluid-font-title);
+  --t-h3: var(--font-size-16);
+  --t-lead: var(--font-size-16);
+  --t-body: var(--font-size-16);
+  --t-body-sm: var(--font-size-14);
+  --t-caption: var(--font-size-14);
+  --t-label: var(--font-size-12);
+
+  --lh-display: var(--ratio-line-display);
+  --lh-heading: var(--ratio-line-title);
+  --lh-lead: var(--ratio-line-body);
+  --lh-body: var(--ratio-line-body);
+  --lh-tight: var(--ratio-line-ui);
+  --ls-display: var(--tracking-display-em);
+  --ls-h2: 0;
+  --ls-h3: 0;
+  --ls-label: 0.1em;  /* font/tracking/section-label 1.4px ÷ 14px */
+
+  --space-section: var(--fluid-section-inset);
+  --space-block: var(--space-32);
+  --section-padding-block: var(--layout-section-inset);
+  --section-padding-inline: var(--fluid-page-inset);
+  --section-heading-gap: var(--space-32);
+
+  /* Largura de leitura: regra de layout do código, não existe no Figma */
+  --measure-body: 66ch;
+  --measure-lead: 52ch;
+  --measure-h1: 19ch;
+}
