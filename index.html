@@ -19,6 +19,7 @@
 <script>window.LVSplash && LVSplash.mount();</script>
 <x-dc>
 <helmet>
+<link rel="stylesheet" href="./tokens.css?v=20261206-ds">
 <link rel="stylesheet" href="./typography.css?v=20261106-placeholder">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -31,36 +32,7 @@
 <meta name="ext-resource-dependency" content="./uploads/imagens/potence-thumbcard-daf66444e0-2688.webp" data-resource-id="card-potence" />
 <meta name="ext-resource-dependency" content="./uploads/imagens/ccr-thumbcard-b60d829709-2688.webp" data-resource-id="card-ccr" />
 <style>
-  :root{
-    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-text:    "Source Serif 4", Georgia, "Times New Roman", serif;
-    --t-h2:         clamp(1.75rem, 1.28rem + 2.0vw, 2.5rem);
-    --t-h3:         clamp(1.25rem, 1.10rem + 0.65vw, 1.5rem);
-    --t-lead:       clamp(0.875rem, 0.80rem + 0.30vw, 1.25rem);
-    --t-body:       1rem;
-    --t-body-sm:    0.875rem;
-    --t-caption:    0.875rem;
-    --t-label:      0.75rem;
-    --lh-display:1.04; --lh-heading:1.14; --lh-lead:1.58;
-    --lh-body:1.72;    --lh-tight:1.35;
-    --ls-display:-0.025em; --ls-h2:-0.02em; --ls-h3:-0.01em; --ls-label:0.10em;
-    --measure-body:66ch; --measure-lead:52ch; --measure-h1:19ch;
-     
-     
-    
-    
-    
-    
-    
-    --size-sm:12px;
-    --size-body:16px;
-    --size-lead:24px;
-    --size-display:40px;
-    --size-hero:64px;
-    --space-section: clamp(4.5rem, 9vw, 8.75rem);
-    --space-block:   clamp(1.5rem, 3vw, 2.25rem);
-  }
-  *,*::before,*::after{box-sizing:border-box}
+    *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--c-bg);color:var(--c-ink);
@@ -154,8 +126,9 @@
   @media (max-width:780px) {
     :root {
       --ps-gap:clamp(24px, 3.75vw, 48px);
-      --ps-band-height:calc((var(--space-section) * 2 + clamp(33.6px, 3.64vw, 50.4px) + 24px - 56px + clamp(28px, 2.6vw, 36px)) * .75);
-      --ps-logo-h:calc((var(--ps-band-height) - 96px) / 1.15);
+      /* Faixa de logos no mobile: altura fixa, independente do espaçamento de seção. */
+      --ps-logo-h:28px;
+      --ps-band-height:calc(var(--ps-logo-h) * 1.15 + 96px);
     }
     .proof { height:var(--ps-band-height); padding-block:48px; }
     .proof__viewport { height:100%; padding-block:0; }
@@ -208,7 +181,6 @@
     .masthead .language-switch__separator { width:1px; height:16px; background:var(--color-divider); font-size:0; flex:0 0 1px; }
     .primary-card { flex-direction: column; }
     .primary-text, .primary-image { flex: none; width: 100%; }
-    :root { --size-hero:48px; }
   }
   .secondary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 1024px) { .secondary-grid { grid-template-columns: repeat(2, 1fr); } }
