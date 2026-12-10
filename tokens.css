@@ -3,6 +3,8 @@
    Fonte da verdade: Figma "Portfólio - Library", coleção de variáveis "Portfolio".
    Regra de nomes: a variável `grupo/nome` no Figma vira `--grupo-nome` aqui.
    Não criar valores locais nas páginas: se faltar um token, ele nasce no Figma.
+   A coleção tem dois modos: Desktop (valores do :root) e Mobile (bloco no fim,
+   até 1024px, tablet incluso).
    ========================================================================== */
 
 :root {
@@ -33,8 +35,9 @@
   --layout-page-inset: var(--space-48);
   --layout-hero-inset: var(--space-88);
   --layout-section-inset: var(--space-64);
+  --layout-media-inset: var(--space-24);
   --layout-control-padding: var(--space-16);
-  --layout-content-gap: var(--space-8);
+  --layout-content-gap: var(--space-16);
 
   /* ---------- 3. Figma: radius, border, size ---------- */
   --radius-none: 0px;
@@ -46,6 +49,7 @@
   --icon-stroke-width: 2px;
   --size-icon: 24px;
   --size-control-min: 64px;
+  --size-control-small: 48px;
   --size-divider-width: 1px;
   --size-divider-height: 16px;
   --size-header: 64px;
@@ -62,10 +66,12 @@
   --font-size-12: 12px;
   --font-size-14: 14px;
   --font-size-16: 16px;
+  --font-size-32: 32px;
   --font-size-48: 48px;
   --font-size-64: 64px;
   --font-line-20: 20px;
   --font-line-24: 24px;
+  --font-line-40: 40px;
   --font-line-56: 56px;
   --font-line-76: 76px;
   --font-tracking-zero: 0px;
@@ -74,20 +80,11 @@
   --font-tracking-display: -1.92px;
   --font-tracking-section-label: 1.4px;
 
-  /* ---------- 5. Fluido (só no código) ----------
-     O Figma desenha o desktop. Aqui o valor do Figma é o máximo e o clamp()
-     reduz em telas menores. */
-  --fluid-font-display: clamp(var(--font-size-48), 2.25rem + 2.5vw, var(--font-size-64));
-  --fluid-font-title: clamp(2rem, 1.5rem + 2vw, var(--font-size-48));
-  --fluid-page-inset: clamp(var(--space-24), 1rem + 2.5vw, var(--layout-page-inset));
-  --fluid-section-inset: clamp(var(--space-40), 1.5rem + 3vw, var(--layout-section-inset));
-  --fluid-hero-inset: clamp(var(--space-48), 2rem + 4vw, var(--layout-hero-inset));
-  /* Line-height em proporção, derivada dos pares do Figma, para acompanhar o clamp() */
-  --ratio-line-display: calc(76 / 64);  /* font/line/76 ÷ font/size/64 */
-  --ratio-line-title: calc(56 / 48);    /* font/line/56 ÷ font/size/48 */
-  --ratio-line-body: 1.5;               /* font/line/24 ÷ font/size/16 */
-  --ratio-line-ui: calc(20 / 14);       /* font/line/20 ÷ font/size/14 */
-  --tracking-display-em: -0.03em;       /* font/tracking/display ÷ 64 */
+  /* ---------- 5. Figma: type (mudam por modo) ---------- */
+  --type-display: var(--font-size-64);
+  --type-title: var(--font-size-48);
+  --type-display-line: var(--font-line-76);
+  --type-title-line: var(--font-line-56);
 
   /* ==========================================================================
      6. LEGADO — nomes antigos apontando para os tokens do Figma.
@@ -113,7 +110,6 @@
   --radius-image: var(--radius-media);
   --radius-card: var(--radius-media);
   --radius-surface: var(--radius-media);
-  --media-mobile-inset: var(--space-8);
 
   --font-display: var(--font-family-sans);
   --font-text: var(--font-family-sans);   /* corpo passa a ser sans, como no Figma */
@@ -126,9 +122,9 @@
   --size-control: var(--font-size-14);
   --size-body: var(--font-size-16);
   --size-lead: var(--font-size-16);
-  --size-display: var(--fluid-font-title);
-  --size-hero: var(--fluid-font-display);
-  --t-h2: var(--fluid-font-title);
+  --size-display: var(--type-title);
+  --size-hero: var(--type-display);
+  --t-h2: var(--type-title);
   --t-h3: var(--font-size-16);
   --t-lead: var(--font-size-16);
   --t-body: var(--font-size-16);
@@ -136,6 +132,12 @@
   --t-caption: var(--font-size-14);
   --t-label: var(--font-size-12);
 
+  /* Line-height em proporção, derivada dos pares do Figma (só para o CSS antigo) */
+  --ratio-line-display: calc(76 / 64);  /* font/line/76 ÷ font/size/64 */
+  --ratio-line-title: calc(56 / 48);    /* font/line/56 ÷ font/size/48 */
+  --ratio-line-body: 1.5;               /* font/line/24 ÷ font/size/16 */
+  --ratio-line-ui: calc(20 / 14);       /* font/line/20 ÷ font/size/14 */
+  --tracking-display-em: -0.03em;       /* font/tracking/display ÷ 64 */
   --lh-display: var(--ratio-line-display);
   --lh-heading: var(--ratio-line-title);
   --lh-lead: var(--ratio-line-body);
@@ -146,10 +148,10 @@
   --ls-h3: 0;
   --ls-label: 0.1em;  /* font/tracking/section-label 1.4px ÷ 14px */
 
-  --space-section: var(--fluid-section-inset);
+  --space-section: var(--layout-section-inset);
   --space-block: var(--space-32);
   --section-padding-block: var(--layout-section-inset);
-  --section-padding-inline: var(--fluid-page-inset);
+  --section-padding-inline: var(--layout-page-inset);
   --section-heading-gap: var(--space-32);
 
   /* Largura máxima de leitura (em caracteres): evita linhas longas demais.
@@ -157,4 +159,34 @@
   --measure-body: 66ch;
   --measure-lead: 52ch;
   --measure-h1: 19ch;
+
+  /* ---------- Larguras dos frames de Templates (390 / 1440 / 1920 / > 1920) ----------
+     Ainda não são variáveis do Figma: vêm das propriedades "max width" dos frames.
+     - layout-max-width: o conteúdo trava centralizado em 1920 e não estica mais.
+     - layout-text-max: largura máxima de Text-block e Title; 668 no frame de 1440, 912 no de 1920.
+     - layout-edge: folga de cada lado quando a tela passa de layout-max-width (para fundos
+       de ponta a ponta com conteúdo travado, como o header e os destaques). */
+  --layout-max-width: 1920px;
+  --layout-text-max: 668px;
+  --layout-edge: max(0px, calc((100% - var(--layout-max-width)) / 2));
+}
+
+/* Frame de 1920: o texto passa de 668 para 912. Ponto de virada no meio entre 1440 e 1920. */
+@media (min-width: 1680px) {
+  :root { --layout-text-max: 912px; }
+}
+
+/* ---------- Modo Mobile do Figma ----------
+   Só o que muda de valor entre os modos. Vem depois do :root para sobrepor. */
+@media (max-width: 1024px) {
+  :root {
+    --layout-page-inset: var(--space-24);
+    --layout-hero-inset: var(--space-24);
+    --layout-media-inset: var(--space-8);
+    --layout-content-gap: var(--space-8);
+    --type-display: var(--font-size-48);
+    --type-title: var(--font-size-32);
+    --type-display-line: var(--font-line-56);
+    --type-title-line: var(--font-line-40);
+  }
 }

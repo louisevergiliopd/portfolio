@@ -10,7 +10,7 @@ rsync -a \
   --exclude '.*' \
   --exclude '_internal/' \
   --exclude '*.md' \
-  --exclude 'deploy.sh' \
+  --exclude '*.sh' \
   --exclude 'uploads/splashscreen-photo-*.png' \
   --exclude 'uploads/placeholderimage-*.png' \
   ./ "$out/"

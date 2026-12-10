@@ -1,6 +1,6 @@
 # Portfólio — guia para agentes (Claude, Claude Code, Codex)
 
-Atualizado em 08/12/2026. Lido automaticamente pelo Codex; o `CLAUDE.md` importa este arquivo.
+Atualizado em 09/12/2026. Lido automaticamente pelo Codex; o `CLAUDE.md` importa este arquivo.
 Notas privadas ficam em `_internal/` (fora do Git). Este repositório é público: não escrever
 aqui nada que não possa ser lido por qualquer pessoa.
 
@@ -35,7 +35,12 @@ aqui nada que não possa ser lido por qualquer pessoa.
   Páginas: Foundations (variáveis), Components, Templates (home e CaseDetail aplicados).
 - `tokens.css`: todas as variáveis do Figma. Regra de nome: `grupo/nome` no Figma vira
   `--grupo-nome` no CSS (ex.: `color/bg` → `--color-bg`).
-  - Seção "Fluido": o valor do Figma é o máximo no desktop; `clamp()` reduz em telas menores.
+  - A coleção "Portfolio" tem os modos Desktop e Mobile. O modo Mobile é o bloco
+    `@media (max-width: 1024px)` no fim do `tokens.css`. Mudam por modo: `layout/page-inset`,
+    `layout/hero-inset`, `layout/media-inset`, `type/display`, `type/title`,
+    `type/display-line` e `type/title-line`.
+  - Botões `Size=Small` (48px) usam `size/control-small`.
+  - Não há mais `clamp()` fluido: valores fixos por modo.
   - Seção "LEGADO": nomes antigos apontando para tokens do Figma. Ao redesenhar um componente,
     trocar pelo token do Figma e apagar o alias.
   - Faltou um token? Ele nasce no Figma primeiro. Nunca criar valores locais nas páginas.
@@ -52,7 +57,12 @@ aqui nada que não possa ser lido por qualquer pessoa.
   dos destaques (`caseClass` é sempre `case-template`). O que muda em um case muda em todos.
 - Destaque (Figma: Templates > CaseDetail > Destaque1/2): fundo `color/surface-neutral`;
   Title → Text-block → Tabbar + painel (borda, raio 8, padding e gap 32). O resto da página usa
-  `color/bg`. Situação, Tarefa, Ação e Resultados têm divider inferior de 1px.
+  `color/bg`. Situação, Tarefa, Ação, Resultados e cada destaque têm divider inferior de 1px.
+- **Molde dos destaques (08/12), válido para todos os cases:** `section.case-feature-section` >
+  `.validation-heading` (título + texto) > `.validation-tabs` (tabbar + painéis `.validation-panel`)
+  ou imagem. A referência (`Text - Ref`) vem no fim do painel, ou depois da imagem quando não há
+  abas. Destaque 1 é obrigatório, destaque 2 é opcional. Não criar markup próprio para um case:
+  o CONAR tinha um e por isso divergia dos outros.
 - Header da home (Primary) fica no topo e não acompanha o scroll; header do case (Secondary) é fixo.
 - Floating bar: mesmo funcionamento de antes (vira footer com transição). O footer reserva a
   altura da barra (`min-height`); a altura da barra (74px) também está no JS de `Footer.dc.html`.
@@ -63,7 +73,87 @@ aqui nada que não possa ser lido por qualquer pessoa.
   "Portfólio — Cases selecionados" (https://claude.ai/artifact/J7Mz15dza1FWRRYqupy8g4).
   Rótulos: Problema / Necessidades / Solução. Ano (`heroYear`): CONAR 2026, CCR 2024,
   Junto 2024, AGF+ 2023, Potence 2025, Minha XBZ 2025.
-- Cor de destaque é `#DA016A` (`color/accent`). O `_internal/Paleta.md` está desatualizado.
+- **Hero da home (09/12):** overline "Product Designer & UX/UI Designer, Brasil"; título "Produtos
+  digitais pensados no conjunto, desenhados nos detalhes."; subtítulo curto "Oiê, sou a Louise! Há
+  mais de 6 anos levando ideias do primeiro problema até o produto no ar." (antes era um parágrafo
+  de 4 linhas). Louise rejeitou subtítulos que repetem o cargo ou a abordagem, ou que a reduzem a uma
+  função; o subtítulo traz tempo de atuação e o percurso. O texto em inglês foi traduzido pelo Claude.
+- Cor de destaque é `#DA016A` (`color/accent`); o roxo antigo foi abandonado (09/12). Contraste WCAG 2.x:
+  4,76:1 sobre `#F9F9FB` e 5,01:1 sobre `#FFFFFF`. Passa AA para texto normal, não passa AAA, e a folga
+  é pequena (5,8% e 11%). Como texto, só sobre `color/bg` e branco: sobre `#E0DEE3` (3,75) e `#1A0F2E`
+  (3,64) fica abaixo de 4,5:1. Foco e ícones só pedem 3:1 e passam.
+- Mobile (08/12): as setas do card trocam o case ali mesmo; descrições do card e da lista são
+  cortadas com "..." de propósito; a floating bar continua no mobile.
+- Mobile, conforme os frames revisados (08/12): títulos 48/56 (home) e 32/40 (card e hero do
+  case); card da home é um carrossel com a ProjectCaseBar horizontal; marca "LOU VERGILIO"
+  (`uploads/icones/brand-mobile.svg`); header do case visível desde o topo (saiu a revelação por
+  scroll); hero antes da imagem; tabbar sem borda, 2 abas dividem a largura e 3 ou mais rolam;
+  painel com padding 24. Quando a tabbar rola, os botões vão até as bordas da tela (frames
+  "tabbar scroll", 131:6506 e 131:6539).
+- Ajustes de 08/12 (segunda rodada): `layout/content-gap` é 16 no desktop e 8 no mobile; a tabbar
+  não tem mais fundo (no desktop mantém a borda); no mobile os botões são `Size=Small` (48) no card,
+  na lista, no footer e na Floating-bar. Na Floating-bar mobile os contatos ficam numa extremidade
+  e o voltar ao topo na outra, com espaço automático; a barra mantém 8px de cada lado.
+- Bordas não somam à altura (como no Figma): tabbar e Floating-bar têm 72 no desktop e 56 no
+  mobile. A altura também está no JS de `Footer.dc.html`.
+- A página de case não tem mais limite de 1366px; o limite agora é o de 1920 descrito acima.
+- Footer desktop: voltar ao topo sempre na direita, na home e no case.
+- Logos: cor `color/border` (#E0DEE3). `color/muted` não existe mais.
+- Hero do case, bullets empilhados: os de posição par têm divisor dos dois lados (o Figma só
+  desenha o caso de 3 itens).
+- A imagem de abertura no mobile é a mesma arte horizontal do desktop, em 374×210, como no
+  Figma. As artes retrato (`heroMobileImage` nos dados) não são mais usadas na abertura.
+- **Sempre 3 bullets** em hero, card e listas (`cardAreas` com 3 itens, em PT e EN).
+- "Outros projetos" é o título da seção também na página de case. Título: no desktop, 64 em cima
+  (home e case; Louise corrigiu o frame de 1440 em 10/12, o de 1920 ainda mostra 32); `color/accent` só na página de
+  case, `color/ink` na home; no mobile, 48 e `color/ink`.
+- List item no mobile: bullets empilhados com divisor à esquerda, como no card. O frame mostra
+  uma linha só, que não cabe com os textos reais.
+- **Breakpoints (09/12), conforme os frames de Templates:** 390 (mobile), 1440, 1920 e > 1920.
+  Tablet não tem frame: por enquanto usa o layout mobile. O corte é `max-width: 1024px` (mobile e
+  tablet) / `min-width: 1025px` (desktop), em todo CSS e nos `matchMedia` de `Footer.dc.html` e
+  `Case.dc.html`. Para mudar, trocar 1024/1025 em todos os arquivos de uma vez.
+- **Conteúdo trava centralizado em 1920** (`--layout-max-width`), sem esticar. Vale para header da
+  home, hero, seção de cards, "Outros projetos", footer, abertura e seções Situação/Tarefa/Ação/
+  Resultados (cada uma com o próprio divisor de 1px). Vão de ponta a ponta: a faixa de logos, o fundo
+  dos destaques e o header fixo do case (fundo e linha de ponta a ponta, conteúdo travado, via
+  `--layout-edge`; o Figma desenha o header com 1920). Nos destaques o conteúdo interno tem 1824.
+- Largura do texto (`--layout-text-max`): 668 no frame de 1440, 912 no de 1920 (Text-block, Title,
+  referências). A virada é em 1680px, no meio entre os dois frames. Ainda não existe variável no
+  Figma para essas larguras (`--layout-max-width`, `--layout-text-max`): nascem como constantes em
+  `tokens.css`.
+- Card da home: a altura vem do conteúdo (coluna Infos), nunca da imagem. No desktop a imagem fica
+  solta na coluna (`position: absolute`) e preenche o que sobra com `object-fit: cover`; a coluna da
+  imagem tem 47,2% até 680px e não passa disso. No mobile/tablet a imagem volta ao fluxo, com
+  proporção 374/284.
+- **Cards da home se sobrepõem no scroll (09/12), só no desktop** (≥1025px, e desligado com
+  `prefers-reduced-motion`): `position: sticky` em cada `.ds-case-card`, menos o último (scroll
+  normal, só chega por cima do anterior); o seguinte sobe por cima. `index.html`
+  (`componentDidMount`) grava `--card-stick-top` em cada card: 0, ou negativo quando o card é mais
+  alto que a tela. Louise pediu que o 05 encaixasse no topo e o 06 viesse depois, sem passar por cima,
+  mas ao ver essa versão (cards em dois grupos) preferiu voltar a esta. O efeito ainda vai ser
+  refinado.
+- **Home: seções Sobre e Experiência (10/12), entre "Projetos selecionados" e "Outros projetos".** Textos em
+  `i18n.js` (`home.about`, `home.experience`, PT e EN). Componentes em `components.css`: `.ds-about`,
+  `.ds-bullets--tags` (divisor depois do item, porque a lista quebra de linha) e `.ds-experience-row`
+  (no Figma ainda se chama "Experience-row (proposta)"). Desktop: rótulo de 632 + espaço de 40 + conteúdo que preenche o resto
+  (672 em 1440, 1152 em 1920; igual nos dois frames, abaixo de 1440 os dois encolhem juntos), Sobre alinhada pela
+  base; Experiência tem divisor em cima e embaixo. Mobile/tablet: coluna única, divisor embaixo de cada
+  seção. Os textos mobile de Sobre aparecem inteiros (Louise corrigiu o corte no Figma em 10/12). A frase de destaque usa
+  tracking −2% (−0,96 em 48, −0,64 em 32), que no Figma está digitado no texto, sem variável.
+- Card da home (10/12): o padding-top do título no desktop passou de 40 para 56 e depois para 64 (`space/64`). No mobile o
+  texto de cada bloco mostra 3 linhas com "..." em caixa de 104 de altura (antes eram 2 linhas).
+- **AllieHealth (10/12):** case reescrito e publicado em "Outros projetos", em primeiro lugar (único item da lista com link; os demais
+  seguem com o aviso de "não publicado", na ordem Bauducco, Genial, Fabi). Usa o molde dos destaques (slug `allie` incluído nas listas de
+  `standardHighlights` em `Case.dc.html`); destaque 2 (visão do scheduler) é opcional. Imagens dos destaques ainda são
+  placeholders; a abertura entrou em 10/12. Fonte: briefing da empresa e arquivos do Figma; o case não cita feedback da empresa nem o motivo do fim do processo.
+- Única regra própria sem frame: título do card em 32px entre 1025 e 1240px, porque nomes longos
+  não cabem em 48px com o card em duas colunas.
+
+- **Teste "Outros projetos" no PostHog (10/12):** `other-projects.js` agora marca `test_version: "other-projects-v2"` e rastreia
+  também o AllieHealth (link), com `published: true`. Nomes de evento e `position` (1 a 4, contando todos os cards) seguem
+  iguais ao v1, então v1 e v2 se comparam por `case_slug` e `position`. No v1 a ordem era Bauducco, AllieHealth, Genial, Fabi;
+  no v2, AllieHealth, Bauducco, Genial, Fabi. Só envia da produção (`louisevergilio.netlify.app`).
 
 ## 5. Pendências
 
@@ -71,12 +161,24 @@ aqui nada que não possa ser lido por qualquer pessoa.
   CONAR — sitemap, matriz e cards de decisão, apresentação progressiva, galeria de componentes;
   CCR — fluxo de validação em etapas e comparação; Junto — jornada solicitação/análise;
   AGF+ e CCR — métricas de resultado; nota em itálico no fim de Resultados.
-- Revisar textos em inglês das tags e resumos dos cards (traduzidos pelo Claude).
 - Renomear no Figma os ícones com nome do Iconify (`akar-icons:arrow-right` → `icon/arrow-right`).
 - Conectar o Netlify ao GitHub (deploy da `main` + prévias por branch).
 - Limpar CSS antigo e aliases do LEGADO conforme os componentes forem redesenhados.
 - `cover-scroll.js` não tem mais alvo (era a animação das capas antigas).
-- Mobile não existe no Figma; o responsivo atual é decisão do código e deve ser revisado.
+- Logo da Bauducco fora da faixa de logos da home desde 10/12 (era imagem e a cor não batia com os outros). Louise vai enviar o
+  SVG; quando chegar, voltar em `index.html` (símbolo `logo-bauducco` e um `<li>` por grupo `.proof__group`, são 4).
+- Auditoria de 08/12 em `_internal/Auditoria-Figma-2026-12-08-rodada2.md`. Falta cobrir versão
+  em inglês, hover e foco, animações, Safari e aparelho real (tablet usa o layout mobile, sem frame
+  próprio; no card a imagem fica grande em 1024px de largura).
+- Tracking do título do hero do case no mobile: −1,92 em 32px (−6%; no desktop é −3%). Sugerido
+  −0,96; aguarda decisão de Louise (o token nasce no Figma).
+- Em `Case.dc.html`, os ramos `highlightSecondary`, `ImageBlocks`, o de vídeo (`situacaoVideoUrl`,
+  vazio em todos os cases) e componentes antigos não são usados por nenhum case: remover na limpeza.
+  Se um vídeo voltar, precisa de alternativa textual (`aria-label` ou legenda).
+- Refazer a checagem básica de acessibilidade (teclado, foco visível com o accent, tabs, leitor de tela)
+  no site redesenhado; a de 30/10 era da interface antiga e foi descartada.
+- Os seletores `.case-conar` e `.case-agf` em `Case.dc.html` não têm mais efeito
+  (`caseClass` é fixo): remover na limpeza do CSS antigo.
 - Zoom do AGF+: funciona nos testes; Louise relatou comportamento estranho na prévia, ainda sem
   descrição do problema.
 
@@ -87,7 +189,11 @@ aqui nada que não possa ser lido por qualquer pessoa.
 - Depois de gravar arquivos, conferir que o conteúdo novo está de fato no disco.
 - Commits em português, descrevendo o que mudou e por quê.
 
-## 7. Biblioteca compartilhada do styleguide (notas privadas)
+## 7. Notas privadas (`_internal/`, fora do Git)
 
-- `_internal/Styleguide.md` e `_internal/Placeholder-Imagens.md` têm registros anteriores.
-  Em conflito com o Figma, vale o Figma.
+- `Regras-editoriais.md`: pessoas e créditos, textos, referências.
+- `Auditoria-Figma-2026-12-08-rodada2.md`: última auditoria site × Figma.
+- `Zoom-Hero.md`: regras da lupa do hero. `AGF-Revisao-Autoria.md`, `Posicionamento-2026-11-03.md` e
+  `Potence-Contexto.md`: fontes e decisões de conteúdo.
+- Notas antigas (paleta, styleguide, estrutura de cases, barra de contato, to-do) foram apagadas em
+  09/12: o Figma, o `tokens.css` e este arquivo as substituem. Em conflito com o Figma, vale o Figma.
