@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var selector = "button[data-other-project]";
+  var selector = "[data-other-project]";
   var attached = new WeakSet();
   var viewed = new Set();
   var timers = new Map();
@@ -18,6 +18,9 @@
     close: "Voltar aos projetos"
   };
 
+  // v2 (10/12): AllieHealth became a published link and moved to the top. Events keep the same names and
+  // properties as v1 (position still counts every card in the block, 1 to 4), so v1 and v2 can be compared
+  // by case_slug and position; test_version separates the two layouts and "published" tells links from dialogs.
   function capture(name, card, extra) {
     // The experiment only sends custom events from the production portfolio.
     // Local and deploy previews must not pollute the interest comparison.
@@ -29,7 +32,8 @@
         case_title: card.getAttribute("data-project-title"),
         position: Array.from(document.querySelectorAll(selector)).indexOf(card) + 1,
         language: english ? "en" : "pt",
-        test_version: "other-projects-v1",
+        test_version: "other-projects-v2",
+        published: card.tagName === "A",
         block_name: "other_projects"
       }, extra));
     } catch (_) { /* Analytics must never block access to the message. */ }
@@ -89,7 +93,8 @@
         // A click itself establishes exposure, even before the dwell threshold.
         recordView(card, "click");
         capture("other_project_clicked", card);
-        openDialog(card);
+        // Published cards are real links: the browser navigates, there is no dialog.
+        if (card.tagName !== "A") openDialog(card);
       });
       if (observer) observer.observe(card);
     });

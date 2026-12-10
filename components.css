@@ -59,7 +59,7 @@ body {
   color: var(--color-ink);
 }
 .ds-title--highlight { color: var(--color-accent); }
-.ds-title-row { padding: var(--space-32) var(--fluid-page-inset); }
+.ds-title-row { padding: var(--space-32) var(--layout-page-inset); }
 
 /* ---------- Bullets-row ---------- */
 .ds-bullets {
@@ -77,7 +77,7 @@ body {
 }
 
 /* ---------- Text-block ---------- */
-.ds-text-block { display: flex; flex-direction: column; gap: var(--layout-content-gap); max-width: 668px; width: 100%; }
+.ds-text-block { display: flex; flex-direction: column; gap: var(--layout-content-gap); max-width: var(--layout-text-max); width: 100%; }
 .ds-text-block__title {
   margin: 0;
   font: var(--font-weight-600) var(--font-size-14)/var(--font-line-20) var(--font-family-sans);
@@ -92,7 +92,7 @@ body {
 
 /* ---------- Text - Ref ---------- */
 .ds-text-ref {
-  margin: 0; max-width: 668px;
+  margin: 0; max-width: var(--layout-text-max);
   font: var(--font-weight-400) var(--font-size-12)/var(--font-line-20) var(--font-family-serif);
   letter-spacing: var(--font-tracking-zero);
   color: var(--color-ink);
@@ -106,12 +106,13 @@ body {
   box-sizing: border-box;
   display: flex; align-items: center; justify-content: space-between;
   height: var(--size-header);
-  padding: var(--space-8) var(--fluid-page-inset);
+  padding: var(--space-8) var(--layout-page-inset);
   background: var(--color-bg);
   border-bottom: var(--border-width-default) solid var(--color-border);
 }
 .ds-header__brand { display: block; line-height: 0; }
 .ds-header__brand img { width: 153px; height: 24px; }
+@media (max-width: 1024px) { .ds-header__brand img { width: 126px; } }
 .ds-header--secondary { display: grid; grid-template-columns: 1fr auto 1fr; }
 .ds-header--secondary .ds-language { justify-self: end; }
 .ds-header__back { display: inline-flex; width: var(--size-icon); height: var(--size-icon); line-height: 0; }
@@ -130,34 +131,53 @@ body {
 .ds-language a:hover { background: var(--color-state-selected); }
 .ds-language__separator { width: var(--size-divider-width); height: var(--size-divider-height); background: var(--color-state-selected); }
 
+/* ---------- Largura máxima ----------
+   Frame "> 1920px" do Figma: o conteúdo trava centralizado em layout/max-width. Só a faixa de logos
+   e o fundo dos destaques vão de ponta a ponta. O header fixo do case é de ponta a ponta com
+   conteúdo travado (usa layout-edge no padding). */
+.ds-header:not(.ds-header--secondary), .ds-hero, .ds-hero-case, .ds-selected, .ds-project-list, .ds-footer,
+#situacao, #tarefa, #acao, #resultados, section[data-om-label="AberturaVisual"] {
+  box-sizing: border-box; width: 100%; max-width: var(--layout-max-width); margin-inline: auto;
+}
+
 /* ---------- Hero-principal ---------- */
 .ds-hero {
   display: flex; flex-direction: column; gap: var(--space-16);
-  padding: var(--space-56) var(--fluid-page-inset);
+  padding: var(--space-56) var(--layout-page-inset);
 }
 .ds-hero__heading { display: flex; flex-direction: column; gap: var(--layout-content-gap); max-width: 952px; }
 .ds-hero__overline { margin: 0; font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans); }
 .ds-hero__title {
   margin: 0;
-  font: var(--font-weight-500) var(--fluid-font-display)/var(--ratio-line-display) var(--font-family-sans);
-  letter-spacing: var(--tracking-display-em);
+  font: var(--font-weight-500) var(--type-display)/var(--type-display-line) var(--font-family-sans);
+  letter-spacing: var(--font-tracking-display);
 }
 .ds-hero .ds-text-block { max-width: 952px; }
 
 /* ---------- Hero-caseDetail ---------- */
 .ds-hero-case {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-16);
-  padding: var(--fluid-section-inset) var(--fluid-hero-inset);
+  padding: var(--layout-section-inset) var(--layout-hero-inset);
   text-align: center;
 }
 .ds-hero-case__year { margin: 0; font: var(--font-weight-400) var(--font-size-14)/var(--font-line-20) var(--font-family-sans); }
 .ds-hero-case__title {
   margin: 0;
-  font: var(--font-weight-500) var(--fluid-font-display)/var(--ratio-line-display) var(--font-family-sans);
-  letter-spacing: var(--tracking-display-em);
+  font: var(--font-weight-500) var(--type-display)/var(--type-display-line) var(--font-family-sans);
+  letter-spacing: var(--font-tracking-display);
   text-wrap: balance;
 }
 .ds-hero-case .ds-bullets { justify-content: center; }
+/* Mobile: título menor (type/title) e bullets empilhados; os de posição par têm divisor dos dois lados. */
+@media (max-width: 1024px) {
+  .ds-hero-case__title { font-size: var(--type-title); line-height: var(--type-title-line); }
+  .ds-hero-case .ds-bullets { flex-direction: column; gap: var(--space-8); }
+  .ds-hero-case .ds-bullets > *:nth-child(odd)::before { display: none; }
+  .ds-hero-case .ds-bullets > *:nth-child(even)::after {
+    content: ""; width: var(--size-divider-width); height: var(--size-divider-height);
+    background: var(--color-accent); flex: none;
+  }
+}
 
 /* ---------- Card-case ---------- */
 .ds-case-list { display: flex; flex-direction: column; }
@@ -170,24 +190,33 @@ body {
 .ds-case-card:last-child { border-bottom: var(--border-width-default) solid var(--color-border); }
 .ds-case-card__media {
   box-sizing: border-box;
-  display: flex; align-items: center;
-  flex: 0 0 47.2%;
-  padding: var(--fluid-section-inset) var(--fluid-page-inset);
+  padding: var(--layout-section-inset) var(--layout-page-inset);
   border-right: var(--border-width-default) solid var(--color-border);
 }
-.ds-case-card__media a { display: block; width: 100%; height: 100%; }
+.ds-case-card__media a { display: block; }
 .ds-case-card__media img,
 .ds-case-card__media .ds-case-card__placeholder {
-  display: block; width: 100%; height: 100%; min-height: 320px; aspect-ratio: 584 / 674;
+  display: block; width: 100%;
   object-fit: cover; border-radius: var(--radius-media);
   background: var(--color-surface-neutral);
 }
+/* Desktop: a altura do card vem do conteúdo (coluna Infos). A imagem não conta para a altura:
+   fica solta dentro da coluna e preenche o que sobra. A coluna tem 680 no frame de 1440 e
+   não passa disso nos frames maiores. */
+@media (min-width: 1025px) {
+  .ds-case-card__media { position: relative; flex: 0 0 min(47.2%, 680px); }
+  .ds-case-card__media a { position: absolute; inset: var(--layout-section-inset) var(--layout-page-inset); }
+  .ds-case-card__media img,
+  .ds-case-card__media .ds-case-card__placeholder { height: 100%; }
+}
 .ds-case-card__info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-16); }
-.ds-case-card__header { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-56) var(--space-40) var(--space-32); }
+.ds-case-card__header { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-64) var(--space-40) var(--space-32); }
 .ds-case-card__title {
   margin: 0;
-  font: var(--font-weight-500) var(--fluid-font-title)/var(--ratio-line-title) var(--font-family-sans);
+  font: var(--font-weight-500) var(--type-title)/var(--type-title-line) var(--font-family-sans);
   letter-spacing: var(--font-tracking-zero);
+  text-box: trim-both cap alphabetic;
+  overflow-wrap: break-word;
 }
 .ds-case-card__title a { color: inherit; text-decoration: none; }
 .ds-case-card__cta { display: flex; align-items: center; }
@@ -196,7 +225,7 @@ body {
 }
 .ds-case-card__cta::before { flex: 0 0 var(--space-32); }
 .ds-case-card__cta::after { flex: 1 1 auto; }
-.ds-case-card__desc { display: flex; flex-direction: column; gap: var(--space-40); padding: var(--space-40); }
+.ds-case-card__desc { display: flex; flex-direction: column; gap: var(--space-40); padding: var(--space-24) var(--space-40); }
 .ds-case-card__desc .ds-text-block { max-width: none; }
 
 /* ProjectCaseBar */
@@ -213,13 +242,116 @@ body {
 .ds-case-bar__brand strong { font-weight: var(--font-weight-600); }
 .ds-case-bar__number { font-weight: var(--font-weight-600); }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .ds-case-card { flex-direction: column; }
-  .ds-case-card__media { flex: none; padding: var(--space-24) var(--fluid-page-inset) 0; border-right: 0; }
-  .ds-case-card__media img, .ds-case-card__media .ds-case-card__placeholder { aspect-ratio: 16 / 10; min-height: 0; height: auto; }
-  .ds-case-card__header { padding: var(--space-32) var(--fluid-page-inset) var(--space-16); }
-  .ds-case-card__desc { padding: var(--space-24) var(--fluid-page-inset) var(--space-40); gap: var(--space-24); }
+  .ds-case-card__media { flex: none; padding: var(--space-24) var(--layout-page-inset) 0; border-right: 0; }
+  .ds-case-card__media img, .ds-case-card__media .ds-case-card__placeholder { aspect-ratio: 16 / 10; height: auto; }
+  .ds-case-card__header { padding: var(--space-32) var(--layout-page-inset) var(--space-16); }
+  .ds-case-card__desc { padding: var(--space-24) var(--layout-page-inset) var(--space-40); gap: var(--space-24); }
   .ds-case-bar { display: none; }
+}
+
+/* Tablet (sem frame no Figma): com o card em duas colunas, nomes longos não cabem em 48px. */
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .ds-case-card__title { font-size: var(--font-size-32); line-height: var(--font-line-40); }
+}
+
+/* Cards se sobrepondo no scroll (desktop): cada card prende no topo e o próximo sobe por cima.
+   --card-stick-top vem do index.html (negativo quando o card é mais alto que a tela). */
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .ds-case-card { position: sticky; top: var(--card-stick-top, 0px); }
+  /* O último card não prende: chega por cima do anterior e segue em scroll normal. */
+  .ds-case-card:last-child { position: relative; top: auto; }
+}
+
+/* ProjectCaseBar no mobile: um card por vez, as setas trocam o projeto. */
+.ds-case-nav { display: none; }
+.ds-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 1024px) {
+  .ds-case-card, .ds-case-card:last-child { border-bottom: var(--border-width-default) solid var(--color-border); }
+  .ds-case-card[data-active="false"] { display: none; }
+  .ds-case-card__media { padding: var(--layout-media-inset); }
+  .ds-case-card__media img, .ds-case-card__media .ds-case-card__placeholder { aspect-ratio: 374 / 284; }
+  .ds-case-card__header { padding: var(--space-32) var(--layout-page-inset) var(--space-16); }
+  .ds-case-card__header .ds-bullets { flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+  .ds-case-card__header .ds-bullets > *::before {
+    content: ""; width: var(--size-divider-width); height: var(--size-divider-height);
+    background: var(--color-accent); flex: none;
+  }
+  .ds-case-card__cta::before { flex-basis: var(--space-24); }
+  .ds-case-card__cta .ds-button { min-height: var(--size-control-small); padding: var(--space-8) var(--space-16); }
+  .ds-case-card__desc { padding: var(--space-24) var(--layout-page-inset); gap: var(--space-24); }
+  /* Figma (10/12): texto de 3 linhas com "..." em blocos de 104. */
+  .ds-case-card__desc .ds-text-block { min-height: 104px; }
+  .ds-case-card__desc .ds-text-block__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+  .ds-case-nav {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: var(--space-16) var(--layout-page-inset);
+    border-bottom: var(--border-width-default) solid var(--color-border);
+  }
+  .ds-case-nav__year { font: var(--font-weight-500) var(--font-size-14)/var(--font-line-20) var(--font-family-sans); }
+  .ds-case-nav__number { justify-self: end; font: var(--font-weight-600) var(--font-size-16)/var(--font-line-20) var(--font-family-sans); }
+  .ds-case-nav__controls { display: flex; gap: var(--space-8); }
+  .ds-case-nav .ds-icon-button { width: var(--size-control-small); height: var(--size-control-small); min-width: 0; min-height: 0; padding: 0; }
+}
+
+/* ---------- Sobre (Templates > home > Sobre) ----------
+   Desktop: rótulo + frase de destaque à esquerda (560), conteúdo à direita, alinhados pela base.
+   Mobile/tablet: tudo em coluna, com divisor inferior. As tags usam o divisor depois do item
+   ("Tags (Bullet)" no Figma), porque a lista quebra de linha. */
+.ds-about, .ds-experience {
+  box-sizing: border-box; width: 100%; max-width: var(--layout-max-width); margin-inline: auto;
+  display: flex; flex-direction: column; gap: var(--space-24);
+  padding: var(--layout-section-inset) var(--layout-page-inset);
+  background: var(--color-bg);
+}
+.ds-about { border-bottom: var(--border-width-default) solid var(--color-border); }
+.ds-about__label { display: flex; flex-direction: column; gap: var(--space-24); }
+/* Sem variável no Figma: -2% do corpo (-0,96 em 48 e -0,64 em 32), digitado direto no texto. */
+.ds-about__statement {
+  margin: 0;
+  font: var(--font-weight-500) var(--type-title)/var(--type-title-line) var(--font-family-sans);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.ds-about__content { display: flex; flex-direction: column; gap: var(--space-24); }
+.ds-bullets--tags { gap: var(--space-8) var(--space-16); }
+.ds-bullets--tags > * + *::before { content: none; }
+.ds-bullets--tags > *:not(:last-child)::after {
+  content: ""; width: var(--size-divider-width); height: var(--size-divider-height);
+  background: var(--color-accent); flex: none;
+}
+
+/* ---------- Experience-row (proposta no Figma) ---------- */
+.ds-experience { gap: var(--space-16); border-bottom: var(--border-width-default) solid var(--color-border); }
+.ds-experience__list { margin: 0; padding: 0; list-style: none; }
+.ds-experience-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-16);
+  padding: var(--space-24) 0;
+  border-top: var(--border-width-default) solid var(--color-border);
+  color: var(--color-ink);
+}
+.ds-experience-row__role { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-experience-row__role p, .ds-experience-row__period {
+  margin: 0; font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans);
+}
+.ds-experience-row__role .ds-experience-row__title { font-weight: var(--font-weight-600); }
+.ds-experience-row__period {
+  flex: none; text-align: right;
+  font-size: var(--font-size-14); line-height: var(--font-line-20);
+}
+@media (min-width: 1025px) {
+  /* Frames 1440 e 1920: rótulo de 632, espaço de 40 e conteúdo preenchendo o resto (672 em 1440, 1152 em 1920).
+     Abaixo de 1440 os dois encolhem juntos, na proporção das bases. */
+  .ds-about { flex-direction: row; align-items: flex-end; gap: var(--space-40); border-bottom: 0; }
+  .ds-about__label { flex: 0 1 632px; min-width: 0; }
+  .ds-about__content { flex: 1 1 672px; min-width: 0; }
+  .ds-experience { flex-direction: row; align-items: flex-start; gap: var(--space-40); border-top: var(--border-width-default) solid var(--color-border); }
+  .ds-experience__label { flex: 0 1 632px; min-width: 0; }
+  .ds-experience__list { flex: 1 1 672px; min-width: 0; }
+  .ds-experience-row:first-child { border-top: 0; }
 }
 
 /* ---------- List item (Outros projetos) ---------- */
@@ -227,21 +359,38 @@ body {
   box-sizing: border-box;
   display: flex; align-items: flex-end; gap: var(--space-48);
   width: 100%;
-  padding: var(--space-40) var(--fluid-page-inset);
+  padding: var(--space-40) var(--layout-page-inset);
   background: var(--color-bg);
   border: 0; border-bottom: var(--border-width-default) solid var(--color-border); border-radius: 0;
   color: inherit; text-align: left; text-decoration: none; font: inherit; cursor: pointer;
 }
 .ds-list-item .ds-text-block { flex: 1 1 0; min-width: 0; max-width: none; }
-@media (max-width: 780px) {
-  .ds-list-item { flex-direction: column; align-items: flex-start; gap: var(--space-24); }
+
+/* Título de "Outros projetos" no desktop: 64 em cima, na home e no case (Figma 1440, 10/12);
+   só na página de case ele é color/accent. */
+@media (min-width: 1025px) {
+  .ds-project-list .ds-title-row { padding-top: var(--space-64); }
+  #case-content .ds-project-list .ds-title { color: var(--color-accent); }
+}
+
+@media (max-width: 1024px) {
+  .ds-list-item { flex-direction: column; align-items: stretch; gap: var(--space-24); padding-block: var(--space-24); }
+  .ds-list-item .ds-text-block { flex: none; }
+  .ds-list-item .ds-button { min-height: var(--size-control-small); padding-block: var(--space-8); }
+  .ds-list-item .ds-text-block__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  /* Bullets empilhados, como no card: os textos reais não cabem em uma linha. */
+  .ds-list-item .ds-bullets { flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+  .ds-list-item .ds-bullets > *::before {
+    content: ""; width: var(--size-divider-width); height: var(--size-divider-height);
+    background: var(--color-accent); flex: none;
+  }
+  .ds-project-list .ds-title-row { padding-top: var(--space-48); }
 }
 
 /* ---------- Tabbar ---------- */
 .ds-tabbar {
-  display: inline-flex; gap: var(--space-4); padding: var(--space-4);
+  display: inline-flex; gap: var(--space-4); padding: calc(var(--space-4) - var(--border-width-default));
   max-width: 100%; overflow-x: auto; scrollbar-width: none;
-  background: var(--color-surface-opacity);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: var(--border-width-default) solid var(--color-border);
   border-radius: var(--radius-full);
@@ -250,7 +399,7 @@ body {
 /* ---------- Footer ---------- */
 .ds-footer {
   box-sizing: border-box;
-  padding: var(--space-48) var(--fluid-page-inset) var(--layout-section-inset);
+  padding: var(--space-48) var(--layout-page-inset) var(--layout-section-inset);
   /* Reserva o lugar da barra: quando ela flutua (position: fixed) o footer não
      pode encolher, senão a barra nunca encontra a vaga e não acontece a transição. */
   min-height: calc(var(--space-48) + var(--size-control-min) + var(--layout-section-inset) + var(--border-width-default));
@@ -272,7 +421,7 @@ body {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: 40;
   box-sizing: border-box;
   width: min(928px, calc(100vw - 16px));
-  padding: var(--space-4);
+  padding: calc(var(--space-4) - var(--border-width-default));
   background: var(--color-surface-opacity);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: var(--border-width-default) solid var(--color-border);
@@ -284,11 +433,11 @@ body {
 }
 .ds-footer__actions[data-floating][data-docked] {
   width: var(--footer-content-width); left: var(--footer-content-center);
-  padding: 0; background: transparent; border-color: transparent;
+  padding: 0; background: transparent; border-color: transparent; border-width: 0;
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 .ds-footer__actions[data-hidden] { opacity: 0; visibility: hidden; pointer-events: none; }
-@media (min-width: 781px) {
+@media (min-width: 1025px) {
   .ds-footer__actions[data-floating]:not([data-docked])[data-case-navigation="true"] .ds-footer__nav {
     display: flex; gap: var(--space-4); min-width: 0; overflow-x: auto; scrollbar-width: none;
   }
@@ -296,19 +445,33 @@ body {
   .ds-footer__actions[data-floating]:not([data-docked]) .ds-footer__contacts .ds-button { min-width: 0; }
   .ds-footer__actions[data-floating]:not([data-docked]) .ds-footer__contacts { margin-left: auto; }
 }
-@media (max-width: 780px) {
-  .ds-footer { min-height: calc(var(--space-48) + 3 * var(--size-control-min) + var(--space-4) + var(--space-16) + var(--layout-section-inset) + var(--border-width-default)); }
-  .ds-footer__actions:not([data-floating]), .ds-footer__actions[data-docked] { flex-direction: column; align-items: stretch; gap: var(--space-16); }
+@media (max-width: 1024px) {
+  .ds-footer {
+    padding-block: var(--space-24);
+    min-height: calc(2 * var(--space-24) + 3 * var(--size-control-small) + var(--space-4) + var(--space-8) + var(--border-width-default));
+  }
+  .ds-footer__actions:not([data-floating]), .ds-footer__actions[data-docked] { flex-direction: column; align-items: stretch; gap: var(--space-8); }
   .ds-footer__actions:not([data-floating]) .ds-footer__contacts,
   .ds-footer__actions[data-docked] .ds-footer__contacts { flex-direction: column; align-items: stretch; }
   .ds-footer__actions:not([data-floating]) .ds-icon-button,
-  .ds-footer__actions[data-docked] .ds-icon-button { align-self: center; }
-  .ds-footer__actions[data-floating]:not([data-docked]) .ds-footer__contacts { flex: 1 1 0; min-width: 0; }
-  .ds-footer__actions[data-floating]:not([data-docked]) .ds-footer__contacts .ds-button { flex: 1 1 0; min-width: 0; }
+  .ds-footer__actions[data-docked] .ds-icon-button { align-self: flex-end; }
+  /* Footer e Floating-bar no mobile usam o botão Small. */
+  .ds-footer .ds-button { min-height: var(--size-control-small); padding-block: var(--space-8); }
+  .ds-footer .ds-icon-button { min-width: var(--size-control-small); min-height: var(--size-control-small); padding: var(--space-8); }
+  /* Floating-bar mobile: contatos numa extremidade, voltar ao topo na outra. */
+  .ds-footer__actions[data-floating]:not([data-docked]) .ds-footer__contacts { min-width: 0; }
+  .ds-footer__actions[data-floating]:not([data-docked]) .ds-footer__contacts .ds-button { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ds-button, .ds-icon-button, .ds-footer__actions[data-floating] { transition: none; }
 }
 
 /* Clients (faixa de logos): mesma animação de hoje, espaçamento do Figma */
-.proof { padding-block: var(--space-32) !important; }
+:root { --ps-gap: var(--space-88) !important; --ps-logo-h: 36px !important; }
+.proof { height: auto !important; padding-block: var(--space-32) !important; }
+.proof__viewport { height: auto !important; padding-block: 0 !important; }
+.proof__track { height: 41px !important; min-height: 0 !important; }
+@media (max-width: 1024px) {
+  :root { --ps-gap: var(--space-40) !important; }
+  .proof { padding-block: var(--space-24) !important; }
+}

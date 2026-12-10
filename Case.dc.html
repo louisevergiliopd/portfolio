@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(location.protocol!=="file:"){var base=document.createElement("base");base.href="/";document.head.appendChild(base)}</script>
-<script src="./i18n.js?v=20261106-not-found"></script>
+<script src="./i18n.js?v=20261210-outros64"></script>
 <script src="./analytics.js?v=20261021-1"></script>
 <script src="./support.js?v=20261030-footer-refresh"></script>
 <script src="./case-engagement.js?v=20261106-valid-case" defer></script>
@@ -12,14 +12,14 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="./tokens.css?v=20261206-ds">
-<link rel="stylesheet" href="./components.css?v=20261206-ds">
-<link rel="stylesheet" href="./typography.css?v=20261106-placeholder">
+<link rel="stylesheet" href="./tokens.css?v=20261210-outros64">
+<link rel="stylesheet" href="./components.css?v=20261210-outros64">
+<link rel="stylesheet" href="./typography.css?v=20261210-outros64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
-<script src="./cases-data.js?v=20261106-thumbs-refresh-3"></script>
-<script src="./cases-data.en.js?v=20261106-thumbs-refresh-3"></script>
+<script src="./cases-data.js?v=20261210-release"></script>
+<script src="./cases-data.en.js?v=20261210-release"></script>
 <style>
     html, body { margin: 0; padding: 0; background: var(--color-background); font-family: var(--font-text); }
   * { box-sizing: border-box; }
@@ -27,7 +27,7 @@
   .cn-dg { display: grid; }
   .cn-m { display: none; }
   .cn-mg { display: none; }
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     .cn-d, .cn-dg { display: none; }
     .cn-m { display: flex; }
     .cn-mg { display: grid; }
@@ -56,21 +56,6 @@
   
   /* Responsividade — seções com widths fixos */
   @media (max-width: 1100px) {
-    [data-om-label="highlightSection"] {
-      flex-direction: column !important;
-      gap: 32px !important;
-      padding-top: 64px !important;
-      padding-right: clamp(40px, 5vw, 60px) !important;
-      padding-bottom: 64px !important;
-      padding-left: clamp(40px, 5vw, 60px) !important;
-    }
-    [data-om-label="Left Column"] {
-      width: 100% !important;
-      position: static !important;
-    }
-    [data-om-label="Right Column"] {
-      width: 100% !important;
-    }
     [data-om-label="highlightSectionSecondary"] {
       padding-left: clamp(40px, 5vw, 60px) !important;
       padding-right: clamp(40px, 5vw, 60px) !important;
@@ -104,13 +89,13 @@
     }
   }
   
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     [data-om-label="Header"] > div {
       padding-left: 24px !important;
       padding-right: 24px !important;
     }
     /* Padding responsivo para todas as seções */
-    section,
+    section:not(.ds-project-list),
     header,
     [data-om-label="Hero"],
     [data-om-label="Situacao"],
@@ -118,7 +103,6 @@
     [data-om-label="Acao"],
     [data-om-label="AberturaVisual"],
     [data-om-label="ImageBlocks"],
-    [data-om-label="highlightSection"],
     [data-om-label="highlightSectionSecondary"],
     [data-om-label="highLightSectionSecondary"],
     [data-om-label="NavCases"] {
@@ -216,10 +200,6 @@
     }
     
     /* Highlight images - empilhar */
-    [data-om-label="highlightSection"] [style*="flex-direction: row"] {
-      flex-direction: column !important;
-      gap: 16px !important;
-    }
     
     /* Heading responsivo */
     h1 {
@@ -229,9 +209,6 @@
   
   @media (max-width: 640px) {
     /* Extra pequeno - ajustes adicionais */
-    [data-om-label="AberturaVisual"] > div > div {
-      height: clamp(200px, 60vw, 417px) !important;
-    }
     
     /* Título nos cards de navegação */
     [data-om-label="NavCases"] a {
@@ -250,7 +227,7 @@
   }
 
   /* Imagens de código/componentes - empilhar em mobile */
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     /* Flexbox com imagens lado a lado -> empilhadas */
     div[style*="gap:10px"] {
       flex-direction: column !important;
@@ -308,33 +285,11 @@
     height: auto !important;
     object-fit: contain;
   }
-  [data-om-label="highlightSection"] img,
   [data-om-label="highlightSectionSecondary"] img,
   [data-om-label="ImageBlocks"] img,
   [data-om-label="highLightSectionSecondary"] img {
     width: 100% !important;
     height: auto !important;
-  }
-  [data-om-label="highlightSection"] {
-    gap: 24px !important;
-  }
-  [data-om-label="highlightSection"] > div {
-    gap: 24px !important;
-  }
-  [data-om-label="highlightSection"] > div[style*="flex-direction: row"] {
-    gap: 24px !important;
-  }
-  [data-om-label="highlightSection"] [data-om-label="Info"] {
-    gap: 8px !important;
-  }
-  [data-om-label="highlightSection"] [data-om-label="Right Column"] {
-    gap: 24px !important;
-  }
-  [data-om-label="highlightSection"] [style*="gap: 32px"] {
-    gap: 24px !important;
-  }
-  [data-om-label="highlightSection"] [style*="gap: 12px"] {
-    gap: 8px !important;
   }
   [data-om-label="ImageBlocks"] {
     gap: 24px !important;
@@ -366,11 +321,7 @@
     aspect-ratio: auto !important;
     background-image: none !important;
   }
-  [data-om-label="NavCases"] a.case-link.project-card {
-    padding-left: calc(max(0px, (100vw - 1366px) / 2) + clamp(40px, 5vw, 60px)) !important;
-    padding-right: calc(max(0px, (100vw - 1366px) / 2) + clamp(40px, 5vw, 60px)) !important;
-  }
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     [data-om-label="NavCases"] a.case-link.project-card {
       padding-top: 24px !important;
       padding-bottom: 24px !important;
@@ -418,8 +369,8 @@
   }
   :is([data-om-label="Situacao"], [data-om-label="Tarefa"], [data-om-label="Acao"], [data-om-label="Resultados"])
     + .case-divider:has(+ :is([data-om-label="Situacao"], [data-om-label="Tarefa"], [data-om-label="Acao"], [data-om-label="Resultados"])),
-  :is([data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"], section[data-om-label="Components"], [data-om-label="ImageBlocks"], section[data-om-label="ImageBlock"])
-    + .case-divider:has(+ :is([data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"], section[data-om-label="Components"], [data-om-label="ImageBlocks"], section[data-om-label="ImageBlock"])) {
+  :is([data-om-label="highlightSectionSecondary"], section[data-om-label="Components"], [data-om-label="ImageBlocks"], section[data-om-label="ImageBlock"])
+    + .case-divider:has(+ :is([data-om-label="highlightSectionSecondary"], section[data-om-label="Components"], [data-om-label="ImageBlocks"], section[data-om-label="ImageBlock"])) {
     display: block;
   }
   .case-divider + [data-om-label="highlightSectionSecondary"] { padding-top: 64px; }
@@ -432,13 +383,12 @@
     line-height: normal;
     color: var(--color-heading);
   }
-  @media (min-width: 781px) {
+  @media (min-width: 1025px) {
     :root { --case-section-padding: var(--section-padding-block) var(--section-padding-inline); }
     [data-om-label="Hero"],
     [data-om-label="Situacao"],
     [data-om-label="Tarefa"],
     [data-om-label="Acao"],
-    [data-om-label="highlightSection"],
     [data-om-label="highlightSectionSecondary"],
     section[data-om-label="Components"],
     section[data-om-label="ImageBlock"],
@@ -454,7 +404,6 @@
     [data-om-label="NavCases"] > h2 { padding: 0 0 20px !important; }
   }
   .decision-intro { max-width: 680px; }
-  .sitemap-panel, #architecture-decisions-panel { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   /* References share the CONAR presentation across all cases. */
   /* Preserve paragraph breaks from approved copy, including action text and captions. */
   #case-content p,
@@ -462,15 +411,15 @@
   #case-content .case-image-title,
   #case-content .case-image-caption,
   #case-content .validation-comparison figcaption { white-space:pre-line; }
-  .case-research-note { margin:0; max-width:680px; font:400 var(--size-sm)/1.6 var(--font-family-serif); color:var(--color-heading); overflow-wrap:anywhere; }
+  .case-research-note { margin:0; max-width:var(--layout-text-max); font:400 var(--size-sm)/1.6 var(--font-family-serif); color:var(--color-heading); overflow-wrap:anywhere; }
   .case-conar .case-research-note:not(.case-action-note) { margin-inline:calc(var(--case-content-inset) - 8px); }
-  @media (max-width:780px) { .case-conar .case-research-note:not(.case-action-note) { margin-inline:24px; } }
+  @media (max-width: 1024px) { .case-conar .case-research-note:not(.case-action-note) { margin-inline:24px; } }
   .case-conar #architecture-progressive-panel { display:flex; flex-direction:column; gap:48px; margin-inline:calc(var(--case-content-inset) - 8px); padding:32px; background:var(--color-neutral); border-radius:var(--radius-card); min-width:0; }
   .case-conar .conar-progressive-flow { display:flex; flex-direction:column; gap:24px; margin:0; min-width:0; }
   .case-conar .conar-progressive-flow figcaption { display:flex; flex-direction:column; gap:16px; max-width:680px; }
   .case-conar .conar-progressive-flow :is(h3,p) { margin:0; }
   .case-conar .conar-progressive-flow img { display:block; width:100%; height:auto; border-radius:var(--radius-card); }
-  @media (max-width:780px) { .case-conar #architecture-progressive-panel { margin-inline:8px; padding:24px 16px; } }
+  @media (max-width: 1024px) { .case-conar #architecture-progressive-panel { margin-inline:8px; padding:24px 16px; } }
   /* Shared tab treatment for every case: same surface, type, states and spacing. */
   .architecture-tabbar {
     display:flex; width:max-content; max-width:100%; box-sizing:border-box;
@@ -495,17 +444,13 @@
   .architecture-tab:hover { border-color:var(--color-heading); }
   .architecture-tab:focus-visible { outline:2px solid var(--color-accent); outline-offset:-3px; }
   .case-conar .decision-fields { gap: 24px; }
-  .case-conar [data-om-label="highlightSection"] > div {
-    flex-direction: column !important;
-    gap: 32px !important;
-  }
   .case-conar [data-om-label="Left Column"], .case-conar [data-om-label="Right Column"] { min-width: 0; }
   .case-conar [data-om-label="Left Column"] { max-width: none !important; }
   .case-conar [data-om-label="Right Column"] { gap: 8px !important; }
   .case-conar [data-om-label="Info"] { position: static !important; }
   .case-conar .sitemap-panel > span,
   .case-conar .case-highlight-subtitle { max-width: 680px; }
-  @media (min-width: 781px) {
+  @media (min-width: 1025px) {
     .case-conar .sitemap-images {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -532,12 +477,6 @@
     font-weight: 400;
     line-height: 1.6;
   }
-  #architecture-decisions-panel {
-    padding: 32px;
-    background: var(--color-white);
-    border-radius:var(--radius-card);
-    color: var(--color-heading);
-  }
   #architecture-decisions-panel .decision-intro,
   .architecture-decision p,
   .architecture-decision .case-image-title {
@@ -560,16 +499,11 @@
   .decision-fields h4 { margin: 0 0 8px; }
   .decision-fields p, .decision-intro { margin: 0; font-size: var(--size-body); line-height: 1.6; }
   .architecture-decision > h3 { margin: 0; }
-  @media (min-width: 781px) and (max-width: 1199px) { .architecture-decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 780px) {
+  @media (min-width: 1025px) and (max-width: 1199px) { .architecture-decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1024px) {
     .architecture-decisions { grid-template-columns: minmax(0, 1fr); }
   }
   /* Shared section spacing; internal highlight spacing follows Figma. */
-  .case-conar [data-om-label="highlightSection"] {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding: 64px 8px !important;
-  }
   .case-conar [data-om-label="Left Column"] {
     width: calc(680px + 2 * (var(--case-content-inset) - 8px)) !important;
     max-width: 100% !important;
@@ -611,7 +545,7 @@
     line-height: var(--lh-tight);
     white-space: nowrap;
   }
-  @media (min-width: 781px) {
+  @media (min-width: 1025px) {
     .decision-card-header { flex-direction: column; align-items: flex-start; }
     .decision-card-header > .decision-category { order: -1; align-self: flex-start; padding-inline: 8px; }
     .decision-card-header > h3 { flex: none; width: 100%; }
@@ -627,7 +561,7 @@
     line-height: var(--lh-lead);
   }
   .decision-desktop-field { display: none; }
-  @media (min-width: 781px) {
+  @media (min-width: 1025px) {
     .decision-desktop-field { display: block; }
     .decision-disclosure { display: none; }
     .architecture-decision .decision-fields > div > p { font-size: var(--size-body); line-height: 1.6; }
@@ -666,7 +600,7 @@
     border-radius:var(--radius-card);
   }
   .case-conar .sitemap-panel .case-image-title { color: var(--color-heading) !important; }
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     .case-conar [data-om-label="Left Column"] { width: 100% !important; padding-inline: 16px; }
     .case-conar .architecture-tabbar { margin-left:16px; max-width:calc(100% - 32px); }
     .case-conar #architecture-decisions-panel { padding: 8px 8px var(--section-padding-block); }
@@ -677,9 +611,9 @@
   [data-om-label="highlightSectionSecondary"] > .highlight-full-width { max-width: none !important; }
   /* Desktop comparison matrix; mobile keeps the disclosure cards. */
   .architecture-matrix-frame { display: none; }
-  @media (min-width: 781px) {
+  @media (min-width: 1025px) {
     #architecture-decisions-panel > .architecture-decisions { display: none; }
-    .architecture-matrix-frame { display: block; width: 100%; padding-inline: 24px; overflow-x: auto; }
+    .architecture-matrix-frame { display: block; width: 100%; overflow-x: auto; }
     .architecture-matrix {
       min-width: 900px; width: 100%;
       color: var(--color-heading);
@@ -738,21 +672,17 @@
   [data-om-label="AberturaVisual"] > div > div { width: 100%; max-width: none !important; }
   .case-hero-picture { display: block; width: 100%; height: 100%; }
   .case-conar [data-om-label="AberturaVisual"] img { object-fit: contain !important; }
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     [data-om-label="Header"] { padding: 19px 0 !important; }
-    .case-nav-spacer { height: 0 !important; }
-    [data-om-label="Hero"] { padding: 40px 24px !important; align-items: flex-start; text-align: left; }
-    .case-hero-title { font-size: 48px !important; line-height: 1.1; }
-    .case-hero-areas { justify-content: flex-start; }
-    .case-hero-areas > span:not(:last-child)::after { margin-inline: 8px; }
-    /* Figma Case:hero Mobile-v2: 375×598 outer slot, 8px inset, 359×582 media. */
+    .case-nav-spacer { height: var(--size-header) !important; }
+    /* Abertura visual depois do hero, com 8px nas laterais. Arte horizontal 374×210 (Figma). */
     [data-om-label="AberturaVisual"], .case-conar [data-om-label="AberturaVisual"] {
-      order: -1; padding: var(--media-mobile-inset) !important; box-sizing: border-box;
+      padding: 0 var(--layout-media-inset) !important; box-sizing: border-box;
     }
     [data-om-label="AberturaVisual"] > [data-om-label="HighlightImage"] { border-radius: 0 !important; }
     [data-om-label="AberturaVisual"] .case-hero-media {
-      height: calc(100vw * 598 / 375 - 16px) !important;
-      aspect-ratio: auto !important; border-radius: var(--radius-image) !important;
+      height: auto !important;
+      aspect-ratio: 374 / 210 !important; border-radius: var(--radius-image) !important;
     }
     [data-om-label="AberturaVisual"] .case-hero-picture img,
     .case-conar [data-om-label="AberturaVisual"] img {
@@ -760,22 +690,22 @@
       border-radius: var(--radius-image) !important;
     }
   }
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     .component-header-images { width: 100%; margin-left: 0; }
     .component-header-images img { width: 100% !important; max-width: none !important; }
   }
   /* Default for every new top-level content section; nested content is not padded twice. */
   :root {
-    --case-content-inset: calc(max(0px, (100vw - 1366px) / 2) + var(--section-padding-inline));
+    --case-content-inset: var(--section-padding-inline);
   }
   [data-om-label="ContentWidthLock"] > section:not([data-om-label="AberturaVisual"]):not([data-om-label="NavCases"]),
   .case-section {
     padding: var(--section-padding-block) var(--section-padding-inline) !important;
   }
-  [data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"] {
+  [data-om-label="highlightSectionSecondary"] {
     padding-block: var(--section-padding-block) !important;
   }
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
   }
   /* Highlights are independent sections, even when they contain a single topic. */
   .case-feature-section {
@@ -785,30 +715,18 @@
     clip-path:inset(0 -100vmax);
     padding:var(--section-padding-block) var(--section-padding-inline) !important;
   }
-  .case-feature-section + .case-feature-section { border-top:1px solid var(--color-divider); }
   [data-om-label="Acao"], [data-om-label="Resultados"] {
     display:flex; flex-direction:column; gap:var(--section-heading-gap) !important;
   }
-  .validation-heading, .components-heading, .case-section-heading,
-  [data-om-label="highlightSection"] [data-om-label="Info"],
-  .case-conar [data-om-label="highlightSection"] [data-om-label="Info"] {
+  .validation-heading, .case-section-heading {
     gap:var(--section-heading-gap) !important;
   }
   .case-section-heading { display:flex; flex-direction:column; }
-  .components-heading { display: flex; flex-direction: column; gap: 8px; max-width: 680px; margin-bottom: 8px; }
-  .components-eyebrow {
-    margin: 0; font-family: var(--font-display); font-size: var(--size-sm);
-    font-weight: var(--weight-heading) !important; text-transform: uppercase; letter-spacing: .1em;
-    color: var(--color-accent);
-  }
-  .components-heading .case-highlight-subtitle { margin: 0; }
   .case-conar .components-legacy-intro { display: none; }
   .case-content-picture { display:block; width:100%; min-width:0; }
   .components-overview { display: flex; flex-direction: column; gap: 16px; margin: 0; }
   .components-overview img {
-    width: calc(100vw - 2 * var(--section-padding-inline));
-    max-width: none !important; height: auto;
-    margin-left: calc(50% - 50vw + var(--section-padding-inline));
+    width: 100%; max-width: none !important; height: auto; margin-left: 0;
   }
   .components-legacy { display: flex; flex-direction: column; gap: 24px; }
   .case-conar .components-legacy { display: none; }
@@ -833,18 +751,14 @@
     outline: 2px solid var(--color-accent); outline-offset: 3px;
   }
   #case-content { scroll-margin-top: 88px; }
-  [data-om-label="Header"] a {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 24px; min-height: 24px; padding: 4px; margin: -4px;
-  }
   @media (prefers-reduced-motion: reduce) {
     .project-card::before { transition: none !important; }
     .card-ripple { display: none !important; }
   }
 
   .validation-highlight { display:flex; flex-direction:column; gap:32px; }
-  .validation-heading { max-width:680px; display:flex; flex-direction:column; gap:8px; }
-  .validation-heading h2 { margin:0; font:400 var(--size-sm)/1.5 var(--font-display); letter-spacing:.1em; text-transform:uppercase; color:var(--color-accent); }
+  .validation-heading { max-width:var(--layout-text-max); display:flex; flex-direction:column; gap:8px; }
+  .validation-heading h2 { margin:0; }
   .validation-highlight p { margin:0; font:400 var(--size-body)/1.6 var(--font-text); color:var(--color-heading); }
   .validation-tabs { display:flex; flex-direction:column; gap:8px; }
   .validation-panel { background:var(--color-neutral); border-radius:var(--radius-card,24px); padding:32px; display:flex; flex-direction:column; gap:32px; }
@@ -854,7 +768,7 @@
   .validation-steps li { padding-left:8px; color:var(--color-heading); font-family:var(--font-display); }
   .validation-steps h3, .validation-change h4 { margin-bottom:8px; }
   .validation-changes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
-  @media(max-width:780px) {
+  @media(max-width: 1024px) {
     .validation-panel { padding:24px; border-radius:16px; }
     .validation-steps, .validation-changes { grid-template-columns:1fr; gap:24px; }
   }
@@ -867,19 +781,19 @@
   .standard-highlight-images-asymmetric { grid-template-columns:minmax(0,3fr) minmax(0,7fr); }
   .standard-highlight-images figure { margin:0; min-width:0; display:flex; flex-direction:column; gap:12px; }
   .standard-highlight-images img { display:block; width:100%; height:auto; border-radius:var(--radius-image); }
-  @media(max-width:780px) { .standard-highlight-images-asymmetric { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width: 1024px) { .standard-highlight-images-asymmetric { grid-template-columns:minmax(0,1fr); } }
   .validation-comparison { display:grid; grid-template-columns:1fr; gap:8px; }
   .validation-comparison figure { min-width:0; margin:0; display:flex; flex-direction:column; gap:12px; }
   .validation-comparison figcaption { font:400 var(--size-sm)/1.5 var(--font-display); color:var(--color-heading); }
   .validation-comparison figure > p { font:400 var(--size-sm)/1.6 var(--font-display); }
   .validation-comparison img { display:block; width:100%; height:auto; border-radius:var(--radius-image); }
-  @media(max-width:780px) { .validation-comparison { grid-template-columns:1fr; gap:8px; } }
+  @media(max-width: 1024px) { .validation-comparison { grid-template-columns:1fr; gap:8px; } }
 
 
   .journey-points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
   .journey-points h4 { margin-bottom:8px; }
   .journey-image { display:block; width:100%; height:auto; border-radius:var(--radius-image); }
-  @media(max-width:780px) { .journey-points { grid-template-columns:1fr; } }
+  @media(max-width: 1024px) { .journey-points { grid-template-columns:1fr; } }
 
 
   /* Opt-in image magnifier. Square corners are an explicit control exception. */
@@ -903,11 +817,9 @@
   .case-hero-media[data-zoom-active="true"] img { user-select:none; -webkit-user-drag:none; }
   .hero-zoom-feedback { position:absolute; left:24px; bottom:24px; z-index:3; max-width:calc(100% - 48px); padding:8px 12px; border-radius:8px; background:var(--color-white); color:var(--color-heading); font:400 var(--size-sm)/1.5 var(--font-display); }
   .hero-zoom-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-  @media(max-width:780px) { .hero-zoom-toggle, .hero-zoom-lens { display:none !important; } }
+  @media(max-width: 1024px) { .hero-zoom-toggle, .hero-zoom-lens { display:none !important; } }
 
 
-  [data-om-label="Header"] .case-back-link { gap:4px; padding:0 4px; text-transform:uppercase; line-height:1; background:none; border:0; }
-  .case-back-link img { display:block; box-sizing:border-box; width:16px !important; height:16px !important; min-width:16px; max-width:16px; min-height:16px; max-height:16px; flex:0 0 16px; object-fit:contain; pointer-events:none; }
 
 
   [data-om-label="Header"] > div { display:grid !important; grid-template-columns:1fr auto 1fr; }
@@ -919,8 +831,8 @@
   [data-om-label="Header"] nav a { font-weight:400 !important; }
   [data-om-label="Header"] nav a[aria-current="page"] { font-weight:800 !important; }
   .case-language-divider { display:block; width:1px; height:16px; flex:0 0 1px; background:var(--color-divider); }
-  @media(min-width:781px) { .case-nav-spacer { height:var(--header-h, 76px) !important; } }
-  @media(max-width:780px) {
+  @media(min-width: 1025px) { .case-nav-spacer { height:var(--header-h, 76px) !important; } }
+  @media(max-width: 1024px) {
     [data-om-label="Header"] {
       height:64px;
       box-sizing:border-box;
@@ -929,44 +841,27 @@
       align-items:center;
       backdrop-filter:blur(5px) !important;
       -webkit-backdrop-filter:blur(5px) !important;
-      transform:translateY(calc((1 - var(--case-header-reveal, 0)) * -100%));
-      opacity:var(--case-header-reveal, 0);
-      transition:transform 160ms cubic-bezier(.22,.61,.36,1), opacity 160ms linear;
-      will-change:transform, opacity;
     }
-    .case-header-brand { font-size:16px; font-weight:400; line-height:1.25; }
-    .case-header-brand strong { font-weight:600; }
-    [data-om-label="Header"] > div { padding-inline:8px !important; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
-    [data-om-label="Header"] .case-back-link { box-sizing:border-box; width:48px; height:48px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
-    [data-om-label="Header"] nav { font-size:12px !important; gap:4px !important; letter-spacing:0 !important; line-height:1.25; }
-    [data-om-label="Header"] nav a { box-sizing:border-box; font-weight:400 !important; width:48px; min-width:48px; height:48px; padding:0; margin:0; display:inline-flex; align-items:center; justify-content:center; flex:0 0 48px; }
-    [data-om-label="Header"] nav a[aria-current="page"] { font-weight:800 !important; }
     .case-nav-spacer + svg { display:none !important; }
     .case-agf .case-hero-picture img { height:100% !important; object-fit:cover !important; object-position:center; }
-  }
-  @media(max-width:360px) {
-    [data-om-label="Header"] > div { grid-template-columns:48px minmax(0,1fr) 105px; }
-  }
-  @media(max-width:780px) and (prefers-reduced-motion:reduce) {
-    [data-om-label="Header"] { transition:none; transform:none; }
   }
 
 
   /* Mobile content images follow the hero-v2 inset, without cropping their content. */
-  @media (max-width:780px) {
-    #case-content :not(.case-hero-picture) > img {
+  @media (max-width: 1024px) {
+    #case-content :not(.case-hero-picture, .ds-button, .ds-icon-button) > img {
       box-sizing:border-box;
-      width:calc(100vw - 2 * var(--media-mobile-inset)) !important;
+      width:calc(100vw - 2 * var(--layout-media-inset)) !important;
       min-width:0 !important; max-width:none !important; height:auto !important;
-      margin-left:calc(50% - 50vw + var(--media-mobile-inset)) !important;
+      margin-left:calc(50% - 50vw + var(--layout-media-inset)) !important;
       margin-right:0 !important;
-      margin-top:var(--media-mobile-inset); margin-bottom:var(--media-mobile-inset);
+      margin-top:var(--layout-media-inset); margin-bottom:var(--layout-media-inset);
       align-self:flex-start;
       border-radius:var(--radius-image) !important; object-fit:contain !important;
     }
     #case-content .agf-level-image-frame { width:100% !important; max-width:none; }
     /* Images inside tab/background panels respect the panel's own content width. */
-    #case-content :is(.validation-panel, .sitemap-panel) img {
+    #case-content :is(.validation-panel, .sitemap-panel, [role="tabpanel"], .case-feature-section, [data-om-label="highlightSectionSecondary"]) img {
       width:100% !important; max-width:100% !important;
       margin:0 !important; height:auto !important;
     }
@@ -978,39 +873,49 @@
      Skin do redesign (Figma: Templates > Portfólio - CaseDetail).
      Fica no fim para prevalecer sobre os estilos antigos desta página.
      ========================================================================== */
-  [data-om-label="Header"].ds-header { position: fixed !important; top: 0; left: 0; right: 0; z-index: 500; height: var(--size-header) !important; padding: var(--space-8) var(--fluid-page-inset) !important; background: var(--color-bg) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none; }
+  [data-om-label="Header"].ds-header { position: fixed !important; top: 0; left: 0; right: 0; z-index: 500; height: var(--size-header) !important; padding: var(--space-8) calc(var(--layout-edge) + var(--layout-page-inset)) !important; background: var(--color-bg) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none; }
   [data-om-label="Header"].ds-header a { font: inherit; }
   [data-om-label="Header"] .ds-header__back { justify-self: start; padding: 0 !important; }
   [data-om-label="Header"] .ds-language { justify-self: end; gap: var(--layout-content-gap) !important; }
   [data-om-label="Header"] .ds-language a { font: var(--font-weight-400) var(--font-size-14)/var(--font-line-20) var(--font-family-sans) !important; letter-spacing: 0 !important; }
   [data-om-label="Header"] .ds-language a[aria-current="page"] { font-weight: var(--font-weight-800) !important; }
-  [data-om-label="Hero"].ds-hero-case { padding: var(--fluid-section-inset) var(--fluid-hero-inset) !important; }
-  .ds-hero-case .ds-hero-case__title { font-size: var(--fluid-font-display) !important; font-weight: var(--font-weight-500) !important; line-height: var(--ratio-line-display) !important; letter-spacing: var(--tracking-display-em) !important; max-width: none !important; }
+  /* Header Secondary: seta de 24px (área de toque de 48px), marca e idioma como no Figma */
+  [data-om-label="Header"] .ds-header__back { position: relative; width: var(--size-icon); height: var(--size-icon); min-width: 0; min-height: 0; margin: 0; }
+  [data-om-label="Header"] .ds-header__back::after { content: ""; position: absolute; inset: calc(-1 * var(--space-8) - var(--space-4)); }
+  [data-om-label="Header"] .ds-header__back img { display: block; width: var(--size-icon); height: var(--size-icon); }
+  [data-om-label="Header"] .ds-header__brand { padding: 0; margin: 0; }
+  [data-om-label="Header"] .ds-language a { min-width: 0; padding: var(--space-8) !important; margin: 0; }
+  [data-om-label="Hero"].ds-hero-case { padding: var(--layout-section-inset) var(--layout-hero-inset) !important; }
+  .ds-hero-case .ds-hero-case__title { font-size: var(--type-display) !important; font-weight: var(--font-weight-500) !important; line-height: var(--type-display-line) !important; letter-spacing: var(--font-tracking-display) !important; max-width: none !important; }
   .ds-hero-case .ds-bullets > * { font-size: var(--font-size-14); }
+  .ds-hero-case :is(.ds-hero-case__year, .ds-bullets, .ds-bullets > *) { line-height: var(--font-line-20) !important; }
 
-  section[data-om-label="AberturaVisual"] { padding: 0 var(--space-24) !important; }
+  section[data-om-label="AberturaVisual"] { padding: 0 var(--layout-media-inset) !important; }
   section[data-om-label="AberturaVisual"] > div { padding: 0 !important; }
   .case-hero-media, .case-hero-media img { border-radius: var(--radius-media) !important; }
 
-  #situacao, #tarefa, #acao, #resultados { background: var(--color-bg) !important; box-shadow: 0 0 0 100vmax var(--color-bg) !important; padding: var(--layout-section-inset) var(--fluid-page-inset) !important; gap: var(--space-32) !important; }
-  #situacao > div, #tarefa > div, #resultados > div { margin-top: var(--space-32) !important; max-width: 668px !important; gap: var(--space-16) !important; }
-  #acao > div { max-width: 668px; gap: var(--space-32) !important; }
-  #tarefa > div { margin-top: 0 !important; }
+  #situacao, #tarefa, #acao, #resultados { background: var(--color-bg) !important; box-shadow: none !important; padding: var(--layout-section-inset) var(--layout-page-inset) !important; gap: var(--space-32) !important; }
+  #situacao > div, #tarefa > div, #resultados > div { margin-top: var(--space-32) !important; max-width: var(--layout-text-max) !important; gap: var(--space-16) !important; }
+  #acao > div { max-width: var(--layout-text-max); gap: var(--space-32) !important; }
+  #tarefa > div, #resultados > div { margin-top: 0 !important; }
+  #resultados > p { margin: 0 !important; }
   :is(#situacao, #tarefa, #acao, #resultados) p:not(.ds-text-ref) { font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
-  #acao [data-om-label="ActionItem"] { max-width: 668px !important; gap: var(--layout-content-gap) !important; }
+  #acao [data-om-label="ActionItem"] { max-width: var(--layout-text-max) !important; gap: var(--layout-content-gap) !important; }
   #acao [data-om-label="ActionItem"] h3 { font: var(--font-weight-600) var(--font-size-14)/var(--font-line-20) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-paragraph-label) !important; }
-  .ds-text-ref { font: var(--font-weight-400) var(--font-size-12)/var(--font-line-20) var(--font-family-serif) !important; margin-top: var(--space-8) !important; }
+  .ds-text-ref { font: var(--font-weight-400) var(--font-size-12)/var(--font-line-20) var(--font-family-serif) !important; margin-top: 0 !important; }
+  /* Ação: 16px entre o texto e a referência nos dois modos. */
+  #acao [data-om-label="ActionItem"] .ds-text-ref { margin-top: calc(var(--space-16) - var(--layout-content-gap)) !important; }
   .case-divider, svg[data-om-label="Divider"] { display: none !important; }
   .result-item { border: 0 !important; padding: 0 !important; }
 
   /* Destaques: fundo branco, Tabbar e Button do Figma */
-  .case-feature-section, [data-om-label="highlightSection"], [data-om-label="highlightSectionSecondary"] {
+  .case-feature-section, [data-om-label="highlightSectionSecondary"] {
     background: var(--color-surface-neutral) !important; box-shadow: 0 0 0 100vmax var(--color-surface-neutral) !important;
-    padding: var(--layout-section-inset) var(--fluid-page-inset) !important;
+    padding: var(--layout-section-inset) calc(var(--layout-edge) + var(--layout-page-inset)) !important;
   }
   .architecture-tabbar {
-    display: inline-flex !important; gap: var(--space-4) !important; padding: var(--space-4) !important; height: auto !important;
-    background: var(--color-surface-opacity) !important; backdrop-filter: blur(8px);
+    display: inline-flex !important; gap: var(--space-4) !important; padding: calc(var(--space-4) - var(--border-width-default)) !important; height: auto !important;
+    background: transparent !important; backdrop-filter: blur(8px);
     border: var(--border-width-default) solid var(--color-border) !important; border-radius: var(--radius-full) !important;
     max-width: 100%; overflow-x: auto; scrollbar-width: none;
   }
@@ -1025,31 +930,57 @@
   .validation-panel, .standard-highlight-panel, .sitemap-panel, [role="tabpanel"] { background: transparent !important; border: var(--border-width-default) solid var(--color-border) !important; border-radius: var(--radius-media) !important; padding: var(--space-32) !important; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-32); }
   .case-feature-section img, .standard-highlight-images img, .case-content-picture img { border-radius: var(--radius-media) !important; }
 
-  /* Outros projetos na página de case: Title Highlight */
-  .ds-project-list .ds-title { color: var(--color-accent); }
-
   [data-om-label="Main"] { overflow-x: clip; }
-  /* Dividers entre seções (Figma: borda inferior de 1px em color/border, largura total) */
-  #situacao, #tarefa, #acao, #resultados { position: relative; clip-path: inset(0 -100vmax) !important; }
+  /* Dividers entre seções (Figma: borda inferior de 1px em color/border, na largura da seção) */
+  #situacao, #tarefa, #acao, #resultados { position: relative; clip-path: none !important; }
   #situacao::after, #tarefa::after, #acao::after, #resultados::after {
-    content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: 0;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
     height: var(--border-width-default); background: var(--color-border);
   }
   /* Destaque: Title → Text-block → (Tabbar + Infos com 8px entre eles) */
-  .case-feature-section, [data-om-label="highlightSection"] { display: flex; flex-direction: column; gap: var(--space-32); }
-  .validation-tabs, [data-om-label="Right Column"] { display: flex; flex-direction: column; gap: var(--space-8) !important; }
+  .case-feature-section { display: flex; flex-direction: column; gap: var(--space-32); }
+  /* Um molde só para todos os destaques: divisor de largura total e texto de abertura iguais. */
+  /* Padding lateral com folga de layout-edge: precisa de mais especificidade que a regra legada de ContentWidthLock. */
+  #case-content .case-feature-section { padding-inline: calc(var(--layout-edge) + var(--layout-page-inset)) !important; }
+  .case-feature-section::after { content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: 0; height: var(--border-width-default); background: var(--color-border); }
+  .validation-heading > p { margin: 0; max-width: var(--layout-text-max); white-space: pre-line; font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
+  .validation-tabs { display: flex; flex-direction: column; gap: var(--space-8) !important; }
   .architecture-tabbar { align-self: flex-start; margin: 0 !important; }
-  [role="tabpanel"] > p, .validation-panel p, .sitemap-panel > span { margin: 0; max-width: 668px; font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
+  [role="tabpanel"] > p, .validation-panel p { margin: 0; max-width: var(--layout-text-max); font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
   [role="tabpanel"] h3 { margin: 0; font: var(--font-weight-600) var(--font-size-14)/var(--font-line-20) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-paragraph-label); }
   .sitemap-panel { width: 100% !important; margin: 0 !important; }
-  .sitemap-panel > span { padding: 0 !important; }
+  .conar-progressive-flow { display: flex; flex-direction: column; gap: var(--space-16); margin: 0; min-width: 0; }
+  .conar-progressive-flow figcaption { display: flex; flex-direction: column; gap: var(--layout-content-gap); max-width: var(--layout-text-max); }
+  .conar-progressive-flow img { display: block; width: 100%; height: auto; }
   .sitemap-images { width: 100% !important; margin: 0 !important; display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--space-16) !important; }
   .case-image-title { font: var(--font-weight-400) var(--font-size-12)/var(--font-line-20) var(--font-family-sans) !important; color: var(--color-ink) !important; }
-  [data-om-label="Info"] { position: static !important; gap: var(--space-32) !important; }
-  .case-highlight-subtitle { max-width: 668px; font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
-  [data-om-label="highlightSection"] { padding: var(--layout-section-inset) var(--fluid-page-inset) !important; }
-  [data-om-label="Left Column"], [data-om-label="Right Column"] { max-width: none !important; width: 100% !important; }
-  @media (max-width: 780px) { .sitemap-images { grid-template-columns: 1fr; } [role="tabpanel"] { padding: var(--space-16) !important; } }
+  .case-highlight-subtitle { max-width: var(--layout-text-max); font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans) !important; letter-spacing: var(--font-tracking-body) !important; }
+
+  /* Mobile (Figma: CaseDetail mobile e tabbar 3+ tabs) */
+  @media (max-width: 1024px) {
+    .ds-hero-case .ds-hero-case__title { font-size: var(--type-title) !important; line-height: var(--type-title-line) !important; overflow-wrap: break-word !important; }
+
+    /* Tabbar: sem borda e sem fundo; 2 abas dividem a largura, 3 ou mais rolam na horizontal.
+       Como no Figma, começa na margem da página e os botões rolam até as bordas da tela. */
+    .architecture-tabbar {
+      display: flex !important; align-self: stretch; box-sizing: border-box;
+      width: auto !important; max-width: none !important;
+      margin-inline: calc(-1 * var(--layout-page-inset)) !important;
+      padding: var(--space-4) calc(var(--layout-page-inset) + var(--space-4)) !important;
+      border: 0 !important; border-radius: 0 !important; backdrop-filter: none; overscroll-behavior-x: contain;
+    }
+    .architecture-tab {
+      flex: 0 0 auto; min-height: var(--size-control-small) !important;
+      padding: 0 var(--space-16) !important;
+    }
+    .architecture-tab:first-child:nth-last-child(2),
+    .architecture-tab:first-child:nth-last-child(2) ~ .architecture-tab { flex: 1 0 0; min-width: max-content; }
+
+    /* Painel: 24px por dentro, 8px abaixo da tabbar */
+    .validation-panel, .standard-highlight-panel, .sitemap-panel, [role="tabpanel"] { padding: var(--space-24) !important; }
+
+    .sitemap-images { grid-template-columns: 1fr; }
+  }
 </style>
 </helmet>
 
@@ -1068,7 +999,7 @@
   <!-- Header (Type=Secondary) -->
   <div ref="{{ headerRef }}" inert="{{ headerInitiallyHidden }}" class="ds-header ds-header--secondary case-header" data-om-label="Header">
     <a href="{{ homeHref }}" class="ds-header__back case-back-link" aria-label="{{ labels.back }}"><img src="./uploads/icones/arrow-left.svg" width="24" height="24" alt=""></a>
-    <a class="ds-header__brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img src="./uploads/icones/brand.svg" width="153" height="24" alt="Louise Vergilio"></a>
+    <a class="ds-header__brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><picture><source media="(max-width: 1024px)" srcset="./uploads/icones/brand-mobile.svg?v=2" width="126" height="24"><img src="./uploads/icones/brand.svg" width="153" height="24" alt="Louise Vergilio"></picture></a>
     <nav class="ds-language" aria-label="{{ languageNavigationLabel }}">
       <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR">PT</a>
       <span class="ds-language__separator" aria-hidden="true"></span>
@@ -1086,7 +1017,7 @@
   </sc-if>
 
   <sc-if value="{{ caseFound }}">
-  <main id="case-content" tabindex="-1" style="max-width:1366px; margin:0 auto; width:100%; box-sizing:border-box;" data-om-label="ContentWidthLock">
+  <main id="case-content" tabindex="-1" style="width:100%; box-sizing:border-box;" data-om-label="ContentWidthLock">
 
   <!-- 1. HEADER -->
   <header class="ds-hero-case" data-om-label="Hero">
@@ -1119,8 +1050,7 @@
           </sc-if>
           <sc-if value="{{ aberturaImageOnly }}" hint-placeholder-val="{{ false }}">
             <picture class="case-hero-picture">
-              <sc-if value="{{ heroMobileImage }}"><source media="(max-width: 780px)" srcset="{{ heroMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if>
-              <img src="{{ aberturaImageUrl }}" srcset="{{ aberturaImageSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), calc(100vw - 48px)" width="{{ aberturaImageWidth }}" height="{{ aberturaImageHeight }}" fetchpriority="high" style="display: block; object-fit: contain; width: 100%" alt="{{ labels.showcaseAlt }}">
+              <img src="{{ aberturaImageUrl }}" srcset="{{ aberturaImageSrcSet }}" sizes="(max-width: 1024px) calc(100vw - 16px), min(calc(100vw - 48px), 1872px)" width="{{ aberturaImageWidth }}" height="{{ aberturaImageHeight }}" fetchpriority="high" style="display: block; object-fit: contain; width: 100%" alt="{{ labels.showcaseAlt }}">
             </picture>
           </sc-if>
 
@@ -1222,7 +1152,7 @@
               <sc-if value="{{ panel.hasImages }}">
                 <div class="standard-highlight-images {{ panel.imageClass }}">
                   <sc-for list="{{ panel.images }}" as="image">
-                    <figure><figcaption class="case-image-title">{{ image.label }}</figcaption><picture class="case-content-picture"><sc-if value="{{ image.mobileImage }}"><source media="(max-width: 780px)" srcset="{{ image.mobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ image.src }}" srcset="{{ image.srcSet }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.label }}" loading="lazy"></picture></figure>
+                    <figure><figcaption class="case-image-title">{{ image.label }}</figcaption><picture class="case-content-picture"><sc-if value="{{ image.mobileImage }}"><source media="(max-width: 1024px)" srcset="{{ image.mobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ image.src }}" srcset="{{ image.srcSet }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.label }}" loading="lazy"></picture></figure>
                   </sc-for>
                 </div>
               </sc-if>
@@ -1247,13 +1177,13 @@
         <div class="validation-panel" id="journey-request-panel" role="tabpanel" aria-labelledby="journey-request-tab" tabindex="0" hidden="{{ journeyRequestHidden }}">
           <h3>{{ journey.requestTitle }}</h3><p>{{ journey.requestIntro }}</p>
           <div class="journey-points"><sc-for list="{{ journey.requestPoints }}" as="point" hint-placeholder-count="3"><div><h4>{{ point.title }}</h4><p>{{ point.text }}</p></div></sc-for></div>
-          <picture class="case-content-picture"><sc-if value="{{ journey.requestMobileImage }}"><source media="(max-width: 780px)" srcset="{{ journey.requestMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img class="journey-image" src="{{ journey.requestImage }}" srcset="{{ journey.requestSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 64px), 1182px" width="3840" height="2160" alt="{{ journey.requestAlt }}" loading="lazy"></picture>
+          <picture class="case-content-picture"><sc-if value="{{ journey.requestMobileImage }}"><source media="(max-width: 1024px)" srcset="{{ journey.requestMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img class="journey-image" src="{{ journey.requestImage }}" srcset="{{ journey.requestSrcSet }}" sizes="(max-width: 1024px) calc(100vw - 16px), calc(100vw - 2 * clamp(40px,5vw,60px) - 64px)" width="3840" height="2160" alt="{{ journey.requestAlt }}" loading="lazy"></picture>
         </div>
         <div class="validation-panel" id="journey-analysis-panel" role="tabpanel" aria-labelledby="journey-analysis-tab" tabindex="0" hidden="{{ journeyAnalysisHidden }}">
           <h3>{{ journey.analysisTitle }}</h3><p>{{ journey.analysisIntro }}</p>
           <div class="journey-points"><sc-for list="{{ journey.analysisPoints }}" as="point" hint-placeholder-count="3"><div><h4>{{ point.title }}</h4><p>{{ point.text }}</p></div></sc-for></div>
+          <picture class="case-content-picture"><sc-if value="{{ journey.analysisMobileImage }}"><source media="(max-width: 1024px)" srcset="{{ journey.analysisMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img class="journey-image" src="{{ journey.analysisImage }}" srcset="{{ journey.analysisSrcSet }}" sizes="(max-width: 1024px) calc(100vw - 16px), calc(100vw - 2 * clamp(40px,5vw,60px) - 64px)" width="{{ journey.analysisWidth }}" height="{{ journey.analysisHeight }}" alt="{{ journey.analysisAlt }}" loading="lazy"></picture>
           <sc-if value="{{ journey.analysisResearchNote }}"><aside class="case-research-note case-action-note ds-text-ref">{{ journey.analysisResearchNote }}</aside></sc-if>
-          <picture class="case-content-picture"><sc-if value="{{ journey.analysisMobileImage }}"><source media="(max-width: 780px)" srcset="{{ journey.analysisMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img class="journey-image" src="{{ journey.analysisImage }}" srcset="{{ journey.analysisSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 64px), 1182px" width="{{ journey.analysisWidth }}" height="{{ journey.analysisHeight }}" alt="{{ journey.analysisAlt }}" loading="lazy"></picture>
         </div>
       </div>
     </section>
@@ -1290,7 +1220,7 @@
             <sc-for list="{{ validation.images }}" as="image" hint-placeholder-count="1">
               <figure>
                 <figcaption>{{ image.label }}</figcaption>
-                <picture class="case-content-picture"><sc-if value="{{ image.mobileImage }}"><source media="(max-width: 780px)" srcset="{{ image.mobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ image.src }}" srcset="{{ image.srcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 64px), 1182px" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.alt }}" loading="lazy" decoding="async"></picture>
+                <picture class="case-content-picture"><sc-if value="{{ image.mobileImage }}"><source media="(max-width: 1024px)" srcset="{{ image.mobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ image.src }}" srcset="{{ image.srcSet }}" sizes="(max-width: 1024px) calc(100vw - 16px), calc(100vw - 2 * clamp(40px,5vw,60px) - 64px)" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.alt }}" loading="lazy" decoding="async"></picture>
                 <p>{{ image.caption }}</p>
               </figure>
             </sc-for>
@@ -1301,19 +1231,14 @@
     </section>
   </sc-if>
 
-  <!-- 7. RESULTADO -->
+  <!-- 7. DESTAQUE 1 com abas (mesmo molde dos outros destaques) -->
   <sc-if value="{{ hasHighlightPrimary }}" hint-placeholder-val="{{ false }}">
-  <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 64px; padding-top: 124px; padding-right: clamp(40px, 5vw, 60px); padding-bottom: 64px; padding-left: clamp(40px, 5vw, 60px); font-size:var(--size-body)" id="destaque-1" data-om-label="highlightSection">
-      <div class="ds-highlight-stack" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; position: relative;">
-        <div style="font-size:var(--size-body); font-family: var(--font-display); display: flex; max-width: 942px; width: 100%; gap: 8px; flex-direction: column;" data-om-label="Left Column">
-          <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--header-h, 80px) + 24px); align-self: flex-start; width: 100%" data-om-label="Info">
-            <div class="section-title ds-title ds-title--highlight">{{ highlightPrimary.eyebrow }}</div>
-            <sc-if value="{{ highlightPrimary.summary }}" hint-placeholder-val="{{ true }}">
-            <span class="case-highlight-subtitle" style="white-space: pre-wrap; width: 100%; display: block; font-family:var(--font-display); font-size:var(--size-sm); font-weight:400; letter-spacing:-0.005em; color:var(--color-heading); line-height:1.6">{{ highlightPrimary.summary }}</span>
-            </sc-if>
-          </div>
-        </div>
-        <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; width: 100%;" data-om-label="Right Column">
+    <section id="destaque-1" class="case-section case-feature-section validation-highlight" aria-labelledby="architecture-heading">
+      <div class="validation-heading">
+        <h2 id="architecture-heading" class="section-title ds-title ds-title--highlight">{{ highlightPrimary.eyebrow }}</h2>
+        <sc-if value="{{ highlightPrimary.summary }}" hint-placeholder-val="{{ true }}"><p>{{ highlightPrimary.summary }}</p></sc-if>
+      </div>
+      <div class="validation-tabs">
           <sc-if value="{{ hasArchitectureTabs }}" hint-placeholder-val="{{ false }}">
             <div class="architecture-tabbar" role="tablist" aria-label="{{ architectureTabsLabel }}">
               <button class="architecture-tab" id="architecture-sitemap-tab" type="button" role="tab" aria-controls="architecture-sitemap-panel" aria-selected="{{ sitemapSelected }}" tabindex="{{ sitemapTabIndex }}" onClick="{{ selectSitemap }}" onKeyDown="{{ architectureTabKeyDown }}">{{ sitemapTabLabel }}</button>
@@ -1321,10 +1246,8 @@
               <button class="architecture-tab" id="architecture-progressive-tab" type="button" role="tab" aria-controls="architecture-progressive-panel" aria-selected="{{ progressiveSelected }}" tabindex="{{ progressiveTabIndex }}" onClick="{{ selectProgressive }}" onKeyDown="{{ architectureTabKeyDown }}">{{ progressiveTabLabel }}</button>
             </div>
           </sc-if>
-          <sc-if value="{{ hasHighlightPrimary }}" hint-placeholder-val="{{ true }}">
-            <div class="sitemap-panel" id="architecture-sitemap-panel" hidden="{{ sitemapHidden }}" role="{{ sitemapPanelRole }}" aria-labelledby="{{ sitemapPanelLabel }}" tabindex="{{ sitemapPanelTabIndex }}">
-          <span style="white-space: pre-wrap; width: 100%; display: inline-block; font-size:var(--size-body); line-height: 1.6; letter-spacing: -0.005em">{{ highlightPrimary.text }}</span>
-
+        <div class="validation-panel sitemap-panel" id="architecture-sitemap-panel" hidden="{{ sitemapHidden }}" role="{{ sitemapPanelRole }}" aria-labelledby="{{ sitemapPanelLabel }}" tabindex="{{ sitemapPanelTabIndex }}">
+          <p>{{ highlightPrimary.text }}</p>
           <sc-if value="{{ highlightPrimary.isLabeled }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; gap: 32px; width: 100%; flex-direction: column">
               <sc-for list="{{ highlightPrimary.images }}" as="img" hint-placeholder-count="3">
@@ -1344,16 +1267,16 @@
             <div class="sitemap-images" style="display: flex; flex-direction: column; gap: 24px; width: 100%">
               <sc-for list="{{ highlightPrimary.images }}" as="img" hint-placeholder-count="2">
                 <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0;">
-                  <span class="case-image-title" style="font-size:var(--size-sm); color: var(--color-heading); font-weight: 400">{{ img.label }}</span><img src="{{ img.src }}" srcset="{{ img.srcSet }}" sizes="(max-width:780px) calc(100vw - 16px), (max-width: 1366px) calc((100vw - 2 * clamp(40px, 5vw, 60px) - 136px) / 2), 555px" style="width: 100%; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ img.label }}">
+                  <span class="case-image-title" style="font-size:var(--size-sm); color: var(--color-heading); font-weight: 400">{{ img.label }}</span><img src="{{ img.src }}" srcset="{{ img.srcSet }}" sizes="(max-width: 1024px) calc(100vw - 16px), calc((100vw - 2 * clamp(40px, 5vw, 60px) - 136px) / 2)" style="width: 100%; border-radius:var(--radius-surface, 16px); display: block;" alt="{{ img.label }}">
                 </div>
               </sc-for>
             </div>
           </sc-if>
-            </div>
-          </sc-if>
-      <sc-if value="{{ hasArchitectureTabs }}" hint-placeholder-val="{{ false }}">
-        <div id="architecture-decisions-panel" hidden="{{ decisionsHidden }}" role="tabpanel" aria-labelledby="architecture-decisions-tab" tabindex="0">
-        <div class="decision-intro-frame"><p class="decision-intro">{{ highlightSecondary.text }}</p></div>
+          <sc-if value="{{ hasArchitectureTabs }}"><sc-if value="{{ architectureResearch.note }}"><aside class="case-research-note case-action-note ds-text-ref">{{ architectureResearch.note }}</aside></sc-if></sc-if>
+        </div>
+        <sc-if value="{{ hasArchitectureTabs }}" hint-placeholder-val="{{ false }}">
+        <div class="validation-panel" id="architecture-decisions-panel" hidden="{{ decisionsHidden }}" role="tabpanel" aria-labelledby="architecture-decisions-tab" tabindex="0">
+        <p class="decision-intro">{{ highlightSecondary.text }}</p>
         <div class="architecture-matrix-frame" role="region" aria-label="{{ decisionsTabLabel }}" tabindex="0">
         <div role="table" class="architecture-matrix" aria-label="{{ decisionsTabLabel }}">
           <div role="rowgroup" class="matrix-head"><div role="row" class="matrix-row">
@@ -1405,8 +1328,9 @@
             </article>
           </sc-for>
         </div>
+          <sc-if value="{{ architectureResearch.note }}"><aside class="case-research-note case-action-note ds-text-ref">{{ architectureResearch.note }}</aside></sc-if>
         </div>
-        <div id="architecture-progressive-panel" hidden="{{ progressiveHidden }}" role="tabpanel" aria-labelledby="architecture-progressive-tab" tabindex="0">
+        <div class="validation-panel" id="architecture-progressive-panel" hidden="{{ progressiveHidden }}" role="tabpanel" aria-labelledby="architecture-progressive-tab" tabindex="0">
           <sc-for list="{{ progressiveDisclosure.flows }}" as="flow" hint-placeholder-count="2">
             <figure class="conar-progressive-flow">
               <figcaption>
@@ -1414,17 +1338,15 @@
                 <p>{{ flow.text }}</p>
                 <sc-if value="{{ flow.note }}"><p>{{ flow.note }}</p></sc-if>
               </figcaption>
-              <img src="{{ flow.src }}" srcset="{{ flow.srcSet }}" sizes="(max-width:780px) calc(100vw - 48px), (max-width:1366px) calc(100vw - 2 * clamp(40px,5vw,60px) - 128px), 1118px" width="{{ flow.width }}" height="{{ flow.height }}" loading="lazy" decoding="async" alt="{{ flow.alt }}">
+              <img src="{{ flow.src }}" srcset="{{ flow.srcSet }}" sizes="(max-width: 1024px) calc(100vw - 48px), calc(100vw - 2 * clamp(40px,5vw,60px) - 128px)" width="{{ flow.width }}" height="{{ flow.height }}" loading="lazy" decoding="async" alt="{{ flow.alt }}">
             </figure>
           </sc-for>
+          <sc-if value="{{ architectureResearch.note }}"><aside class="case-research-note case-action-note ds-text-ref">{{ architectureResearch.note }}</aside></sc-if>
         </div>
-        <p class="case-research-note">{{ architectureResearch.note }}</p>
-      </sc-if>
-        </div>
+        </sc-if>
       </div>
-  </div>
-  <div class="case-divider" data-om-label="Divider" role="separator"></div>
-</sc-if>
+    </section>
+  </sc-if>
 
   <!-- 6.7 HIGHLIGHT SECUNDÁRIO (vertical: título > imagem grande OU 2 lado a lado > texto) -->
   <sc-if value="{{ hasHighlightSecondary }}" hint-placeholder-val="{{ false }}">
@@ -1497,18 +1419,18 @@
 </sc-if>
 
   <sc-if value="{{ hasComponentsGallery }}" hint-placeholder-val="{{ false }}">
-    <section id="feature-components" class="case-section case-feature-section" aria-labelledby="components-heading" style="display:flex; flex-direction:column; gap:32px" data-om-label="Components">
+    <section id="feature-components" class="case-section case-feature-section" aria-labelledby="components-heading" data-om-label="Components">
       <div class="components-content" style="display:flex; flex-direction:column; gap:32px;">
-        <div class="components-heading">
-          <h2 id="components-heading" class="components-eyebrow section-title">{{ componentsTitle }}</h2>
-          <sc-if value="{{ gallery.overviewCaption }}"><p class="case-highlight-subtitle">{{ gallery.overviewCaption }}</p></sc-if>
-          <sc-if value="{{ gallery.researchNote }}"><p class="case-research-note case-action-note ds-text-ref">{{ gallery.researchNote }}</p></sc-if>
+        <div class="validation-heading">
+          <h2 id="components-heading" class="section-title ds-title ds-title--highlight">{{ componentsTitle }}</h2>
+          <sc-if value="{{ gallery.overviewCaption }}"><p>{{ gallery.overviewCaption }}</p></sc-if>
         </div>
         <sc-if value="{{ gallery.overviewImage }}">
           <figure class="components-overview">
-            <picture class="case-content-picture"><sc-if value="{{ gallery.overviewMobileImage }}"><source media="(max-width: 780px)" srcset="{{ gallery.overviewMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ gallery.overviewImage }}" srcset="{{ gallery.overviewSrcSet }}" sizes="(max-width:780px) calc(100vw - 16px), calc(100vw - 2 * clamp(40px, 5vw, 60px))" width="{{ gallery.overviewWidth }}" height="{{ gallery.overviewHeight }}" loading="lazy" alt="{{ gallery.overviewAlt }}"></picture>
+            <picture class="case-content-picture"><sc-if value="{{ gallery.overviewMobileImage }}"><source media="(max-width: 1024px)" srcset="{{ gallery.overviewMobileSrcSet }}" sizes="calc(100vw - 16px)"></sc-if><img src="{{ gallery.overviewImage }}" srcset="{{ gallery.overviewSrcSet }}" sizes="(max-width: 1024px) calc(100vw - 16px), calc(100vw - 2 * clamp(40px, 5vw, 60px))" width="{{ gallery.overviewWidth }}" height="{{ gallery.overviewHeight }}" loading="lazy" alt="{{ gallery.overviewAlt }}"></picture>
           </figure>
         </sc-if>
+        <sc-if value="{{ gallery.researchNote }}"><aside class="case-research-note case-action-note ds-text-ref">{{ gallery.researchNote }}</aside></sc-if>
         <sc-if value="{{ hasLegacyComponents }}" hint-placeholder-val="{{ false }}">
         <div class="components-legacy">
         <div class="cn-dg" style="grid-template-columns:repeat(3, 1fr); gap:16px;">
@@ -1542,7 +1464,6 @@
         
       </div>
     </section>
-    <div class="case-divider" data-om-label="Divider" role="separator"></div>
   </sc-if>
   <sc-if value="{{ hasImageBlocks }}" hint-placeholder-val="{{ false }}">
     <div style="padding: 0 clamp(40px, 5vw, 60px) 64px; padding-top: 64px; display: flex; flex-direction: column; gap: 64px" data-om-label="ImageBlocks">
@@ -1596,7 +1517,7 @@
   </main>
 
   <!-- FOOTER -->
-  <div style="max-width:1366px; margin:0 auto; width:100%;">
+  <div style="width:100%;">
   <dc-import name="Footer" case-navigation="{{ true }}" sections="{{ caseNavigationItems }}" floating="{{ true }}" back-to-top="{{ backToTop }}" hint-size="100%,260px"></dc-import>
 
   </div>
@@ -1621,7 +1542,7 @@ class Component extends DCLogic {
       requested = new URLSearchParams(window.location.search).get("case");
       if (requested) slug = requested;
     } catch (e) {}
-    this.state = { heroZoomDesktop: !window.matchMedia("(max-width: 780px)").matches, slug: slug || "agf", standardHighlightTabs: {}, architectureTab: "sitemap", validationTab: "flow", journeyTab: "request", heroZoomActive: false, heroZoomLoading: false, heroZoomError: false };
+    this.state = { heroZoomDesktop: !window.matchMedia("(max-width: 1024px)").matches, slug: slug || "agf", standardHighlightTabs: {}, architectureTab: "sitemap", validationTab: "flow", journeyTab: "request", heroZoomActive: false, heroZoomLoading: false, heroZoomError: false };
     this.ORDER = (window.CASES_DATA && window.CASES_DATA.ORDER) || [];
     this.CASES = (window.CASES_DATA && window.CASES_DATA.CASES) || {};
     // Identificador pedido no endereço que não existe na base: não renderiza o
@@ -1683,8 +1604,7 @@ class Component extends DCLogic {
     if (!image || !config.heroZoom?.enabled || !this.state.heroZoomDesktop) return;
     this._heroZoomActive = true;
     this._heroZoomPoint = { x: 0.5, y: 0.5 };
-    const mobile = window.matchMedia("(max-width: 780px)").matches;
-    const source = (mobile && (config.heroZoom.mobileImage || config.heroMobileImage)) || config.heroZoom.image || config.aberturaImageUrl || image.currentSrc;
+    const source = config.heroZoom.image || config.aberturaImageUrl || image.currentSrc;
     const loadId = this._heroZoomLoadId = (this._heroZoomLoadId || 0) + 1;
     this.setState({ heroZoomActive: true, heroZoomLoading: true, heroZoomError: false });
     const fullImage = new Image();
@@ -1773,7 +1693,7 @@ class Component extends DCLogic {
       cursorRef: this.cursorRef,
       aberturaVideoRef: this.aberturaVideoRef,
       headerRef: this.headerRef,
-      headerInitiallyHidden: window.matchMedia("(max-width: 780px)").matches && window.scrollY <= 0 ? true : undefined,
+      headerInitiallyHidden: window.matchMedia("(max-width: 1024px)").matches && window.scrollY <= 0 ? true : undefined,
 
       heroZoomFrameRef: this.heroZoomFrameRef,
       heroZoomLensRef: this.heroZoomLensRef,
@@ -1893,8 +1813,6 @@ class Component extends DCLogic {
       title: c.title,
       heroYear: c.heroYear || "",
       heroAreaItems: c.cardAreas?.length ? c.cardAreas : (c.tags || "").split(" · "),
-      heroMobileImage: c.heroMobileImage || "",
-      heroMobileSrcSet: c.heroMobileSrcSet || c.heroMobileImage || undefined,
       subtitle: c.subtitle,
       heroAreas: c.cardAreas?.length ? c.cardAreas.join(" · ") : c.tags,
       tags: c.tags,
@@ -1922,8 +1840,8 @@ class Component extends DCLogic {
         isGrid2: hb.layout === "grid2",
         isFull: hb.layout === "full",
       })),
-      hasStandardHighlights: ["agf", "potence", "minhaxbz"].includes(slug) && !!c.highlightBlocks?.length,
-      standardHighlights: ["agf", "potence", "minhaxbz"].includes(slug) ? (c.highlightBlocks || []).map((block, index) => {
+      hasStandardHighlights: ["agf", "potence", "minhaxbz", "allie"].includes(slug) && !!c.highlightBlocks?.length,
+      standardHighlights: ["agf", "potence", "minhaxbz", "allie"].includes(slug) ? (c.highlightBlocks || []).map((block, index) => {
         const hasTabs = (block.tabs || []).length > 1;
         const headingId = "standard-highlight-heading-" + (index + 1);
         const intro = block.summary || block.title || block.text || "";
@@ -1951,9 +1869,9 @@ class Component extends DCLogic {
           }),
         };
       }) : [],
-      hasHighlightPrimary: !["agf", "potence", "minhaxbz"].includes(slug) && !!(c.highlightBlocks && c.highlightBlocks[0]),
+      hasHighlightPrimary: !["agf", "potence", "minhaxbz", "allie"].includes(slug) && !!(c.highlightBlocks && c.highlightBlocks[0]),
       highlightPrimary: c.highlightBlocks && c.highlightBlocks[0] ? { ...c.highlightBlocks[0], summary: c.highlightBlocks[0].summary || c.highlightBlocks[0].title || "", isLabeled: c.highlightBlocks[0].layout === "labeled", isGrid2: c.highlightBlocks[0].layout === "grid2", isFull: c.highlightBlocks[0].layout === "full" } : {},
-      hasHighlightSecondary: !["conar", "agf", "potence", "minhaxbz"].includes(slug) && !!(c.highlightBlocks && c.highlightBlocks[1]),
+      hasHighlightSecondary: !["conar", "agf", "potence", "minhaxbz", "allie"].includes(slug) && !!(c.highlightBlocks && c.highlightBlocks[1]),
       highlightSecondary: c.highlightBlocks && c.highlightBlocks[1] ? { ...c.highlightBlocks[1], isText: c.highlightBlocks[1].layout === "text", showTrailingText: c.highlightBlocks[1].layout !== "text", isLabeled: c.highlightBlocks[1].layout === "labeled", isGrid2: c.highlightBlocks[1].layout === "grid2", isGrid30_70: c.highlightBlocks[1].layout === "grid30-70", isFull: c.highlightBlocks[1].layout === "full", contentClass: ["full", "text"].includes(c.highlightBlocks[1].layout) ? "highlight-full-width" : c.highlightBlocks[1].layout === "grid30-70" ? "agf-wide-content" : "" } : {},
       hasGallery: !!c.gallery,
       hasComponentsGallery: !!(c.gallery && (c.gallery.overviewImage || (c.gallery.block5Headers && c.gallery.block5Headers.length))),
@@ -2009,27 +1927,9 @@ class Component extends DCLogic {
       if (initialCase) window.PORTFOLIO_I18N.setMeta({ title: initialCase.title + " — Louise Vergilio", description: initialCase.cardDescription || initialCase.subtitle });
       this.trackCaseViewed(this.state.slug);
     }
-    this._updateHeaderReveal = () => {
-      this._headerRevealFrame = null;
-      const header = this.headerRef.current;
-      if (!header) return;
-      const mobile = window.matchMedia("(max-width: 780px)").matches;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const progress = mobile ? (reduced ? (window.scrollY > 0 ? 1 : 0) : Math.max(0, Math.min(1, window.scrollY / 80))) : 1;
-      header.style.setProperty("--case-header-reveal", String(progress));
-      header.inert = mobile && progress === 0;
-      header.style.pointerEvents = mobile && progress === 0 ? "none" : "";
-    };
-    this._scheduleHeaderReveal = () => {
-      if (this._headerRevealFrame == null) this._headerRevealFrame = requestAnimationFrame(this._updateHeaderReveal);
-    };
-    this._updateHeaderReveal();
-    window.addEventListener("scroll", this._scheduleHeaderReveal, { passive: true });
-    window.addEventListener("resize", this._scheduleHeaderReveal);
-
     this._resizeHeroZoom = () => {
       if (this._heroZoomActive) this.stopHeroZoom();
-      const desktop = !window.matchMedia("(max-width: 780px)").matches;
+      const desktop = !window.matchMedia("(max-width: 1024px)").matches;
       if (desktop !== this.state.heroZoomDesktop) this.setState({ heroZoomDesktop: desktop });
     };
     window.addEventListener("resize", this._resizeHeroZoom);
@@ -2164,11 +2064,6 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    if (this._headerRevealFrame != null) cancelAnimationFrame(this._headerRevealFrame);
-    if (this._scheduleHeaderReveal) {
-      window.removeEventListener("scroll", this._scheduleHeaderReveal);
-      window.removeEventListener("resize", this._scheduleHeaderReveal);
-    }
     this._heroZoomActive = false;
     this._heroZoomLoadId = (this._heroZoomLoadId || 0) + 1;
     if (this._resizeHeroZoom) window.removeEventListener("resize", this._resizeHeroZoom);

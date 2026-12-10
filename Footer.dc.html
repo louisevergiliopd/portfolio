@@ -149,7 +149,9 @@ class Component extends DCLogic {
       const slotTop = footerRect.top + parseFloat(footerStyle.borderTopWidth) + parseFloat(footerStyle.paddingTop);
       const bottomGap = 8 + (parseFloat(getComputedStyle(this._safeArea).paddingBottom) || 0);
       // Keep the docking threshold stable when mobile footer controls stack.
-      const floatingTop = viewportHeight - 74 - bottomGap; // Floating-bar: 64 + 4×2 + borda
+      // Floating-bar: botão (64 no desktop, 48 no mobile) + 4×2 (borda incluída)
+      const barHeight = window.matchMedia('(max-width: 1024px)').matches ? 56 : 72;
+      const floatingTop = viewportHeight - barHeight - bottomGap;
       const docked = slotTop <= floatingTop;
       // Reveal after the first actual scroll, including while the hero is visible.
       const visible = window.scrollY > 0 || docked;

@@ -6,10 +6,10 @@
 <script>if(location.protocol!=="file:"){var base=document.createElement("base");base.href="/";document.head.appendChild(base)}</script>
 <link rel="stylesheet" href="./splash.css?v=20261104-splash-form1200">
 <script src="./splash.js?v=20261104-splash-form1200"></script>
-<script src="./i18n.js?v=20261031-lan-nav"></script>
+<script src="./i18n.js?v=20261210-outros64"></script>
 <script src="./analytics.js?v=20261021-1"></script>
 <script src="./support.js?v=20261030-footer-refresh"></script>
-<script src="./other-projects.js" defer></script>
+<script src="./other-projects.js?v=20261210-v2" defer></script>
 <script src="./cover-scroll.js?v=20261108-2" defer></script>
 <template id="__bundler_thumbnail" data-bg-color="#1A0F2E">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1A0F2E"/><text x="50" y="58" font-family="sans-serif" font-size="34" fill="#FFFFFF" text-anchor="middle">LV</text></svg>
@@ -19,14 +19,14 @@
 <script>window.LVSplash && LVSplash.mount();</script>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="./tokens.css?v=20261206-ds">
-<link rel="stylesheet" href="./components.css?v=20261206-ds">
-<link rel="stylesheet" href="./typography.css?v=20261106-placeholder">
+<link rel="stylesheet" href="./tokens.css?v=20261210-outros64">
+<link rel="stylesheet" href="./components.css?v=20261210-outros64">
+<link rel="stylesheet" href="./typography.css?v=20261210-outros64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
-<script src="./cases-data.js?v=20261106-thumbs-refresh-3"></script>
-<script src="./cases-data.en.js?v=20261106-thumbs-refresh-3"></script>
+<script src="./cases-data.js?v=20261210-release"></script>
+<script src="./cases-data.en.js?v=20261210-release"></script>
 <meta name="ext-resource-dependency" content="./uploads/imagens/agf-thumbcard-feb0d0c420-2688.webp" data-resource-id="card-agf" />
 <meta name="ext-resource-dependency" content="./uploads/imagens/conar-thumbcard-c0a684cfad-2688.webp" data-resource-id="card-conar" />
 <meta name="ext-resource-dependency" content="./uploads/imagens/juntoseguros-thumbcard-16bf833319-2688.webp" data-resource-id="card-junto" />
@@ -124,7 +124,7 @@
     max-height:none;min-height:0;
     color:var(--c-logo);
   }
-  @media (max-width:780px) {
+  @media (max-width: 1024px) {
     :root {
       --ps-gap:clamp(24px, 3.75vw, 48px);
       /* Faixa de logos no mobile: altura fixa, independente do espaçamento de seção. */
@@ -149,7 +149,7 @@
   .primary-grid a:hover .cta-row svg { stroke:var(--color-heading); }
   .primary-text { flex: 0 0 40%; border-radius:var(--radius-card); }
   .primary-image { flex: 1 1 60%; border-radius:var(--radius-surface, 16px); }
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     .masthead {
       position:relative;
       display:grid !important;
@@ -243,10 +243,10 @@
   .other-project-card:focus-visible { outline-offset:-3px; border-radius:0; }
   button.other-project-card { border-radius:0 !important; }
   @media(max-width:1100px) { .other-project-content { flex-direction:column !important; gap:12px !important; } .other-project-cta { width:auto; } }
-  @media(max-width:780px) { .other-project-card { padding-block:24px !important; } .other-project-content { align-items:flex-start !important; } .other-project-cta { align-self:flex-start; } }
+  @media(max-width: 1024px) { .other-project-card { padding-block:24px !important; } .other-project-content { align-items:flex-start !important; } .other-project-cta { align-self:flex-start; } }
 
 
-  @media (max-width: 780px) {
+  @media (max-width: 1024px) {
     .masthead, .shell,
     .primary-grid,
     .other-projects-nav .other-projects-title,
@@ -258,12 +258,12 @@
   }
 
 
-  @media (max-width:780px) {
+  @media (max-width: 1024px) {
     .primary-grid [data-om-label="Card-Information"] > .project-cover {
-      width:calc(100vw - 2 * var(--media-mobile-inset)) !important;
+      width:calc(100vw - 2 * var(--layout-media-inset)) !important;
       max-width:none !important;
-      margin-left:calc(50% - 50vw + var(--media-mobile-inset));
-      margin-block:var(--media-mobile-inset);
+      margin-left:calc(50% - 50vw + var(--layout-media-inset));
+      margin-block:var(--layout-media-inset);
       border-radius:var(--radius-image) !important;
     }
   }
@@ -273,9 +273,6 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="logo-bauducco" viewBox="0 0 550.80 241.92">
-<image href="https://res.cloudinary.com/yifv9ona/image/upload/e_trim/q_auto/v1786996186/LogoBauducco_q6wblh.png" x="20.40" y="8.96" width="510.00" height="224.00" preserveAspectRatio="xMidYMid meet"></image>
-</symbol>
     <symbol id="logo-ccr" viewBox="11.00 12.88 81.00 30.24">
 <path d="M57.79 27.01C56.72 27.66 55.43 28.08 54.13 28.08C51.59 28.08 49.83 26.46 49.83 24.14C49.83 22.15 51.13 20.77 52.94 20.77C54.5 20.77 55.43 21.74 55.43 23.3H59.19C59.19 19.44 56.86 17.04 53.1 17.04C48.85 17.04 45.86 20.01 45.86 24.3C45.86 28.58 49.08 31.81 53.69 31.81C55.4 31.81 57.11 31.4 58.59 30.56L57.79 27.01V27.01ZM72.76 27.01C71.67 27.66 70.4 28.08 69.1 28.08C66.56 28.08 64.8 26.46 64.8 24.14C64.8 22.15 66.1 20.77 67.91 20.77C69.44 20.77 70.4 21.74 70.4 23.3H74.16C74.16 19.44 71.83 17.04 68.07 17.04C63.82 17.04 60.83 20.01 60.83 24.3C60.83 28.58 64.05 31.81 68.66 31.81C70.37 31.81 72.09 31.4 73.56 30.56L72.76 27.01V27.01ZM85.84 27.03C87.81 26.51 89 24.82 89 22.49C89 19.36 86.82 17.45 83.19 17.45H76.61V31.39H80.21V28.34H82.65C84.2 28.34 85.14 29.51 85.14 31.39H88.87C88.87 28.94 87.86 27.14 85.84 26.62V27.03H85.84ZM80.21 20.93H83.19C84.49 20.93 85.29 21.68 85.29 22.91C85.29 24.14 84.49 24.87 83.19 24.87H80.21V20.93Z" fill="currentColor"></path>
 <path d="M48.69 37.51L48.1 35.74H48.09L47.5 37.51H48.69ZM48.9 38.14H47.29L47.02 38.96H45.99L47.55 34.91H48.79L50.35 38.96H49.18L48.9 38.14H48.9Z" fill="currentColor"></path>
@@ -376,7 +373,7 @@
 
   <!-- Header (Type=Primary) -->
   <header class="ds-header" data-om-label="Hero">
-    <a class="ds-header__brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img src="./uploads/icones/brand.svg" width="153" height="24" alt="Louise Vergilio"></a>
+    <a class="ds-header__brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><picture><source media="(max-width: 1024px)" srcset="./uploads/icones/brand-mobile.svg?v=2" width="126" height="24"><img src="./uploads/icones/brand.svg" width="153" height="24" alt="Louise Vergilio"></picture></a>
     <nav class="ds-language" aria-label="Language">
       <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR">PT</a>
       <span class="ds-language__separator" aria-hidden="true"></span>
@@ -402,7 +399,6 @@
           <li><svg class="proof__logo" style="--r:2.873;--s:0.94" viewBox="0 0 85.32 29.70" role="img" aria-label="AGF"><use href="#logo-agf" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.286;--s:1.06" viewBox="0 0 79.02 34.56" role="img" aria-label="Junto Seguros"><use href="#logo-junto" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.967;--s:0.86" viewBox="0 0 89.73 30.24" role="img" aria-label="CONAR"><use href="#logo-conar" width="100%" height="100%"></use></svg></li>
-          <li><svg class="proof__logo" style="--r:2.277;--s:1.15" viewBox="0 0 550.80 241.92" role="img" aria-label="Bauducco"><use href="#logo-bauducco" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:4.601;--s:0.62" viewBox="0 0 71.64 15.57" role="img" aria-label="Aché"><use href="#logo-ache" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.714;--s:1.04" viewBox="0 0 82.08 30.24" role="img" aria-label="Genial Investimentos"><use href="#logo-genial" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:1.821;--s:0.78" viewBox="0 0 55.08 30.24" role="img" aria-label="Nubank"><use href="#logo-nubank" width="100%" height="100%"></use></svg></li>
@@ -412,7 +408,6 @@
           <li><svg class="proof__logo" style="--r:2.873;--s:0.94" viewBox="0 0 85.32 29.70" data-brand="AGF"><use href="#logo-agf" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.286;--s:1.06" viewBox="0 0 79.02 34.56" data-brand="Junto Seguros"><use href="#logo-junto" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.967;--s:0.86" viewBox="0 0 89.73 30.24" data-brand="CONAR"><use href="#logo-conar" width="100%" height="100%"></use></svg></li>
-          <li><svg class="proof__logo" style="--r:2.277;--s:1.15" viewBox="0 0 550.80 241.92" data-brand="Bauducco"><use href="#logo-bauducco" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:4.601;--s:0.62" viewBox="0 0 71.64 15.57" data-brand="Aché"><use href="#logo-ache" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.714;--s:1.04" viewBox="0 0 82.08 30.24" data-brand="Genial Investimentos"><use href="#logo-genial" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:1.821;--s:0.78" viewBox="0 0 55.08 30.24" data-brand="Nubank"><use href="#logo-nubank" width="100%" height="100%"></use></svg></li>
@@ -422,7 +417,6 @@
           <li><svg class="proof__logo" style="--r:2.873;--s:0.94" viewBox="0 0 85.32 29.70" data-brand="AGF"><use href="#logo-agf" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.286;--s:1.06" viewBox="0 0 79.02 34.56" data-brand="Junto Seguros"><use href="#logo-junto" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.967;--s:0.86" viewBox="0 0 89.73 30.24" data-brand="CONAR"><use href="#logo-conar" width="100%" height="100%"></use></svg></li>
-          <li><svg class="proof__logo" style="--r:2.277;--s:1.15" viewBox="0 0 550.80 241.92" data-brand="Bauducco"><use href="#logo-bauducco" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:4.601;--s:0.62" viewBox="0 0 71.64 15.57" data-brand="Aché"><use href="#logo-ache" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.714;--s:1.04" viewBox="0 0 82.08 30.24" data-brand="Genial Investimentos"><use href="#logo-genial" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:1.821;--s:0.78" viewBox="0 0 55.08 30.24" data-brand="Nubank"><use href="#logo-nubank" width="100%" height="100%"></use></svg></li>
@@ -432,7 +426,6 @@
           <li><svg class="proof__logo" style="--r:2.873;--s:0.94" viewBox="0 0 85.32 29.70" data-brand="AGF"><use href="#logo-agf" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.286;--s:1.06" viewBox="0 0 79.02 34.56" data-brand="Junto Seguros"><use href="#logo-junto" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.967;--s:0.86" viewBox="0 0 89.73 30.24" data-brand="CONAR"><use href="#logo-conar" width="100%" height="100%"></use></svg></li>
-          <li><svg class="proof__logo" style="--r:2.277;--s:1.15" viewBox="0 0 550.80 241.92" data-brand="Bauducco"><use href="#logo-bauducco" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:4.601;--s:0.62" viewBox="0 0 71.64 15.57" data-brand="Aché"><use href="#logo-ache" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:2.714;--s:1.04" viewBox="0 0 82.08 30.24" data-brand="Genial Investimentos"><use href="#logo-genial" width="100%" height="100%"></use></svg></li>
           <li><svg class="proof__logo" style="--r:1.821;--s:0.78" viewBox="0 0 55.08 30.24" data-brand="Nubank"><use href="#logo-nubank" width="100%" height="100%"></use></svg></li>
@@ -442,13 +435,13 @@
   </section>
 
   <!-- Projetos selecionados: Card-case -->
-  <section data-om-label="Projetos principais">
+  <section class="ds-selected" data-om-label="Projetos principais">
     <div class="ds-title-row"><h2 class="ds-title">{{ home.selectedProjects }}</h2></div>
     <div class="ds-case-list" data-om-label="Grid" ref="{{ primaryGridRef }}"><sc-for list="{{ primary }}" as="p" hint-placeholder-count="4">
-      <article class="ds-case-card" data-om-label="Card-case">
+      <article class="ds-case-card" data-om-label="Card-case" data-active="{{ p.active }}">
         <div class="ds-case-card__media">
           <a href="{{ p.href }}" tabindex="-1" aria-hidden="true">
-            <sc-if value="{{ p.coverIsImage }}" hint-placeholder-val="false"><img src="{{ p.coverImage }}" srcset="{{ p.coverSrcSet }}" sizes="(max-width:900px) 100vw, 45vw" loading="lazy" alt=""></sc-if>
+            <sc-if value="{{ p.coverIsImage }}" hint-placeholder-val="false"><img src="{{ p.coverImage }}" srcset="{{ p.coverSrcSet }}" sizes="(max-width:1024px) 100vw, 584px" loading="lazy" alt=""></sc-if>
             <sc-if value="{{ p.noCover }}" hint-placeholder-val="true"><span class="ds-case-card__placeholder"></span></sc-if>
           </a>
         </div>
@@ -473,6 +466,38 @@
         </div>
       </article>
     </sc-for></div>
+    <div class="ds-case-nav" data-om-label="ProjectCaseBar">
+      <span class="ds-case-nav__year">{{ currentCard.year }}</span>
+      <div class="ds-case-nav__controls">
+        <button type="button" class="ds-icon-button" data-card-step="prev" aria-label="{{ home.previousProject }}" onClick="{{ previousCard }}"><img src="./uploads/icones/arrow-left.svg" width="24" height="24" alt=""></button>
+        <button type="button" class="ds-icon-button" data-card-step="next" aria-label="{{ home.nextProject }}" onClick="{{ nextCard }}"><img src="./uploads/icones/arrow-right.svg" width="24" height="24" alt=""></button>
+      </div>
+      <span class="ds-case-nav__number" aria-hidden="true">{{ currentCard.number }}</span>
+      <span class="ds-visually-hidden" aria-live="polite">{{ currentCard.announce }}</span>
+    </div>
+  </section>
+
+  <!-- SOBRE (Figma: Templates > home > Sobre) -->
+  <section class="ds-about" id="sobre" data-om-label="Sobre">
+    <div class="ds-about__label">
+      <h2 class="ds-title">{{ home.about.title }}</h2>
+      <p class="ds-about__statement">{{ home.about.statement }}</p>
+    </div>
+    <div class="ds-about__content">
+      <sc-for list="{{ home.about.paragraphs }}" as="paragraph"><div class="ds-text-block"><p class="ds-text-block__text">{{ paragraph }}</p></div></sc-for>
+      <ul class="ds-bullets ds-bullets--tags"><sc-for list="{{ home.about.tags }}" as="tag"><li>{{ tag }}</li></sc-for></ul>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA (Figma: Templates > home > Experiência) -->
+  <section class="ds-experience" id="experiencia" data-om-label="Experiência">
+    <div class="ds-experience__label"><h2 class="ds-title">{{ home.experience.title }}</h2></div>
+    <ul class="ds-experience__list"><sc-for list="{{ home.experience.rows }}" as="row">
+      <li class="ds-experience-row">
+        <div class="ds-experience-row__role"><p class="ds-experience-row__title">{{ row.role }}</p><p>{{ row.company }}</p></div>
+        <p class="ds-experience-row__period">{{ row.period }}</p>
+      </li>
+    </sc-for></ul>
   </section>
 
   <!-- Shared project navigation: unpublished projects keep the interest dialog. -->
@@ -489,7 +514,12 @@ class Component extends DCLogic {
     super(props);
     this.rootRef = React.createRef();
     this.primaryGridRef = React.createRef();
-    this.state = { emailCopied: false };
+    this.state = { emailCopied: false, card: 0 };
+    // Mobile: um card por vez; as setas giram a lista de projetos selecionados.
+    this.cardCount = 1;
+    this.stepCard = (step) => this.setState({ card: (this.state.card + step + this.cardCount) % this.cardCount });
+    this.previousCard = () => this.stepCard(-1);
+    this.nextCard = () => this.stepCard(1);
     this.copyEmail = () => {
       const email = "louisevergilio@gmail.com";
       const fallbackCopy = () => {
@@ -521,9 +551,37 @@ class Component extends DCLogic {
     };
   }
 
+  // Desktop: os cards se sobrepõem no scroll (cada um fica preso no topo e o seguinte sobe por cima).
+  // Se o card for mais alto que a tela, ele prende com a base alinhada à base da tela, para dar
+  // tempo de ler o card inteiro antes do próximo cobrir.
+  componentDidMount() {
+    this._fitStack = () => {
+      const list = this.primaryGridRef.current;
+      if (!list) return;
+      list.querySelectorAll(".ds-case-card:not(:last-child)").forEach((card) => {
+        const height = card.getBoundingClientRect().height;
+        card.style.setProperty("--card-stick-top", Math.min(0, window.innerHeight - height) + "px");
+      });
+    };
+    window.addEventListener("resize", this._fitStack);
+    if (window.ResizeObserver && this.primaryGridRef.current) {
+      this._stackObserver = new ResizeObserver(this._fitStack);
+      this._stackObserver.observe(this.primaryGridRef.current);
+    }
+    this._fitStack();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("resize", this._fitStack);
+    if (this._stackObserver) this._stackObserver.disconnect();
+    clearTimeout(this._copyTimeout);
+  }
+
   renderVals() {
     const i18n = window.PORTFOLIO_I18N;
-    return {
+    const values = {
+      previousCard: this.previousCard,
+      nextCard: this.nextCard,
       rootRef: this.rootRef,
       primaryGridRef: this.primaryGridRef,
       backToTop: this.backToTop,
@@ -553,16 +611,23 @@ class Component extends DCLogic {
         return { ...p, title: (c && c.title) || p.title, href: i18n.caseHref(p.slug), desc: (c && c.cardDescription) || p.desc, areas: (c && c.cardAreas) || p.areas, areasText: ((c && c.cardAreas) || p.areas).join(" · "), coverImage: cover, coverSrcSet: coverSrcSet || undefined, summary: (c && c.cardSummary) || null, year: (c && c.heroYear) || "", number: String(index + 1).padStart(2, "0"), coverIsVideo: false, coverIsImage: !!cover, hasCover: !!cover, noCover: !cover, placeholderClass: !cover ? "image-placeholder" : "" };
       }),
       secondary: (this.props.secondary ?? [
-        { title: "Bauducco", area: "Arquitetura da informação · Design de interface · Design QA", href: "Case.dc.html?case=bauducco", desc: "Consolidação da experiência digital do e-commerce Bauducco em VTEX, com foco em consistência, responsividade e QA." },
         { title: "AllieHealth", area: "Product Design · UX", href: "Case.dc.html?case=allie", desc: "Desafio de Product Design para gestão de escalas, conectando os fluxos de quem organiza os turnos e de quem realiza os atendimentos." },
+        { title: "Bauducco", area: "Arquitetura da informação · Design de interface · Design QA", href: "Case.dc.html?case=bauducco", desc: "Consolidação da experiência digital do e-commerce Bauducco em VTEX, com foco em consistência, responsividade e QA." },
         { title: "Genial Investimentos", area: "Design de interface · Bibliotecas de componentes · Documentação de design", href: "Case.dc.html?case=genial", desc: "Interfaces para site institucional e experiência trader, biblioteca de componentes e construção em equipe do blog editorial." },
         { title: "Fabi Delivery", area: "Fluxos de usuário · Design de interface · Design Systems", href: "Case.dc.html?case=fabi", desc: "UX/UI de uma plataforma de delivery para pequenos negócios: gestão de pedidos, importação de cardápio, configuração de PIX e relatórios financeiros." },
       ]).map((p, index) => {
         const slug = new URL(p.href, window.location.href).searchParams.get("case");
         const c = window.CASES_DATA && window.CASES_DATA.CASES[slug];
-        return { title: p.title, slug, unpublished: true, desc: (c && c.cardDescription) || p.desc, area: (c && c.cardAreas && c.cardAreas.join(" · ")) || (c && c.tags) || p.area, borderTop: index === 0 ? "none" : "1px solid var(--c-line)" };
+        const published = slug === "allie";
+        return { title: p.title, slug, href: published ? i18n.caseHref(slug) : undefined, unpublished: !published, desc: (c && c.cardDescription) || p.desc, area: (c && c.cardAreas && c.cardAreas.join(" · ")) || (c && c.tags) || p.area, borderTop: index === 0 ? "none" : "1px solid var(--c-line)" };
       }),
     };
+    this.cardCount = values.primary.length || 1;
+    const active = this.state.card % this.cardCount;
+    values.primary = values.primary.map((p, index) => ({ ...p, active: index === active ? "true" : "false" }));
+    const current = values.primary[active] || {};
+    values.currentCard = { year: current.year, number: current.number, announce: `${current.title} (${active + 1}/${this.cardCount})` };
+    return values;
   }
 }
 </script>

@@ -792,20 +792,73 @@
     },
 
     allie: {
-      cardAreas: ["Product Design", "Interaction Design", "Visual Identity"],
-      subtitle: "Caregiver scheduling platform · Product Design",
-      cardDescription: "A Product Design hiring challenge for shift scheduling, connecting the workflows of scheduling managers and caregivers.",
-      situacao: ["AllieHealth needed a scheduling platform for two very different audiences: managers organizing care and caregivers working variable shifts under significant time pressure."],
-      tarefa: ["Design the product end to end from an external brief, reconciling opposing user needs within a clear and dependable workflow."],
-      actions: [
-        { title: "Two-sided workflow", text: "Mapped manager and caregiver needs, then designed shared states that kept schedule changes understandable to both." },
-        { title: "Scheduling under pressure", text: "Prioritized fast scanning, clear status, and low-friction actions for time-sensitive work." },
-        { title: "End-to-end interface", text: "Delivered the core responsive product flows and reusable UI patterns." },
+      "cardAreas": [
+        "Problem framing",
+        "User flows",
+        "Interaction design"
       ],
-      imageLabel: "Project screens — AllieHealth",
-      resultadoPara: ["Because this was a hiring exercise, the product did not launch with real users; the outcome was the feedback received directly from the AllieHealth team."],
-      resultList: ["The AllieHealth team gave the design work highly positive feedback."],
-      note: "A time-boxed design challenge showing end-to-end product thinking across two opposing user needs.",
+      "cardDescription": "Design challenge for shift scheduling in senior living communities: timing rules for confirming shifts, ranking-based replacement, and the flows of the people who build the schedule and the people who work it.",
+      "title": "AllieHealth",
+      "subtitle": "Design challenge · Caregiver scheduling in senior living · Mobile",
+      "tags": "Problem framing · User flows · Interaction design",
+      "situacao": [
+        "AllieHealth, a healthcare startup, was building a scheduling tool for senior living communities: residences for people over 65, where hourly caregivers support residents' daily routines. As part of a hiring process for a designer role, the company set a design challenge based on a brief.",
+        "The brief described two profiles. Schedulers, on the administrative staff, build schedules without reliable information about caregiver availability, which leads to coverage gaps and overtime. Caregivers often hold a second job, have family responsibilities, low comfort with technology and frequent last-minute changes.",
+        "I worked alone, from the brief. There was no user research or validation. The personas are hypotheses built on the data the company provided."
+      ],
+      "tarefa": [
+        "Propose a mobile solution to collect and validate caregiver availability for regular and additional shifts, with the goal of reducing overtime and coverage gaps. The brief asked for low-fidelity wireframes and UX considerations, to be presented and defended in the interview."
+      ],
+      "actions": [
+        {
+          "title": "Framing the problem as two questions",
+          "text": "I turned the brief's problem into two questions that guided the rest of the work: how to get confirmation for an additional shift, and how to make sure a caregiver is available for a shift they have confirmed. The first deals with extra capacity. The second deals with the reliability of a schedule already in place."
+        },
+        {
+          "title": "Personas as decision criteria",
+          "text": "I built proto-personas for the scheduler and the caregiver from the brief's data. For caregivers, they led to binary actions (accept or cancel) and alerts that work without opening the app. For schedulers, they led to visibility of each shift's status."
+        },
+        {
+          "title": "Ecosystem by moments and time windows",
+          "text": "For each question, I mapped the actions of the scheduler, the caregiver, the substitute caregiver and the system across moments and time windows (24h, 4h, 2h, 1h). An improvements row recorded what the system would need to offer: timed push notifications, a caregiver ranking and a last-minute availability status."
+        },
+        {
+          "title": "From an open question to a premise",
+          "text": "In the first journey studies, reminders for pending invites changed with the time left before the shift (24–12h, 12–6h, 6–3h). I noted the open question of how far in advance schedulers set shifts. In the next version, I fixed a premise: shifts entered 24 hours ahead, with 4 hours to respond. With it, the reminder, cancellation and replacement rules gained defined moments."
+        },
+        {
+          "title": "Availability for last-minute shifts",
+          "text": "I added an \"available for last-minute shifts\" toggle to the caregiver app. It answers the brief's question about extra capacity and defines who enters the ranking when a shift is left uncovered."
+        },
+        {
+          "title": "Wireframes and visual concept",
+          "text": "I designed mobile wireframes for both profiles and a high-fidelity concept: an invite with a countdown, a live lock-screen notification (Live Activities on iOS), a shift card that stays visible after confirmation, a scheduler dashboard by shift window and a caregiver profile. I used the Manrope typeface and purple #7715F7 as the accent color."
+        }
+      ],
+      "highlightBlocks": [
+        {
+          "eyebrow": "Timing rules",
+          "title": "Four hours to confirm, with a replacement ready before the deadline",
+          "text": "Each shift invite opens a 4-hour window. If the caregiver accepts within the first two hours, the shift goes into the schedule. Without a response, the system escalates in steps: a push notification, a first sound alert and, one hour later, a second alert with a notice about what happens if the shift is not confirmed.\n\nDuring the alerts, the system already starts ranking available caregivers, using criteria such as hours worked in the month and distance. When the window closes, the shift is cancelled automatically and the suggested replacement is ready for the scheduler to approve or change. The final decision stays with the scheduler. The system shortens the gap between a missing response and new coverage.\n\nThe timings are premises of the exercise, and the rules are a design proposal without user validation.",
+          "placeholderLabel": "Image coming soon — Caregiver screens within the 4-hour window"
+        },
+        {
+          "eyebrow": "Scheduler view",
+          "title": "Each shift's status at the center of the dashboard",
+          "text": "I started from the question the brief assigned to schedulers: which shifts are secured and which still depend on a response. I organized the home screen by shift window (7am–3pm, 3pm–11pm, 11pm–7am). Each window shows caregivers on shift, confirmed shifts, pending invites and replacements to approve.\n\nThe states the timing rules create in the caregiver app appear here as tasks for the scheduler. A replacements area gathers uncovered shifts and the system's suggestion, which the scheduler can follow or change.",
+          "placeholderLabel": "Image coming soon — Scheduler dashboard by shift window"
+        }
+      ],
+      "imageLabel": "Project screens — AllieHealth",
+      "resultadoPara": [
+        "I presented the proposal in the interview with the AllieHealth team. As a hiring exercise, it had no implementation, real use or user validation. The work focuses on defining the rules and states that connect the two profiles."
+      ],
+      "resultList": [
+        "Framed the brief's problem as two questions: confirming additional shifts and the reliability of confirmed shifts.",
+        "Defined timing rules for invites, reminders, automatic cancellation and ranking-based replacement.",
+        "Designed wireframes for both profiles and a high-fidelity concept for the caregiver app and the scheduler dashboard."
+      ],
+      "note": "Design challenge from a hiring process, based on the company's brief. A design proposal, without research, validation or implementation."
     },
     genial: {
       tags: "Interface design · Component libraries · Design documentation",

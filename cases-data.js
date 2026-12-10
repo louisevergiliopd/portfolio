@@ -12,6 +12,10 @@ var CASES = {
   "cardAreas": ["Perfis e permissões", "Operações B2B em volume", "Design System"],
       cardSummary: {"problem": "Plataforma B2B white label legada, orientada a tabelas, com filtros sem hierarquia e pouca orientação para a ação. Era usada por cliente PJ, usuários internos, representantes, operação XBZ e motoristas.", "need": "Mostrar a cada perfil só o que ele pode ver e fazer (preços, saldos, cadastro de usuários), agilizar quem gerencia muitos pedidos e dar segurança à retirada da mercadoria.", "solution": "Mapeei permissões por perfil e capacidade e desenhei a jornada do catálogo ao acompanhamento: estoque já na listagem, seleção múltipla e ações em massa, retirada por cenário. A base foi uma biblioteca open source adaptada, com mais de 40 componentes documentados."},
       heroYear: "2025",
+      aberturaImageUrl: "./uploads/imagens/minhaxbz-hero-desktop-a186a2a88b-3840.webp",
+      aberturaImageSrcSet: "./uploads/imagens/minhaxbz-hero-desktop-a186a2a88b-768.webp 768w, ./uploads/imagens/minhaxbz-hero-desktop-a186a2a88b-1536.webp 1536w, ./uploads/imagens/minhaxbz-hero-desktop-a186a2a88b-2688.webp 2688w, ./uploads/imagens/minhaxbz-hero-desktop-a186a2a88b-3840.webp 3840w",
+      aberturaImageWidth: 3840,
+      aberturaImageHeight: 2160,
   "situacao": [
     "A Minha XBZ era uma plataforma B2B voltada a clientes recorrentes, já familiarizados com o catálogo e a forma de trabalho da XBZ. Seu papel era apoiar a rotina de pedidos, pagamentos e retirada dos produtos.",
     "A experiência precisava contemplar o acesso após aprovação do cadastro, o gerenciamento dos dados disponíveis para cada usuário e as modalidades de retirada própria, por terceiros e por transportadora.",
@@ -804,29 +808,90 @@ var CASES = {
     },
 
     allie: {
-      cardAreas: ["Product Design", "Design de Interação", "Identidade Visual"],
-      cardDescription: "Desafio de Product Design para gestão de escalas, conectando os fluxos de quem organiza os turnos e de quem realiza os atendimentos.",
-      title: "AllieHealth",
-      subtitle: "Gestão de escalas para cuidadores · Health · Design Challenge",
-      tags: "Product Design · UX/UI",
-      situacao: [
-        "A AllieHealth, plataforma de gestão de cuidados domiciliares, abriu um processo seletivo internacional para Product Designer e usou um design challenge como etapa avaliativa.",
-        "O desafio apresentava um problema real: a coordenação de turnos entre dois perfis opostos — agendadores (schedulers), que montam e gerenciam escalas, e cuidadores (caregivers), que executam os turnos e, em geral, têm baixo conforto com tecnologia.",
+      "cardAreas": [
+        "Definição de problemas",
+        "Fluxos de usuário",
+        "Design de interação"
       ],
-      tarefa: ["Conduzir um processo de design ponta a ponta dentro do prazo da etapa — discovery, personas e fluxos, wireframes e UI final — propondo uma solução (app mobile + painel) que resolvesse a fricção de comunicação e confirmação de turnos entre os dois perfis."],
-      actions: [
-        { title: "Discovery e personas", text: "Duas personas com necessidades opostas: schedulers precisam de visibilidade em tempo real e preencher gaps rapidamente; caregivers precisam de interface simples e flexibilidade para confirmar, recusar ou sinalizar disponibilidade — usadas como critério de decisão ao longo do projeto." },
-        { title: "Ecossistema e fluxo", text: "Mapeamento da interação entre caregivers, schedulers, pacientes, administradores e sistema. Fluxo principal: scheduler cria/atualiza turno → caregiver recebe push → confirma ou recusa em uma janela de tempo → sistema atualiza disponibilidade e sinaliza gaps." },
-        { title: "Wireframes", text: "Fluxo do scheduler (dashboard, gestão de turnos, substituição, novo turno) e do caregiver (lista de turnos, status e timer de contagem regressiva) — UI pensada para baixo letramento digital, com ação binária clara e urgência comunicada por cor e tempo." },
-        { title: "UI final e identidade visual", text: "Telas de alta fidelidade: perfil com cards de status, onboarding, modal de aceite com countdown e dashboard do scheduler. Tipografia Manrope e paleta com roxo (#7715F7) e tons neutros de apoio." },
+      "cardDescription": "Design challenge para a gestão de escalas em comunidades de senior living: regras de tempo para confirmar turnos, substituição por ranking e os fluxos de quem organiza e de quem cumpre a escala.",
+      "title": "AllieHealth",
+      "subtitle": "Design challenge · Escalas de cuidadores em senior living · Mobile",
+      "tags": "Definição de problemas · Fluxos de usuário · Design de interação",
+      "heroYear": "2024",
+      "aberturaImageUrl": "./uploads/imagens/alliehealth-hero-desktop-6c986fc06e-3840.webp",
+      "aberturaImageSrcSet": "./uploads/imagens/alliehealth-hero-desktop-6c986fc06e-768.webp 768w, ./uploads/imagens/alliehealth-hero-desktop-6c986fc06e-1536.webp 1536w, ./uploads/imagens/alliehealth-hero-desktop-6c986fc06e-2688.webp 2688w, ./uploads/imagens/alliehealth-hero-desktop-6c986fc06e-3840.webp 3840w",
+      "aberturaImageWidth": 3840,
+      "aberturaImageHeight": 2160,
+      "navigationTopics": [
+        {
+          "id": "destaque-1",
+          "label": "Regras de tempo",
+          "labelEn": "Timing rules"
+        },
+        {
+          "id": "destaque-2",
+          "label": "Visão do scheduler",
+          "labelEn": "Scheduler view"
+        }
       ],
-      imageLabel: "Telas do projeto — AllieHealth",
-      resultadoPara: ["Por ser etapa de processo seletivo, não houve lançamento nem usuários reais — o resultado foi o feedback recebido diretamente da equipe."],
-      resultList: [
-        "Avaliação do design como muito positiva pelo time da AllieHealth.",
-        "Eliminação do processo não relacionada ao design, mas ao nível de inglês exigido pela vaga internacional.",
+      "situacao": [
+        "A AllieHealth, startup da área de saúde, desenvolvia uma ferramenta de escalas para comunidades de senior living: residências para pessoas acima de 65 anos, onde cuidadores contratados por hora apoiam a rotina dos moradores. Em um processo seletivo para designer, a empresa propôs um design challenge a partir de um briefing.",
+        "O briefing descrevia dois perfis. Os schedulers, da equipe administrativa, montam as escalas sem informação confiável sobre a disponibilidade dos cuidadores, o que gera falhas de cobertura e horas extras. Os caregivers costumam ter um segundo emprego, responsabilidades familiares, pouco conforto com tecnologia e muitas mudanças de última hora.",
+        "Trabalhei sozinha, a partir do briefing. Não houve pesquisa com usuários nem validação. As personas são hipóteses construídas sobre os dados fornecidos pela empresa."
       ],
-      note: "Design Challenge de processo seletivo. O case demonstra condução completa de design sob restrição de tempo, equilibrando dois perfis de usuário opostos.",
+      "tarefa": [
+        "Propor uma solução mobile para coletar e validar a disponibilidade dos caregivers para turnos regulares e adicionais, com o objetivo de reduzir horas extras e falhas de cobertura. O briefing pedia wireframes de baixa fidelidade e considerações de UX, a serem apresentados e defendidos na entrevista."
+      ],
+      "actions": [
+        {
+          "title": "Recorte do problema em duas perguntas",
+          "text": "Transformei o problema do briefing em duas perguntas que orientaram o restante do trabalho: como conseguir a confirmação de um turno adicional e como garantir que o caregiver esteja disponível no turno que confirmou. A primeira trata da capacidade extra. A segunda trata da confiabilidade da escala já montada."
+        },
+        {
+          "title": "Personas como critério de decisão",
+          "text": "Estruturei proto-personas de scheduler e caregiver a partir dos dados do briefing. Para o caregiver, elas orientaram ações binárias (aceitar ou cancelar) e alertas que funcionam sem abrir o aplicativo. Para o scheduler, orientaram a visibilidade do estado de cada turno."
+        },
+        {
+          "title": "Ecossistema por momentos e janelas de tempo",
+          "text": "Para cada pergunta, mapeei as ações do scheduler, do caregiver, do caregiver substituto e do sistema ao longo de momentos e janelas de tempo (24h, 4h, 2h, 1h). Uma linha de melhorias registrou o que o sistema precisaria oferecer: notificações push temporizadas, ranking de caregivers e um status de disponibilidade para turnos de última hora."
+        },
+        {
+          "title": "Da dúvida sobre prazos a uma premissa",
+          "text": "Nos primeiros estudos de jornada, os lembretes para convites pendentes mudavam conforme a distância até o turno (24h–12h, 12h–6h, 6h–3h). Registrei a dúvida sobre a antecedência com que o scheduler marca os turnos. Na versão seguinte, fixei uma premissa: turnos inseridos 24h antes, com 4h para resposta. Com ela, as regras de lembrete, cancelamento e substituição passaram a ter momentos definidos."
+        },
+        {
+          "title": "Disponibilidade para turnos de última hora",
+          "text": "Incluí no app do caregiver um controle \"disponível para turnos de última hora\". Ele responde à pergunta do briefing sobre capacidade extra e define quem entra no ranking quando um turno fica sem cobertura."
+        },
+        {
+          "title": "Wireframes e conceito visual",
+          "text": "Desenhei wireframes mobile para os dois perfis e um conceito em alta fidelidade: convite com contagem regressiva, notificação ao vivo na tela de bloqueio (Live Activities no iOS), card de turno que continua visível depois da confirmação, painel do scheduler por janela de turno e perfil do caregiver. Usei a tipografia Manrope e o roxo #7715F7 como cor de destaque."
+        }
+      ],
+      "highlightBlocks": [
+        {
+          "eyebrow": "Regras de tempo",
+          "title": "Quatro horas para confirmar, com a substituição preparada antes do fim do prazo",
+          "text": "Cada convite de turno abre uma janela de 4 horas. Se o caregiver aceita nas duas primeiras horas, o turno entra na escala. Se não responde, o sistema insiste em etapas: notificação push, primeiro alerta sonoro e, uma hora depois, um segundo alerta com um aviso sobre o que acontece se o turno não for confirmado.\n\nDurante os alertas, o sistema já começa a ranquear caregivers disponíveis, com critérios como horas trabalhadas no mês e distância. Quando o prazo termina, o turno é cancelado automaticamente e a substituição sugerida está pronta para o scheduler aprovar ou trocar. A decisão final continua com o scheduler. O sistema reduz o intervalo entre a falta de resposta e a nova cobertura.\n\nOs tempos são premissas do exercício, e as regras são uma proposta de design sem validação com usuários.",
+          "placeholderLabel": "Imagem em breve — Telas do caregiver na janela de 4 horas"
+        },
+        {
+          "eyebrow": "Visão do scheduler",
+          "title": "O estado de cada turno no centro do painel",
+          "text": "Parti da pergunta que o briefing atribuía ao scheduler: quais turnos estão garantidos e quais ainda dependem de resposta. Organizei a tela inicial por janela de turno (07h–15h, 15h–23h, 23h–07h). Cada janela mostra caregivers em turno, turnos confirmados, convites pendentes e substituições a aprovar.\n\nOs estados que as regras de tempo produzem no app do caregiver aparecem aqui como pendências do scheduler. Uma área de substituições reúne os turnos sem cobertura e a sugestão do sistema, que o scheduler pode seguir ou trocar.",
+          "placeholderLabel": "Imagem em breve — Painel do scheduler por janela de turno"
+        }
+      ],
+      "imageLabel": "Telas do projeto — AllieHealth",
+      "resultadoPara": [
+        "Apresentei a proposta na entrevista com a equipe da AllieHealth. Por ser um exercício de processo seletivo, não houve implementação, uso real nem validação com usuários. O trabalho se concentra na definição das regras e dos estados que conectam os dois perfis."
+      ],
+      "resultList": [
+        "Recortei o problema do briefing em duas perguntas: confirmação de turnos adicionais e confiabilidade dos turnos confirmados.",
+        "Defini regras de tempo para convite, lembretes, cancelamento automático e substituição por ranking.",
+        "Desenhei wireframes dos dois perfis e um conceito em alta fidelidade para o app do caregiver e o painel do scheduler."
+      ],
+      "note": "Design challenge de processo seletivo, feito a partir do briefing da empresa. Proposta de design, sem pesquisa, validação ou implementação."
     },
 
     genial: {
