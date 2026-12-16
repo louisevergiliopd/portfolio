@@ -677,6 +677,7 @@
       cardAreas: ["Multibrand Design System", "Validation management", "AI content automation"],
       cardSummary: {"problem": "Launch two new digital fronts, Airports (17 sites) and Mobility, in 2 months, on a legacy Adobe CMS base with fixed modules and components tied to CMS blocks. Content came from another team, and deliveries across four fronts depended on CCR's validation.", "need": "Scale the creation of desktop and mobile screens within the CMS constraints, apply content without manual entry and make validation traceable until go-live.", "solution": "I designed the 17 Airports sites and the team library in the layered multibrand Design System (tokens → core → teams → sites), defining with Engineering what to adapt and what to turn into new components. I automated content application with Gemini and Google Sheets after a per-screen pilot, and centralized validation for the four fronts in a tracker with owner, review type and history."},
       "title": "CCR Group (now Motiva)",
+    "shortTitle": "CCR Group",
       "cardImage": "./uploads/imagens/ccr-thumbcard-b60d829709-2688.webp",
       "aberturaImageUrl": "./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-3840.webp",
       "aberturaImageSrcSet": "./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-768.webp 768w, ./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-1536.webp 1536w, ./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-2688.webp 2688w, ./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-3840.webp 3840w",

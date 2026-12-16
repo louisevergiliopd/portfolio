@@ -13,14 +13,25 @@
       meta: {
         homeTitle: "Louise Vergilio — Product Designer",
         homeDescription: "Portfólio de Louise Vergilio, Product Designer em São Paulo.",
+        aboutTitle: "Sobre — Louise Vergilio",
+        aboutDescription: "Sobre Louise Vergilio, Product Designer: como trabalha e experiência.",
+      },
+      nav: {
+        main: "Principal",
+        about: "Sobre",
+        linkedin: "LinkedIn",
+        language: "Linguagem",
+        menu: "Menu",
+        backHome: "Voltar para a home",
+        openMenu: "Abrir menu",
+        closeMenu: "Fechar menu",
+        navigate: "Navegue",
       },
       home: {
         location: "Product Designer & UX/UI Designer, Brasil",
-        headline: "Produtos digitais pensados no conjunto, desenhados nos detalhes.",
+        headline: "Produtos digitais pensados\nno conjunto, desenhados\nnos detalhes.",
         intro: "Oiê, sou a Louise! Há mais de 6 anos levando ideias do primeiro problema até o produto no ar.",
-        brands: "Marcas com que já trabalhei",
         selectedProjects: "Projetos selecionados",
-        otherProjects: "Outros projetos",
         about: {
           title: "Sobre",
           statement: "Organizo a complexidade para que o próximo passo fique claro, para quem usa e para quem constrói.",
@@ -37,6 +48,7 @@
             "Design Systems e tokens",
             "Validação com stakeholders",
             "Acessibilidade em interfaces",
+            "Inteligência Artificial",
             "Handoff e QA",
           ],
         },
@@ -49,24 +61,16 @@
             { role: "UX/UI Designer", company: "Fabapp", period: "2020 — 2021" },
           ],
         },
-        viewProject: "Ver projeto completo",
-        cardProblem: "Problema",
-        cardNeed: "Necessidades",
-        cardSolution: "Solução",
-        previousProject: "Projeto anterior",
-        nextProject: "Próximo projeto",
       },
       casePage: {
-        back: "Voltar",
+        skip: "Pular para o conteúdo",
+        nextCase: "Próximo projeto",
         situation: "Situação",
         task: "Tarefa",
         action: "Ação",
         result: "Resultados",
         otherCases: "Outros projetos",
-        code: "Código",
-        viewProject: "Ver projeto",
         showcaseAlt: "Tela vitrine do case",
-        showcaseSoon: "Tela vitrine do case (em breve)",
         notFoundTitle: "Projeto não encontrado",
         notFoundText: "O endereço não corresponde a nenhum projeto deste portfólio.",
         notFoundCta: "Voltar para a home",
@@ -74,20 +78,34 @@
       footer: {
         emailCopied: "E-mail copiado com sucesso!",
         backToTop: "Voltar ao topo",
+        discover: "Conheça",
+        email: "E-mail",
+        copyEmail: "Copiar e-mail",
       },
     },
     en: {
       meta: {
         homeTitle: "Louise Vergilio — Product Designer",
         homeDescription: "Louise Vergilio’s product design portfolio: selected work, decisions and outcomes.",
+        aboutTitle: "About — Louise Vergilio",
+        aboutDescription: "About Louise Vergilio, Product Designer: approach and experience.",
+      },
+      nav: {
+        main: "Main",
+        about: "About",
+        linkedin: "LinkedIn",
+        language: "Language",
+        menu: "Menu",
+        backHome: "Back to home",
+        openMenu: "Open menu",
+        closeMenu: "Close menu",
+        navigate: "Navigate",
       },
       home: {
         location: "Product Designer & UX/UI Designer, Brazil",
-        headline: "Digital products shaped by the big picture, crafted down to the details.",
+        headline: "Digital products shaped\nby the big picture, crafted\ndown to the details.",
         intro: "Hi, I’m Louise! For 6+ years taking ideas from the first problem to the live product.",
-        brands: "Brands I’ve worked with",
         selectedProjects: "Selected work",
-        otherProjects: "More projects",
         about: {
           title: "About",
           statement: "I organize complexity so the next step is clear, for the people who use it and the people who build it.",
@@ -104,6 +122,7 @@
             "Design Systems and tokens",
             "Validation with stakeholders",
             "Accessibility in interfaces",
+            "Artificial Intelligence",
             "Handoff and QA",
           ],
         },
@@ -116,24 +135,16 @@
             { role: "UX/UI Designer", company: "Fabapp", period: "2020 — 2021" },
           ],
         },
-        viewProject: "View full case study",
-        cardProblem: "Problem",
-        cardNeed: "Needs",
-        cardSolution: "Solution",
-        previousProject: "Previous project",
-        nextProject: "Next project",
       },
       casePage: {
-        back: "Back",
+        skip: "Skip to content",
+        nextCase: "Next project",
         situation: "Context",
         task: "Challenge",
         action: "Approach",
         result: "Outcome",
         otherCases: "More projects",
-        code: "Code",
-        viewProject: "View case study",
         showcaseAlt: "Case study showcase screen",
-        showcaseSoon: "Case study showcase screen (coming soon)",
         notFoundTitle: "Project not found",
         notFoundText: "This address doesn’t match any project in this portfolio.",
         notFoundCta: "Back to home",
@@ -141,6 +152,9 @@
       footer: {
         emailCopied: "Email copied!",
         backToTop: "Back to top",
+        discover: "Get to know me",
+        email: "Email",
+        copyEmail: "Copy email",
       },
     },
   };
@@ -165,16 +179,25 @@
     return (lang || language) === "en" ? "/en/" : "/";
   }
 
+  function aboutHref(lang) {
+    if (isLocalFile || isLocalPreview) return "Sobre.dc.html" + ((lang || language) === "en" ? "?lang=en" : "");
+    return (lang || language) === "en" ? "/en/about" : "/sobre";
+  }
+
+  // A página "Sobre" tem um endereço por idioma; os caminhos limpos estão em _redirects.
+  var isAbout = /(?:^|\/)(?:sobre|about)(?:\.dc\.html|\.dc)?\/?$/i.test(window.location.pathname);
+
   function languageHref(lang) {
     var params = new URLSearchParams(window.location.search);
     var slug = params.get("case");
-    return slug ? caseHref(slug, lang) : homeHref(lang);
+    if (slug) return caseHref(slug, lang);
+    return isAbout ? aboutHref(lang) : homeHref(lang);
   }
 
   function setMeta(options) {
     options = options || {};
-    var title = options.title || get("meta.homeTitle");
-    var description = options.description || get("meta.homeDescription");
+    var title = options.title || get(isAbout ? "meta.aboutTitle" : "meta.homeTitle");
+    var description = options.description || get(isAbout ? "meta.aboutDescription" : "meta.homeDescription");
     document.documentElement.lang = language === "en" ? "en" : "pt-BR";
     document.title = title;
 
@@ -208,6 +231,8 @@
     get: get,
     caseHref: caseHref,
     homeHref: homeHref,
+    aboutHref: aboutHref,
+    isAbout: isAbout,
     languageHref: languageHref,
     setMeta: setMeta,
   };

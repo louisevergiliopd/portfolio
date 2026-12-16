@@ -84,6 +84,7 @@ var CASES = {
       cardSummary: {"problem": "Um app de investimentos focado em dividendos precisava de uma nova experiência para pessoas com diferentes níveis de conhecimento, com dados financeiros complexos e espaço para futuros produtos.", "need": "Tornar os dados financeiros legíveis para iniciantes e experientes, aplicar uma identidade própria e manter a consistência entre os fluxos.", "solution": "Desenvolvi paleta e tipografia com o time (incluindo dark mode), desenhei gráficos e hierarquia com acesso progressivo aos detalhes de cada ativo e criei interfaces e componentes para onboarding, carteira e renda, comunidade e ativos."},
       heroYear: "2023",
       title: "Ações Garantem o Futuro - AGF+",
+  shortTitle: "AGF+", // nome curto: botão de próximo case
       aberturaImageUrl: "./uploads/imagens/agf-hero-desktop-a388891b18-3840.webp",
       aberturaImageSrcSet: "./uploads/imagens/agf-hero-desktop-a388891b18-768.webp 768w, ./uploads/imagens/agf-hero-desktop-a388891b18-1536.webp 1536w, ./uploads/imagens/agf-hero-desktop-a388891b18-2688.webp 2688w, ./uploads/imagens/agf-hero-desktop-a388891b18-3840.webp 3840w",
       aberturaImageWidth: 3840,
@@ -208,6 +209,7 @@ var CASES = {
       cardAreas: ["Definição do problema", "Arquitetura da informação", "Jornada de serviço"],
       cardSummary: {"problem": "O pedido era só modernizar o visual de um site com conteúdo institucional, normativo, educativo e de serviço para três tipos de público. A navegação não mostrava onde cada pessoa acharia o que precisava, e a reclamação dependia de um formulário extenso.", "need": "Organizar o conteúdo pelo que cada público precisa encontrar ou fazer e orientar quem quer registrar uma reclamação.", "solution": "Propus ampliar o escopo para um redesign estrutural: arquitetura por intenção de uso, jornada de queixas com triagem, etapas e ajuda contextual, e UI com componentes reutilizáveis. A proposta foi aprovada internamente sem alterações."},
       "title": "Conselho Nacional de Autorregulamentação Publicitária - CONAR",
+  "shortTitle": "CONAR",
       "cardImage": "./uploads/imagens/conar-thumbcard-c0a684cfad-2688.webp",
       "subtitle": "Redesign de portal institucional · Regulação publicitária",
       tags: "Investigação e definição de problemas · Arquitetura da informação · Design de interface · IA aplicada ao design",
@@ -693,6 +695,7 @@ var CASES = {
       cardAreas: ["Design System multibrand", "Gestão de validação", "Automação de conteúdo com IA"],
       cardSummary: {"problem": "Lançar duas novas frentes digitais, Aeroportos (17 sites) e Mobilidade, em 2 meses, sobre uma base legada no Adobe CMS, com módulos fixos e componentes amarrados aos blocos do CMS. O conteúdo vinha de outro time, e as entregas de quatro frentes dependiam de validação da CCR.", "need": "Escalar a criação de telas desktop e mobile dentro das restrições do CMS, aplicar o conteúdo sem preenchimento manual e dar rastreabilidade à validação até o go-live.", "solution": "Desenhei os 17 sites de Aeroportos e a biblioteca do time no Design System multibrand em camadas (tokens → core → times → sites), definindo com Engenharia o que adaptar e o que virar componente novo. Automatizei a aplicação de conteúdo com Gemini e Google Sheets após um piloto por tela e centralizei a validação das quatro frentes num tracker com responsável, tipo de revisão e histórico."},
       "title": "Grupo CCR (atual Motiva)",
+  "shortTitle": "Grupo CCR",
       "cardImage": "./uploads/imagens/ccr-thumbcard-b60d829709-2688.webp",
       "aberturaImageUrl": "./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-3840.webp",
       "aberturaImageSrcSet": "./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-768.webp 768w, ./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-1536.webp 1536w, ./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-2688.webp 2688w, ./uploads/imagens/ccr-hero-desktop-1f5f09dc7b-3840.webp 3840w",
@@ -965,6 +968,9 @@ function getCoverType(c) {
   return "";
 }
 
-window.CASES_DATA = { ORDER, CASES, getCoverImage, getCoverType };
+// Lista "Projetos selecionados" (v4): a mesma ordem vale para a home, o footer e o próximo case.
+var SELECTED = ["conar", "ccr", "junto", "agf", "potence", "minhaxbz", "allie"];
+
+window.CASES_DATA = { ORDER, SELECTED, CASES, getCoverImage, getCoverType };
 
 }

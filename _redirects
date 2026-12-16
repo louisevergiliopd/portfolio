@@ -1,3 +1,5 @@
-/en/case/*  /Case.dc.html  200
-/case/*     /Case.dc.html  200
-/en/*       /index.html    200
+/en/case/*  /Case.dc.html   200
+/case/*     /Case.dc.html   200
+/en/about   /Sobre.dc.html  200
+/sobre      /Sobre.dc.html  200
+/en/*       /index.html     200

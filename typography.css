@@ -40,7 +40,7 @@ button:not([class*="ds-"]), [role="tab"]:not([class*="ds-"]) { border-radius: va
   font-size: var(--size-sm) !important;
   font-weight: var(--weight-heading) !important;
   line-height: var(--font-line-20); letter-spacing: .1em !important;
-  text-transform: uppercase; color: var(--color-accent) !important;
+  text-transform: uppercase; color: var(--color-ink) !important;
 }
 
 /* The 14px step is reserved for section titles and project CTAs. */

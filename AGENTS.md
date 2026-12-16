@@ -23,8 +23,7 @@ aqui nada que não possa ser lido por qualquer pessoa.
 - Site estático, sem build. Páginas: `index.html` (home) e `Case.dc.html` (todos os cases,
   via `?case=<slug>`; `_redirects` mapeia `/case/*` e `/en/*`).
 - Templates "DC": `<x-dc>`, `{{ }}`, `<sc-for>`, `<sc-if>`, `<dc-import>`; o runtime está em
-  `support.js` (React via unpkg). Fragmentos importados: `Footer.dc.html` (footer + floating bar)
-  e `ProjectList.dc.html` (outros projetos).
+  `support.js` (React via unpkg). Fragmentos importados: `Header.dc.html` e `SiteFooter.dc.html`.
 - Conteúdo: `cases-data.js` (PT, fonte única) e `cases-data.en.js` (EN, sobrescreve campo a campo).
   Textos de interface: `i18n.js`.
 - Imagens em `uploads/imagens/` (webp com srcset); ícones em `uploads/icones/`.
@@ -47,9 +46,7 @@ aqui nada que não possa ser lido por qualquer pessoa.
 - `components.css`: componentes da biblioteca, classes `ds-*` com o nome do componente no Figma
   (Button, Icon-Button, Title, Bullets-row, Text-block, Text - Ref, Header, Language switch,
   Hero-principal, Hero-caseDetail, Card-case, List item, Tabbar, Footer, Floating-bar).
-- `typography.css` e os `<style>` dentro de `index.html`/`Case.dc.html` ainda têm CSS antigo.
-  No fim do `<style>` de `Case.dc.html` há o bloco "Skin do redesign", que sobrepõe o antigo.
-  Ao mexer, preferir mover regras para `components.css` e apagar o antigo, não empilhar mais.
+- As páginas não têm `<style>` próprio: regra nova vai em `components.css`, e o CSS que deixar de ser usado é apagado.
 
 ## 4. Decisões já tomadas
 
@@ -183,11 +180,61 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
   - `color/surface-neutral` só aparece em pinturas ocultas nos componentes: não gera caixa branca.
   - Fundo das páginas: degradê de `color/state-hover` (0% até 65%, 16% no canto inferior direito) sobre
     `color/bg`. Gradiente não vira variável: é composição das duas.
-  - `tokens.css` ainda tem os valores claros: atualizar junto com a implementação da v4.
+  - **Etapa 1 (16/12): `tokens.css` já tem o tema escuro**, conferido na library. Junto, só o que a troca deixaria ilegível:
+    - SVGs de `uploads/icones/` com a cor gravada passaram de `#1A0F2E` para branco (`color/ink`).
+    - Button, Icon-Button, Tabbar e Language switch com os estados da library (hover `color/state-hover`, selecionado
+      `color/state-selected`, contorno do Icon-Button em `color/border-strong`).
+    - Destaques do case sem fundo branco; títulos de seção em `color/ink` (accent não entra em texto pequeno).
+    - Linha "Decisão" da matriz do CONAR em `color/state-hover`.
+    - Provisório: fundo branco atrás dos dois sitemaps do CONAR, que são imagens transparentes com rótulos escuros. Sai quando
+      houver arte para fundo escuro.
+  - O degradê do fundo das páginas entra com cada tela: está na home, em Sobre e no case (`.ds-page`).
   - No arquivo da v4 (16/12), as cores em hex da página Templates foram ligadas a essas variáveis. Ficaram
     fora, de propósito: as três estrelas `#D3D0D8` dentro da marca (desenho do logo), os frames de splash,
     o fundo cinza das fotos e o degradê do fundo.
-- Home: uma tela só. Apresentação à esquerda (mesmo texto do hero atual); "Projetos selecionados" à
+- **Tamanhos: só os da library (decisão de Louise, 16/12).** Os textos dos frames da v4 são camadas soltas com números digitados;
+  valem os tokens existentes: título da home 65 → 64/76 (mobile 40 → 48/56), cargo 21 → 16, introdução 18 e 15 → 16, nomes dos
+  projetos 18 → 16, títulos de seção 13 → 14/20; espaços 14 → 16, 25 → 24, 80 e 128 → 88.
+- **Etapa 2 (16/12): home pronta**, aprovada por Louise na prévia.
+  - `Header.dc.html` é o header novo, compartilhado (home e Sobre; o case entra na etapa 4). Até 1024px vira marca + hambúrguer, que
+    abre o Menu (`<dialog>` nativo: foco preso, Esc fecha).
+  - Lista: ordem em `CASES_DATA.SELECTED` (`cases-data.js`), a mesma que vale para o footer e o próximo case. O hover também funciona
+    com foco de teclado. A lista é apoiada na base: o item aberto cresce para cima. Em tela baixa a prévia encolhe para não criar
+    rolagem, e some abaixo de 720px de altura.
+  - As quebras de linha do título ficam no `i18n.js` (`\n`) e valem a partir de 1346px; abaixo disso o texto quebra sozinho.
+  - Efeito de ruído (NOISE) dos itens e do menu não foi aplicado: não tem token.
+  - Saíram da home o CSS antigo (hero, cards, faixa de logos) e o teste do PostHog. `other-projects.js` e `cover-scroll.js` não são
+    mais carregados pela home.
+- **Etapa 3 (16/12): página Sobre e footer novo prontos**, aprovados por Louise na prévia.
+  - `Sobre.dc.html`, endereços `/sobre` e `/en/about` (`_redirects`). Mesma grade da home (494 em 1440, 741 em 1920); o conteúdo
+    ocupa a primeira tela e o footer vem depois. Sem frame de 1920: usa os mesmos espaços da home nesse tamanho.
+  - `SiteFooter.dc.html` é o footer novo. Fora do case lista todos os projetos; com `?case=` na URL, todos menos o atual. Em
+    "Conheça", o E-mail copia o endereço e avisa ao lado.
+  - Header com `sticky="{{ true }}"` acompanha o scroll e vira Header-scroll: `color/backdrop` com desfoque e seta que leva à home.
+    No mobile muda só o fundo, sem a seta (não há frame).
+  - Linhas de Experiência com 32 de recuo e o título com 24, como no frame.
+  - O bloco Sobre tem divider embaixo, no desktop e no mobile (pedido de Louise em 16/12; os frames ainda não mostram).
+- **Etapa 4 (16/12): página de case pronta**, aprovada por Louise na prévia.
+  - `Case.dc.html` foi reescrito: sem `<style>` próprio (tudo em `components.css`, `.ds-case*`, `.ds-navigate*`, `.ds-tab*`) e sem
+    `typography.css`. Textos e imagens comparados com a versão anterior nos cases, em PT e EN: iguais.
+  - Um molde só para todos os destaques: `highlightData()` transforma os dados em título, texto e painéis. Conteúdo novo entra ali,
+    nunca como marcação de um case.
+  - "Navegue": lateral de 339 (363 a partir de 1680px, para alinhar com o footer), fixa no scroll. Usa o nome curto de
+    `navigationTopics`; sem ele, o título do destaque. Agora lista também o segundo destaque. A seção atual fica em peso 600 (não há
+    frame). Até 1024px as âncoras ficam no Menu.
+  - Próximo case: ordem de `SELECTED`; depois do AllieHealth volta ao CONAR. O botão usa `shortTitle` (CONAR, Grupo CCR, AGF+), porque
+    o nome completo não cabe; o leitor de tela recebe o nome completo. No mobile fica no fim da página, antes do footer.
+  - Header do case: seta para a home desde o topo no desktop (`back`). No mobile não há seta, como no frame.
+  - Tabbar no mobile: pílula com contorno, que rola até a borda da tela.
+  - Footer mobile: o ano aparece no case e não aparece em Sobre, como nos frames.
+  - Saíram: `Footer.dc.html` (floating bar), `ProjectList.dc.html` e "Outros projetos" no case (o footer lista os projetos).
+  - O evento `case_section_navigation` do PostHog continua, com `navigation_position` igual a `sidebar` ou `menu`.
+- **Etapa 5 (16/12): splash com as cores novas pronta**, aprovada por Louise na prévia. Só mudou a cor, em `splash.css`: o cinza-claro
+  virou accent. Animação, tempos, foto e sequência iguais; como a sequência termina na cor da primeira etapa, a última também é accent.
+  Os dois valores ficam escritos em `splash.css` porque a splash aparece antes de o `tokens.css` carregar.
+- Prévia de imagem no hover da lista: é a abertura do case (`aberturaImageUrl`), a mesma arte do frame do CONAR; os 7
+  projetos da lista têm uma.
+- Home: uma tela só, **sem footer** (confirmado por Louise em 16/12). Apresentação à esquerda (mesmo texto do hero atual); "Projetos selecionados" à
   direita, em lista. No hover o item abre os 3 bullets (`cardAreas`) e uma prévia de imagem. Saíram da
   home, de propósito: faixa de logos, cards Problema/Necessidades/Solução, Sobre, Experiência e
   "Outros projetos". No mobile, card exclusivo, sem foto e sem hover (bullets sempre visíveis).
@@ -204,6 +251,11 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
 - Splash: nova cor da primeira etapa (fundo accent, nome em `#1A0F2E`); etapa escura com o nome em
   accent. Nos dois casos o contraste é 3,64:1, o que só serve para texto grande (é o caso).
 - Bullets de Minha XBZ e AllieHealth nos frames são marcação: usar os de `cases-data.js`.
+- Decisões de Louise (16/12), todas implementadas:
+  - E-mail (copiar) entra em "Conheça", no footer, junto de Sobre e LinkedIn; os frames não mostram (feito na etapa 3).
+  - Floating bar sai no desktop e no mobile (feito na etapa 4; a lateral "Navegue" a substitui).
+  - Mobile: botão de próximo case na página do case, igual ao da lateral "Navegue"; os frames não mostram (feito na etapa 4).
+  - Bauducco, Genial e Fabi saem da home (feito na etapa 2). O teste "Outros projetos" do PostHog termina, sem substituto.
 
 ## 5. Pendências
 
@@ -214,7 +266,8 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
 - Renomear no Figma os ícones com nome do Iconify (`akar-icons:arrow-right` → `icon/arrow-right`).
 - Conectar o Netlify ao GitHub (deploy da `main` + prévias por branch).
 - Limpar CSS antigo e aliases do LEGADO conforme os componentes forem redesenhados.
-- `cover-scroll.js` não tem mais alvo (era a animação das capas antigas).
+- `cover-scroll.js`, `other-projects.js` e `ORDER` (em `cases-data.js`) não são mais usados por nenhuma página: apagar na limpeza.
+  `typography.css` só é carregado pela home e por Sobre; conferir se ainda tem efeito e apagar.
 - Logo da Bauducco fora da faixa de logos da home desde 10/12 (era imagem e a cor não batia com os outros). Louise vai enviar o
   SVG; quando chegar, voltar em `index.html` (símbolo `logo-bauducco` e um `<li>` por grupo `.proof__group`, são 4).
 - Auditoria de 08/12 em `_internal/Auditoria-Figma-2026-12-08-rodada2.md`. Falta cobrir versão
@@ -222,13 +275,9 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
   próprio; no card a imagem fica grande em 1024px de largura).
 - Tracking do título do hero do case no mobile: −1,92 em 32px (−6%; no desktop é −3%). Sugerido
   −0,96; aguarda decisão de Louise (o token nasce no Figma).
-- Em `Case.dc.html`, os ramos `highlightSecondary`, `ImageBlocks`, o de vídeo (`situacaoVideoUrl`,
-  vazio em todos os cases) e componentes antigos não são usados por nenhum case: remover na limpeza.
-  Se um vídeo voltar, precisa de alternativa textual (`aria-label` ou legenda).
+- Se um vídeo voltar a um case, precisa de alternativa textual (`aria-label` ou legenda).
 - Refazer a checagem básica de acessibilidade (teclado, foco visível com o accent, tabs, leitor de tela)
   no site redesenhado; a de 30/10 era da interface antiga e foi descartada.
-- Os seletores `.case-conar` e `.case-agf` em `Case.dc.html` não têm mais efeito
-  (`caseClass` é fixo): remover na limpeza do CSS antigo.
 - Zoom do AGF+: funciona nos testes; Louise relatou comportamento estranho na prévia, ainda sem
   descrição do problema.
 

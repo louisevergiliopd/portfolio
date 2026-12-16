@@ -5,7 +5,8 @@ html.lv-splash-active body {
 }
 
 .lv-splash {
-  --lv-splash-light: #D3D0D8;
+  /* Mesmos valores de color/accent e color/bg. Repetidos aqui porque a splash aparece antes de o tokens.css carregar. */
+  --lv-splash-accent: #DA016A;
   --lv-splash-dark: #1A0F2E;
   /* Exemplo de 1920 px: nome com 635 px = 4,055vw de corpo; reduzido em 20 % (3,244vw, mínimo 20,8 px). */
   --lv-splash-size: max(3.244vw, 20.8px);
@@ -14,7 +15,7 @@ html.lv-splash-active body {
   z-index: 2147483000;
   overflow: hidden;
   contain: strict;
-  background: var(--lv-splash-light);
+  background: var(--lv-splash-accent);
 }
 
 .lv-splash__layer {
@@ -26,9 +27,9 @@ html.lv-splash-active body {
   overflow: hidden;
 }
 
-.lv-splash__layer[data-state="light"] { background: var(--lv-splash-light); color: var(--lv-splash-dark); }
+.lv-splash__layer[data-state="light"] { background: var(--lv-splash-accent); color: var(--lv-splash-dark); }
 .lv-splash__layer[data-state="photo"] { background: #D1D1D1; color: var(--lv-splash-dark); }
-.lv-splash__layer[data-state="dark"]  { background: var(--lv-splash-dark); color: var(--lv-splash-light); }
+.lv-splash__layer[data-state="dark"]  { background: var(--lv-splash-dark); color: var(--lv-splash-accent); }
 
 /* Camadas seguintes começam escondidas; a máscara (splash.js) as revela. */
 .lv-splash__layer + .lv-splash__layer {

@@ -9,16 +9,19 @@
 
 :root {
   /* ---------- 1. Figma: color ---------- */
-  --color-bg: #F9F9FB;
-  --color-ink: #1A0F2E;
-  --color-accent: #DA016A;
-  --color-border: #E0DEE3;
+  --color-bg: #1A0F2E;
+  --color-ink: #FFFFFF;             /* única cor clara de texto */
+  --color-accent: #DA016A;          /* nunca em texto pequeno sobre color/bg (3,64:1) */
+  --color-border-strong: #E0DEE3;
   --color-surface-neutral: #FFFFFF;
-  --color-state-selected: var(--color-border);
   --opacity-floating: 80;   /* % no Figma */
-  --opacity-backdrop: 48;   /* % no Figma */
-  --color-surface-opacity: rgb(249 249 251 / .8);  /* color/bg a opacity/floating */
-  --color-backdrop: rgb(26 15 46 / .48);           /* color/ink a opacity/backdrop */
+  --opacity-backdrop: 72;   /* % no Figma */
+  --opacity-subtle: 16;     /* % no Figma */
+  --color-border: rgb(224 222 227 / .16);          /* color/border-strong a opacity/subtle */
+  --color-state-selected: var(--color-accent);
+  --color-state-hover: rgb(218 1 106 / .16);       /* color/accent a opacity/subtle */
+  --color-surface-opacity: rgb(26 15 46 / .8);     /* color/bg a opacity/floating */
+  --color-backdrop: rgb(26 15 46 / .72);           /* color/bg a opacity/backdrop */
 
   /* ---------- 2. Figma: space e layout ---------- */
   --space-0: 0px;
@@ -97,15 +100,15 @@
   --color-divider: var(--color-border);
   --color-white: var(--color-surface-neutral);
   --color-neutral: var(--color-border);              /* logos: decisão 06/12 */
-  --color-image-placeholder: var(--color-surface-neutral);
+  --color-image-placeholder: var(--color-border);
   --color-glass: var(--color-surface-opacity);
-  --color-hover: var(--color-state-selected);
+  --color-hover: var(--color-state-hover);
   --c-ink: var(--color-ink);
   --c-ink-soft: var(--color-ink);
   --c-ink-mute: var(--color-ink);
   --c-line: var(--color-border);
   --c-bg: var(--color-bg);
-  --c-logo: var(--color-border);
+  --c-logo: var(--color-border-strong);
 
   --radius-image: var(--radius-media);
   --radius-card: var(--radius-media);

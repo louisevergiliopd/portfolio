@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.protocol!=="file:"){var base=document.createElement("base");base.href="/";document.head.appendChild(base)}</script>
+<script src="./i18n.js"></script>
+<script src="./support.js?v=20261030-footer-refresh"></script>
+</head>
+<body>
+<x-dc>
+
+<header class="{{ headerClass }}" data-scrolled="{{ scrolled }}" data-om-label="Header">
+  <div class="ds-header__start">
+  <a class="ds-header__home" href="{{ homeHref }}" aria-label="{{ nav.backHome }}"><img src="./uploads/icones/arrow-left.svg" width="20" height="20" alt=""></a>
+  <a class="ds-brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img class="ds-brand__flower" src="./uploads/icones/flower.svg" width="29" height="29" alt=""><picture><source media="(max-width: 1024px)" srcset="./uploads/icones/brand-mobile.svg?v=3" width="126" height="24"><img src="./uploads/icones/brand.svg?v=3" width="153" height="24" alt=""></picture></a>
+  </div>
+  <nav class="ds-header__nav" aria-label="{{ nav.main }}">
+    <a class="ds-nav-link" href="{{ aboutHref }}" aria-current="{{ aboutCurrent }}">{{ nav.about }}</a>
+    <a class="ds-nav-link" href="https://www.linkedin.com/in/louisevergilio/" target="_blank" rel="noopener noreferrer" onClick="{{ trackHeaderLinkedIn }}">{{ nav.linkedin }}</a>
+  </nav>
+  <nav class="ds-language ds-header__language" aria-label="{{ nav.language }}">
+    <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR" lang="pt-BR">PT</a>
+    <span class="ds-language__separator" aria-hidden="true"></span>
+    <a href="{{ enHref }}" aria-current="{{ enCurrent }}" hreflang="en" lang="en">EN</a>
+  </nav>
+  <button type="button" class="ds-header__toggle ds-menu-open" aria-label="{{ nav.openMenu }}" aria-haspopup="dialog" onClick="{{ openMenu }}"><img src="./uploads/icones/menu.svg" width="24" height="24" alt=""></button>
+
+  <dialog class="ds-menu" aria-label="{{ nav.menu }}" onClick="{{ closeOnBackdrop }}">
+    <div class="ds-menu__header"><button type="button" class="ds-header__toggle" aria-label="{{ nav.closeMenu }}" onClick="{{ closeMenu }}"><img src="./uploads/icones/close.svg" width="24" height="24" alt=""></button></div>
+    <div class="{{ menuBodyClass }}">
+      <sc-if value="{{ hasSections }}" hint-placeholder-val="{{ false }}">
+        <nav class="ds-menu__sections" aria-labelledby="menu-navegue">
+          <h2 class="ds-title" id="menu-navegue">{{ nav.navigate }}</h2>
+          <ul><sc-for list="{{ sections }}" as="s"><li><a href="{{ s.href }}" data-section="{{ s.id }}" aria-current="{{ s.current }}" onClick="{{ goToSection }}">{{ s.label }}</a></li></sc-for></ul>
+        </nav>
+      </sc-if>
+      <nav aria-label="{{ nav.main }}">
+        <a class="ds-menu__link" href="{{ aboutHref }}" aria-current="{{ aboutCurrent }}"><span class="ds-title">{{ nav.about }}</span><img src="./uploads/icones/arrow-up-right-20.svg" width="20" height="20" alt=""></a>
+        <a class="ds-menu__link" href="https://www.linkedin.com/in/louisevergilio/" target="_blank" rel="noopener noreferrer" onClick="{{ trackMenuLinkedIn }}"><span class="ds-title">{{ nav.linkedin }}</span><img src="./uploads/icones/arrow-up-right-20.svg" width="20" height="20" alt=""></a>
+      </nav>
+      <div class="ds-menu__language">
+        <span class="ds-title" aria-hidden="true">{{ nav.language }}</span>
+        <nav class="ds-language" aria-label="{{ nav.language }}">
+          <a href="{{ ptHref }}" aria-current="{{ ptCurrent }}" hreflang="pt-BR" lang="pt-BR">PT</a>
+          <span class="ds-language__separator" aria-hidden="true"></span>
+          <a href="{{ enHref }}" aria-current="{{ enCurrent }}" hreflang="en" lang="en">EN</a>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+</header>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;64&quot;},&quot;sticky&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;back&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;sections&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Array&lt;{ id: string; label: string; href: string; current?: string }&gt;&quot;},&quot;onSection&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string) =&gt; void&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scrolled: false };
+    // <dialog> nativo: foco preso no menu, Esc fecha e o foco volta para o botão.
+    this.menu = () => document.querySelector(".ds-menu");
+    this.openMenu = () => { const menu = this.menu(); if (menu && !menu.open) menu.showModal(); };
+    this.closeMenu = () => { const menu = this.menu(); if (menu && menu.open) menu.close(); };
+    this.closeOnBackdrop = (event) => { if (event.target === event.currentTarget) this.closeMenu(); };
+    // Âncora do case: fecha o menu e deixa o navegador rolar até a seção.
+    this.goToSection = (event) => { this.closeMenu(); this.props.onSection?.(event.currentTarget.dataset.section); };
+    this.trackLinkedIn = (position) => {
+      const i18n = window.PORTFOLIO_I18N;
+      const slug = new URLSearchParams(window.location.search).get("case");
+      try {
+        window.posthog && window.posthog.capture("contact_click", {
+          method: "linkedin", action: "open_linkedin", contact_position: position,
+          page_type: slug ? "case" : i18n.isAbout ? "about" : "home", case: slug || null,
+          language: i18n.language, contact_tracking_version: "2026-10-21.1",
+        }, { transport: "sendBeacon", send_instantly: true });
+      } catch (e) {}
+    };
+    this.trackHeaderLinkedIn = () => this.trackLinkedIn("header");
+    this.trackMenuLinkedIn = () => this.trackLinkedIn("menu");
+  }
+
+  componentDidMount() {
+    // O menu só existe até 1024px: ao passar para o desktop com ele aberto, fecha.
+    this._desktop = window.matchMedia("(min-width: 1025px)");
+    this._desktop.addEventListener("change", this.closeMenu);
+    // Com "sticky" o header acompanha o scroll e, depois do primeiro movimento, vira o estado Header-scroll.
+    if (!this.props.sticky) return;
+    this._onScroll = () => {
+      const scrolled = window.scrollY > 0;
+      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+  }
+
+  componentWillUnmount() {
+    this._desktop?.removeEventListener("change", this.closeMenu);
+    if (this._onScroll) window.removeEventListener("scroll", this._onScroll);
+  }
+
+  renderVals() {
+    const i18n = window.PORTFOLIO_I18N;
+    return {
+      nav: i18n.messages.nav,
+      // "back": a seta para a home aparece desde o topo (case); sem ele, só depois do scroll (Sobre).
+      headerClass: "ds-header" + (this.props.sticky ? " ds-header--sticky" : "") + (this.props.back ? " ds-header--back" : ""),
+      hasSections: !!this.props.sections?.length, sections: this.props.sections || [], goToSection: this.goToSection,
+      menuBodyClass: this.props.sections?.length ? "ds-menu__body ds-menu__body--case" : "ds-menu__body",
+      scrolled: this.state.scrolled ? "true" : undefined,
+      homeHref: i18n.homeHref(), aboutHref: i18n.aboutHref(),
+      aboutCurrent: i18n.isAbout ? "page" : undefined,
+      ptHref: i18n.languageHref("pt"), enHref: i18n.languageHref("en"),
+      ptCurrent: i18n.language === "pt" ? "page" : undefined,
+      enCurrent: i18n.language === "en" ? "page" : undefined,
+      openMenu: this.openMenu, closeMenu: this.closeMenu, closeOnBackdrop: this.closeOnBackdrop,
+      trackHeaderLinkedIn: this.trackHeaderLinkedIn, trackMenuLinkedIn: this.trackMenuLinkedIn,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.protocol!=="file:"){var base=document.createElement("base");base.href="/";document.head.appendChild(base)}</script>
+<script src="./i18n.js"></script>
+<script src="./cases-data.js"></script>
+<script src="./cases-data.en.js"></script>
+<script src="./support.js?v=20261030-footer-refresh"></script>
+</head>
+<body>
+<x-dc>
+
+<footer class="ds-site-footer" data-om-label="Footer">
+  <div class="ds-site-footer__brand">
+    <a class="ds-brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img src="./uploads/icones/flower.svg" width="29" height="29" alt=""><img src="./uploads/icones/brand.svg?v=3" width="153" height="24" alt=""></a>
+    <span class="ds-site-footer__year">{{ year }}</span>
+  </div>
+  <nav class="ds-site-footer__group" aria-labelledby="footer-projetos">
+    <h2 class="ds-title" id="footer-projetos">{{ projectsTitle }}</h2>
+    <ul class="ds-site-footer__links"><sc-for list="{{ projects }}" as="p" hint-placeholder-count="7"><li><a class="ds-footer-link" href="{{ p.href }}">{{ p.title }}</a></li></sc-for></ul>
+  </nav>
+  <nav class="ds-site-footer__group" aria-labelledby="footer-conheca">
+    <h2 class="ds-title" id="footer-conheca">{{ footer.discover }}</h2>
+    <ul class="ds-site-footer__links">
+      <li><a class="ds-footer-link" href="{{ aboutHref }}" aria-current="{{ aboutCurrent }}">{{ nav.about }}</a></li>
+      <li><a class="ds-footer-link" href="https://www.linkedin.com/in/louisevergilio/" target="_blank" rel="noopener noreferrer" onClick="{{ trackLinkedIn }}">{{ nav.linkedin }}</a></li>
+      <li class="ds-site-footer__email"><button type="button" class="ds-footer-link" aria-label="{{ footer.copyEmail }}" onClick="{{ copyEmail }}"><span>{{ footer.email }}</span><img src="./uploads/icones/copy.svg" width="20" height="20" alt=""></button><span class="ds-site-footer__status" role="status">{{ emailStatus }}</span></li>
+    </ul>
+  </nav>
+  <button class="ds-icon-button ds-site-footer__top" type="button" aria-label="{{ footer.backToTop }}" onClick="{{ backToTop }}"><img src="./uploads/icones/arrow-up.svg" width="24" height="24" alt=""></button>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;444&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { emailCopied: false };
+    this.currentCase = () => new URLSearchParams(window.location.search).get("case");
+    this.capture = (name, method, extra) => {
+      const i18n = window.PORTFOLIO_I18N;
+      const slug = this.currentCase();
+      try {
+        window.posthog && window.posthog.capture(name, {
+          method, action: method === "email" ? "copy_email" : "open_linkedin", contact_position: "footer",
+          page_type: slug ? "case" : i18n.isAbout ? "about" : "home", case: slug || null,
+          language: i18n.language, contact_tracking_version: "2026-10-21.1", ...extra,
+        }, { transport: "sendBeacon", send_instantly: true });
+      } catch (e) {}
+    };
+    this.trackLinkedIn = () => this.capture("contact_click", "linkedin");
+    this.copyEmail = () => {
+      this.capture("contact_click", "email");
+      const email = "louisevergilio@gmail.com";
+      const copied = (copyMethod) => {
+        this.capture("contact_email_copied", "email", { copy_method: copyMethod });
+        this.setState({ emailCopied: true });
+        clearTimeout(this._copyTimeout);
+        this._copyTimeout = setTimeout(() => this.setState({ emailCopied: false }), 2500);
+      };
+      const fallbackCopy = () => {
+        const focused = document.activeElement;
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.cssText = "position:fixed;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        let success = false;
+        try { success = document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        focused?.focus?.({ preventScroll: true });
+        if (success) copied("exec_command");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(() => copied("clipboard_api"), fallbackCopy);
+      else fallbackCopy();
+    };
+    this.backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  componentWillUnmount() { clearTimeout(this._copyTimeout); }
+
+  renderVals() {
+    const i18n = window.PORTFOLIO_I18N;
+    const data = window.CASES_DATA || { SELECTED: [], CASES: {} };
+    const current = this.currentCase();
+    return {
+      nav: i18n.messages.nav, footer: i18n.messages.footer,
+      homeHref: i18n.homeHref(), aboutHref: i18n.aboutHref(),
+      aboutCurrent: i18n.isAbout ? "page" : undefined,
+      year: new Date().getFullYear(),
+      projectsTitle: i18n.messages.casePage.otherCases,
+      // Fora do case, todos os projetos; no case, todos menos o atual.
+      projects: data.SELECTED.filter((slug) => data.CASES[slug] && slug !== current)
+        .map((slug) => ({ title: data.CASES[slug].title, href: i18n.caseHref(slug) })),
+      emailStatus: this.state.emailCopied ? i18n.messages.footer.emailCopied : "",
+      trackLinkedIn: this.trackLinkedIn, copyEmail: this.copyEmail, backToTop: this.backToTop,
+    };
+  }
+}
+</script>
+</body>
+</html>
