@@ -169,14 +169,18 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
 - **Só tema escuro (16/12).** A library foi evoluída, não substituída (versão salva antes:
   "v3 — site no ar (10/12/2026)"). Variáveis na "Portfólio - Library":
   - Valor substituído, nome mantido: `color/bg` = `#1A0F2E`; `color/ink` = `#FFFFFF` (única cor clara de texto, decisão de Louise; a v4 misturava `#FFFFFF` e `#F9F9FB`); `color/border` =
-    `color/border-strong` a `opacity/subtle` (16%); `color/state-selected` → `color/border-strong` (mantém o
-    visual atual dos componentes); `color/backdrop` = `color/bg` a `opacity/backdrop`, que passou de 48 para 72.
+    `color/border-strong` a `opacity/subtle` (16%); `color/state-selected` → `color/accent`; `color/backdrop` = `color/bg` a `opacity/backdrop`, que passou de 48 para 72.
   - Criadas: `color/border-strong` (`#E0DEE3`), `color/state-hover` (`color/accent` a `opacity/subtle`),
     `opacity/subtle` (16). Não existe cor de texto secundária: overline e introdução também usam `color/ink`
     (os `#D3D0D8` dos frames da v4 viram branco).
   - Sem mudança: `color/accent`, `color/surface-neutral` (branco: ícones sobre botões cheios),
     `color/surface-opacity` (agora `#1A0F2E` a 80%, só na Floating-bar, que sai na v4).
   - Icon-Button: traço religado de `color/border` para `color/border-strong`.
+  - Componentes ajustados à v4: Button Default com contorno accent e label branca; Select e Icon-Button
+    Selected com contorno igual ao fundo; Button ganhou `State=Hover` (`color/state-hover`); Tabbar com
+    botões sem contorno e labels brancas; separador do Language switch em `color/border-strong`. O idioma
+    ativo usa a variante `.Language-button/Type=Hover` (nome antigo; na prática é o selecionado).
+  - `color/surface-neutral` só aparece em pinturas ocultas nos componentes: não gera caixa branca.
   - Fundo das páginas: degradê de `color/state-hover` (0% até 65%, 16% no canto inferior direito) sobre
     `color/bg`. Gradiente não vira variável: é composição das duas.
   - `tokens.css` ainda tem os valores claros: atualizar junto com a implementação da v4.
