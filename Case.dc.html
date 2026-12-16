@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(location.protocol!=="file:"){var base=document.createElement("base");base.href="/";document.head.appendChild(base)}</script>
 <script src="./i18n.js?v=20261216-v4-case"></script>
+<script src="./contact.js?v=20261216-v4-mobile"></script>
 <script src="./analytics.js?v=20261021-1"></script>
 <script src="./support.js?v=20261030-footer-refresh"></script>
 <script src="./case-engagement.js?v=20261106-valid-case" defer></script>
@@ -13,7 +14,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./tokens.css?v=20261216-v4-home">
-<link rel="stylesheet" href="./components.css?v=20261216-v4-divider">
+<link rel="stylesheet" href="./components.css?v=20261216-v4-mobile">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
@@ -61,14 +62,18 @@
   </sc-if>
 
   <div class="ds-case-body">
-    <!-- Navegue: acompanha o scroll. Até 1024px, as âncoras ficam no Menu e o próximo case no fim da página. -->
+    <!-- Navegue: acompanha o scroll. Até 1024px, as âncoras ficam no Menu e os próximos cases no fim da página. -->
     <aside class="ds-navigate" data-om-label="Navegue">
       <div class="ds-navigate__inner">
         <nav class="ds-navigate__nav" aria-labelledby="navegue">
           <h2 class="ds-title" id="navegue">{{ nav.navigate }}</h2>
           <ul class="ds-navigate__links"><sc-for list="{{ sections }}" as="s" hint-placeholder-count="5"><li><a class="ds-navigate__link" href="{{ s.href }}" data-section="{{ s.id }}" aria-current="{{ s.current }}" onClick="{{ trackSidebarSection }}">{{ s.label }}</a></li></sc-for></ul>
         </nav>
-        <a class="ds-button ds-next-case" href="{{ nextHref }}" aria-label="{{ nextLabel }}"><span>{{ nextName }}</span><img src="./uploads/icones/arrow-right.svg" width="24" height="24" alt=""></a>
+        <a class="ds-button ds-next-case" href="{{ nextHref }}" aria-label="{{ nextLabel }}"><span>{{ nextName }}</span><img src="./uploads/icones/arrow-right.svg?v=4" width="24" height="24" alt=""></a>
+        <div class="ds-navigate__contact">
+          <button type="button" class="ds-navigate__email" onClick="{{ copyEmail }}"><span>{{ footer.copyEmail }}</span><img src="./uploads/icones/copy.svg?v=4" width="24" height="24" alt=""></button>
+          <span class="ds-site-footer__status" role="status">{{ emailStatus }}</span>
+        </div>
       </div>
     </aside>
 
@@ -159,7 +164,18 @@
         <sc-if value="{{ note }}"><p class="ds-case-note">{{ note }}</p></sc-if>
       </section>
 
-      <div class="ds-case-next"><a class="ds-button ds-next-case" href="{{ nextHref }}" aria-label="{{ nextLabel }}"><span>{{ nextName }}</span><img src="./uploads/icones/arrow-right.svg" width="24" height="24" alt=""></a></div>
+      <!-- Até 1024px: os 3 próximos cases, com o mesmo card da home. No desktop, o próximo fica na lateral. -->
+      <section class="ds-case-next" aria-labelledby="outros-projetos" data-om-label="Outros projetos">
+        <h2 class="ds-title ds-projects__title" id="outros-projetos">{{ labels.otherCases }}</h2>
+        <ul class="ds-projects__list"><sc-for list="{{ nextProjects }}" as="p" hint-placeholder-count="3">
+          <li><a class="ds-project" href="{{ p.href }}">
+            <span class="ds-project__row"><h3 class="ds-project__name">{{ p.title }}</h3><img src="./uploads/icones/arrow-up-right-20.svg" width="20" height="20" alt=""></span>
+            <div class="ds-project__details"><div class="ds-project__details-inner">
+              <ul class="ds-bullets ds-project__bullets"><sc-for list="{{ p.areas }}" as="a"><li>{{ a }}</li></sc-for></ul>
+            </div></div>
+          </a></li>
+        </sc-for></ul>
+      </section>
     </div>
   </div>
 
@@ -184,7 +200,7 @@ class Component extends DCLogic {
     // Identificador pedido no endereço que não existe na base: mostra "não encontrado" e não conta como abertura.
     this.state = {
       slug, notFound: !Object.prototype.hasOwnProperty.call(this.CASES, slug),
-      tabs: {}, section: null,
+      tabs: {}, section: null, emailCopied: false,
       heroZoomDesktop: !window.matchMedia("(max-width: 1024px)").matches,
       heroZoomActive: false, heroZoomLoading: false, heroZoomError: false,
     };
@@ -197,6 +213,11 @@ class Component extends DCLogic {
     }, { transport: "sendBeacon", send_instantly: true });
     this.trackSidebarSection = (event) => this.trackSection(event.currentTarget.dataset.section, "sidebar");
     this.trackMenuSection = (section) => this.trackSection(section, "menu");
+    this.copyEmail = () => window.PORTFOLIO_CONTACT.copyEmail("sidebar", () => {
+      this.setState({ emailCopied: true });
+      clearTimeout(this._copyTimeout);
+      this._copyTimeout = setTimeout(() => this.setState({ emailCopied: false }), 2500);
+    });
   }
 
   selectTab(highlight, index) { this.setState({ tabs: { ...this.state.tabs, [highlight]: index } }); }
@@ -417,15 +438,18 @@ class Component extends DCLogic {
       { id: "resultados", label: labels.result },
     ].map((s) => ({ ...s, href: here + s.id, current: s.id === this.state.section ? "location" : undefined }));
     // Próximo case: ordem da lista da home; depois do último, volta ao primeiro.
-    const next = this.SELECTED[(this.SELECTED.indexOf(slug) + 1) % this.SELECTED.length];
+    const following = [1, 2, 3].map((n) => this.SELECTED[(this.SELECTED.indexOf(slug) + n) % this.SELECTED.length]);
+    const next = following[0];
     const nextCase = this.CASES[next] || {};
 
     return {
-      labels, nav: i18n.messages.nav, homeHref: i18n.homeHref(), skipHref: here + "case-content",
+      labels, nav: i18n.messages.nav, footer: i18n.messages.footer, homeHref: i18n.homeHref(), skipHref: here + "case-content",
       caseFound: !notFound, caseNotFound: notFound,
       sections, highlights,
       trackSidebarSection: this.trackSidebarSection, trackMenuSection: this.trackMenuSection,
       nextHref: i18n.caseHref(next), nextName: nextCase.shortTitle || nextCase.title, nextLabel: labels.nextCase + ": " + nextCase.title,
+      nextProjects: following.filter((key) => this.CASES[key]).map((key) => ({ title: this.CASES[key].title, href: i18n.caseHref(key), areas: this.CASES[key].cardAreas || [] })),
+      copyEmail: this.copyEmail, emailStatus: this.state.emailCopied ? i18n.messages.footer.emailCopied : "",
       title: c.title, heroYear: c.heroYear || "",
       heroAreaItems: c.cardAreas?.length ? c.cardAreas : (c.tags || "").split(" · "),
       hasAbertura: !!c.aberturaImageUrl, aberturaImageUrl: c.aberturaImageUrl, aberturaImageSrcSet: c.aberturaImageSrcSet,
@@ -509,6 +533,7 @@ class Component extends DCLogic {
     this._heroZoomActive = false;
     this._heroZoomLoadId = (this._heroZoomLoadId || 0) + 1;
     cancelAnimationFrame(this._frame);
+    clearTimeout(this._copyTimeout);
     window.removeEventListener("resize", this._resizeHeroZoom);
     window.removeEventListener("resize", this._onScroll);
     window.removeEventListener("scroll", this._onScroll);

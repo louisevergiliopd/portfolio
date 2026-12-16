@@ -223,12 +223,19 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
     `navigationTopics`; sem ele, o título do destaque. Agora lista também o segundo destaque. A seção atual fica em peso 600 (não há
     frame). Até 1024px as âncoras ficam no Menu.
   - Próximo case: ordem de `SELECTED`; depois do AllieHealth volta ao CONAR. O botão usa `shortTitle` (CONAR, Grupo CCR, AGF+), porque
-    o nome completo não cabe; o leitor de tela recebe o nome completo. No mobile fica no fim da página, antes do footer.
+    o nome completo não cabe; o leitor de tela recebe o nome completo.
   - Header do case: seta para a home desde o topo no desktop (`back`). No mobile não há seta, como no frame.
   - Tabbar no mobile: pílula com contorno, que rola até a borda da tela.
   - Footer mobile: o ano aparece no case e não aparece em Sobre, como nos frames.
   - Saíram: `Footer.dc.html` (floating bar), `ProjectList.dc.html` e "Outros projetos" no case (o footer lista os projetos).
   - O evento `case_section_navigation` do PostHog continua, com `navigation_position` igual a `sidebar` ou `menu`.
+- **Ajustes no case depois da publicação (16/12)**, aprovados por Louise na prévia:
+  - Mobile e tablet: depois de Resultados, a seção "Outros projetos" com 3 cards iguais aos da home, no lugar do botão de próximo case.
+    São os 3 seguintes na ordem de `SELECTED`, voltando ao começo da lista. No desktop o próximo case continua na lateral.
+  - Desktop: "Copiar e-mail" na lateral "Navegue", embaixo do próximo case; o aviso de copiado aparece embaixo dele.
+  - Copiar e-mail mora em `contact.js`, usado pelo footer e pela lateral (`contact_position` igual a `footer` ou `sidebar` no PostHog).
+  - Ícones que mudaram de cor são chamados com `?v=4`. Ao mudar o desenho ou a cor de um ícone, subir esse número: sem isso, o
+    navegador pode mostrar o arquivo antigo.
 - **Etapa 5 (16/12): splash com as cores novas pronta**, aprovada por Louise na prévia. Só mudou a cor, em `splash.css`: o cinza-claro
   virou accent. Animação, tempos, foto e sequência iguais; como a sequência termina na cor da primeira etapa, a última também é accent (versão B, confirmada por Louise).
   Os dois valores ficam escritos em `splash.css` porque a splash aparece antes de o `tokens.css` carregar.
@@ -254,7 +261,7 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
 - Decisões de Louise (16/12), todas implementadas:
   - E-mail (copiar) entra em "Conheça", no footer, junto de Sobre e LinkedIn; os frames não mostram (feito na etapa 3).
   - Floating bar sai no desktop e no mobile (feito na etapa 4; a lateral "Navegue" a substitui).
-  - Mobile: botão de próximo case na página do case, igual ao da lateral "Navegue"; os frames não mostram (feito na etapa 4).
+  - Mobile: botão de próximo case na página do case (feito na etapa 4; trocado depois pelos 3 cards de "Outros projetos").
   - Bauducco, Genial e Fabi saem da home (feito na etapa 2). O teste "Outros projetos" do PostHog termina, sem substituto.
 
 ## 5. Pendências

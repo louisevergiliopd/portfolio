@@ -456,6 +456,15 @@ html:has(.ds-case) { scroll-padding-top: var(--size-header); }
 .ds-navigate__link[aria-current] { font-weight: var(--font-weight-600); }
 .ds-navigate__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .ds-next-case { width: 100%; flex: none; }
+.ds-navigate__contact { display: flex; flex-direction: column; gap: var(--space-8); }
+.ds-navigate__email {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); width: 100%; padding: 0;
+  border: 0; border-radius: var(--radius-subtle); background: none; color: var(--color-ink); text-align: left; cursor: pointer;
+  font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans);
+  letter-spacing: var(--font-tracking-section-label);
+}
+.ds-navigate__email:hover span { text-decoration: underline; text-underline-offset: var(--space-4); }
+.ds-navigate__email:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 .ds-case-content { box-sizing: border-box; flex: 1 1 0; min-width: 0; border-left: var(--border-width-default) solid var(--color-border); }
 .ds-case-section {
@@ -548,7 +557,9 @@ html:has(.ds-case) { scroll-padding-top: var(--size-header); }
   .ds-case-content { border-left: 0; }
   .ds-case-section { padding: var(--layout-section-inset) var(--layout-page-inset); }
   #resultados { border-bottom: var(--border-width-default) solid var(--color-border); }
-  .ds-case-next { display: block; padding: var(--space-32) var(--layout-page-inset); }
+  /* A linha antes do footer é a do último card. */
+  .ds-case-body { border-bottom: 0; }
+  .ds-case-next { display: block; }
   .ds-tabs__scroll { margin-inline: calc(-1 * var(--layout-page-inset)); padding-inline: var(--layout-page-inset); scroll-padding-inline: var(--layout-page-inset); }
   .ds-tabbar { min-width: 100%; }
   .ds-tab { flex: 1 0 auto; min-height: var(--size-control-small); padding: var(--space-8) var(--space-16); }
