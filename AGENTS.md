@@ -152,12 +152,12 @@ aqui nada que não possa ser lido por qualquer pessoa.
   iguais ao v1, então v1 e v2 se comparam por `case_slug` e `position`. No v1 a ordem era Bauducco, AllieHealth, Genial, Fabi;
   no v2, AllieHealth, Bauducco, Genial, Fabi. Só envia da produção (`louisevergilio.netlify.app`).
 
-## 4b. Redesign v4 (16/12, em andamento, branch `v4`)
+## 4b. Redesign v4 (publicado em 16/12)
 
 Arquivo do Figma: "Portfólio v4" — https://www.figma.com/design/MLOZsilT7vhewmTaVu78uE (página Templates).
 Mistura componentes da "Portfólio - Library" com componentes novos. As notas de Louise estão nas
 **anotações nativas do Figma** (Dev Mode), não em camadas de texto: ler com `node.annotations`.
-Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
+As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, vale esta seção.
 
 - Organização do canvas: bloco da esquerda mostra tamanhos de tela (1440 - Default/Hover, 1920, > 1920,
   splashes); bloco do meio, as telas desktop (1440: Default/Hover, Desktop-Sobre, Desktop-CaseDetail,
@@ -230,7 +230,7 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
   - Saíram: `Footer.dc.html` (floating bar), `ProjectList.dc.html` e "Outros projetos" no case (o footer lista os projetos).
   - O evento `case_section_navigation` do PostHog continua, com `navigation_position` igual a `sidebar` ou `menu`.
 - **Etapa 5 (16/12): splash com as cores novas pronta**, aprovada por Louise na prévia. Só mudou a cor, em `splash.css`: o cinza-claro
-  virou accent. Animação, tempos, foto e sequência iguais; como a sequência termina na cor da primeira etapa, a última também é accent.
+  virou accent. Animação, tempos, foto e sequência iguais; como a sequência termina na cor da primeira etapa, a última também é accent (versão B, confirmada por Louise).
   Os dois valores ficam escritos em `splash.css` porque a splash aparece antes de o `tokens.css` carregar.
 - Prévia de imagem no hover da lista: é a abertura do case (`aberturaImageUrl`), a mesma arte do frame do CONAR; os 7
   projetos da lista têm uma.
