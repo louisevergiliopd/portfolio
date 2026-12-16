@@ -171,8 +171,9 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
   - Valor substituído, nome mantido: `color/bg` = `#1A0F2E`; `color/ink` = `#FFFFFF` (única cor clara de texto, decisão de Louise; a v4 misturava `#FFFFFF` e `#F9F9FB`); `color/border` =
     `color/border-strong` a `opacity/subtle` (16%); `color/state-selected` → `color/border-strong` (mantém o
     visual atual dos componentes); `color/backdrop` = `color/bg` a `opacity/backdrop`, que passou de 48 para 72.
-  - Criadas: `color/border-strong` (`#E0DEE3`), `color/ink-secondary` (`#D3D0D8`), `color/state-hover`
-    (`color/accent` a `opacity/subtle`), `opacity/subtle` (16).
+  - Criadas: `color/border-strong` (`#E0DEE3`), `color/state-hover` (`color/accent` a `opacity/subtle`),
+    `opacity/subtle` (16). Não existe cor de texto secundária: overline e introdução também usam `color/ink`
+    (os `#D3D0D8` dos frames da v4 viram branco).
   - Sem mudança: `color/accent`, `color/surface-neutral` (branco: ícones sobre botões cheios),
     `color/surface-opacity` (agora `#1A0F2E` a 80%, só na Floating-bar, que sai na v4).
   - Icon-Button: traço religado de `color/border` para `color/border-strong`.
