@@ -168,7 +168,7 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
   Mobile-Sobre, Mobile-CaseDetail). "Testes" e "Page 2" são exploração.
 - **Só tema escuro (16/12).** A library foi evoluída, não substituída (versão salva antes:
   "v3 — site no ar (10/12/2026)"). Variáveis na "Portfólio - Library":
-  - Valor substituído, nome mantido: `color/bg` = `#1A0F2E`; `color/ink` = `#F9F9FB`; `color/border` =
+  - Valor substituído, nome mantido: `color/bg` = `#1A0F2E`; `color/ink` = `#FFFFFF` (única cor clara de texto, decisão de Louise; a v4 misturava `#FFFFFF` e `#F9F9FB`); `color/border` =
     `color/border-strong` a `opacity/subtle` (16%); `color/state-selected` → `color/border-strong` (mantém o
     visual atual dos componentes); `color/backdrop` = `color/bg` a `opacity/backdrop`, que passou de 48 para 72.
   - Criadas: `color/border-strong` (`#E0DEE3`), `color/ink-secondary` (`#D3D0D8`), `color/state-hover`
