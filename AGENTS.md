@@ -166,10 +166,19 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
   splashes); bloco do meio, as telas desktop (1440: Default/Hover, Desktop-Sobre, Desktop-CaseDetail,
   Header-scroll); bloco da direita, mobile (Mobile-Home, Mobile-Menu, Mobile-Menu-caseDetail,
   Mobile-Sobre, Mobile-CaseDetail). "Testes" e "Page 2" são exploração.
-- Tema escuro: fundo `#1A0F2E` com degradê de accent a 16% no canto inferior direito, texto `#F9F9FB`,
-  texto secundário `#D3D0D8`, bordas `#E0DEE3` a 16%, hover com accent a 16%. **Ainda sem variáveis no
-  Figma** (estão em hex; algumas camadas seguem ligadas a `color/surface-neutral` = branco). As cores
-  nascem no Figma antes de entrar no `tokens.css`.
+- **Só tema escuro (16/12).** A library foi evoluída, não substituída (versão salva antes:
+  "v3 — site no ar (10/12/2026)"). Variáveis na "Portfólio - Library":
+  - Valor substituído, nome mantido: `color/bg` = `#1A0F2E`; `color/ink` = `#F9F9FB`; `color/border` =
+    `color/border-strong` a `opacity/subtle` (16%); `color/state-selected` → `color/border-strong` (mantém o
+    visual atual dos componentes); `color/backdrop` = `color/bg` a `opacity/backdrop`, que passou de 48 para 72.
+  - Criadas: `color/border-strong` (`#E0DEE3`), `color/ink-secondary` (`#D3D0D8`), `color/state-hover`
+    (`color/accent` a `opacity/subtle`), `opacity/subtle` (16).
+  - Sem mudança: `color/accent`, `color/surface-neutral` (branco: ícones sobre botões cheios),
+    `color/surface-opacity` (agora `#1A0F2E` a 80%, só na Floating-bar, que sai na v4).
+  - Icon-Button: traço religado de `color/border` para `color/border-strong`.
+  - Fundo das páginas: degradê de `color/state-hover` (0% até 65%, 16% no canto inferior direito) sobre
+    `color/bg`. Gradiente não vira variável: é composição das duas.
+  - `tokens.css` ainda tem os valores claros: atualizar junto com a implementação da v4.
 - Home: uma tela só. Apresentação à esquerda (mesmo texto do hero atual); "Projetos selecionados" à
   direita, em lista. No hover o item abre os 3 bullets (`cardAreas`) e uma prévia de imagem. Saíram da
   home, de propósito: faixa de logos, cards Problema/Necessidades/Solução, Sobre, Experiência e
