@@ -155,6 +155,39 @@ aqui nada que não possa ser lido por qualquer pessoa.
   iguais ao v1, então v1 e v2 se comparam por `case_slug` e `position`. No v1 a ordem era Bauducco, AllieHealth, Genial, Fabi;
   no v2, AllieHealth, Bauducco, Genial, Fabi. Só envia da produção (`louisevergilio.netlify.app`).
 
+## 4b. Redesign v4 (16/12, em andamento, branch `v4`)
+
+Arquivo do Figma: "Portfólio v4" — https://www.figma.com/design/MLOZsilT7vhewmTaVu78uE (página Templates).
+Mistura componentes da "Portfólio - Library" com componentes novos. As notas de Louise estão nas
+**anotações nativas do Figma** (Dev Mode), não em camadas de texto: ler com `node.annotations`.
+Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
+
+- Organização do canvas: bloco da esquerda mostra tamanhos de tela (1440 - Default/Hover, 1920, > 1920,
+  splashes); bloco do meio, as telas desktop (1440: Default/Hover, Desktop-Sobre, Desktop-CaseDetail,
+  Header-scroll); bloco da direita, mobile (Mobile-Home, Mobile-Menu, Mobile-Menu-caseDetail,
+  Mobile-Sobre, Mobile-CaseDetail). "Testes" e "Page 2" são exploração.
+- Tema escuro: fundo `#1A0F2E` com degradê de accent a 16% no canto inferior direito, texto `#F9F9FB`,
+  texto secundário `#D3D0D8`, bordas `#E0DEE3` a 16%, hover com accent a 16%. **Ainda sem variáveis no
+  Figma** (estão em hex; algumas camadas seguem ligadas a `color/surface-neutral` = branco). As cores
+  nascem no Figma antes de entrar no `tokens.css`.
+- Home: uma tela só. Apresentação à esquerda (mesmo texto do hero atual); "Projetos selecionados" à
+  direita, em lista. No hover o item abre os 3 bullets (`cardAreas`) e uma prévia de imagem. Saíram da
+  home, de propósito: faixa de logos, cards Problema/Necessidades/Solução, Sobre, Experiência e
+  "Outros projetos". No mobile, card exclusivo, sem foto e sem hover (bullets sempre visíveis).
+- Header: marca, menu Sobre / LinkedIn, pílula PT/EN. Acompanha o scroll em Sobre e no case; depois do
+  primeiro scroll vira o estado "Header-scroll" (5:3337). Mobile: hambúrguer abre o MENU (overlay com
+  fundo desfocado); há uma variação para o case.
+- Página nova "Sobre": blocos Sobre + Experiência atuais com a nova identidade. Tag nova:
+  "Inteligência Artificial".
+- Case: lateral "Navegue" (âncoras Situação, Tarefa, Ação, Destaques, Resultados + botão de próximo
+  case) acompanha o scroll e substitui a floating bar. Próximo case segue a ordem da lista
+  (CONAR → CCR → …). Tabbar nova: selecionado (accent), hover (accent 16%), default.
+- Footer: marca, ano, lista de projetos, "Conheça" (Sobre, LinkedIn), voltar ao topo. Em Sobre mostra
+  todos os projetos; no case, todos menos o atual.
+- Splash: nova cor da primeira etapa (fundo accent, nome em `#1A0F2E`); etapa escura com o nome em
+  accent. Nos dois casos o contraste é 3,64:1, o que só serve para texto grande (é o caso).
+- Bullets de Minha XBZ e AllieHealth nos frames são marcação: usar os de `cases-data.js`.
+
 ## 5. Pendências
 
 - Blocos de destaque que Louise vai desenhar no Figma (hoje só com cores/tipografia novas):
