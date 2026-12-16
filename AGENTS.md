@@ -180,6 +180,9 @@ Enquanto a v4 não estiver no ar, as seções 3 e 4 descrevem o site atual.
   - Fundo das páginas: degradê de `color/state-hover` (0% até 65%, 16% no canto inferior direito) sobre
     `color/bg`. Gradiente não vira variável: é composição das duas.
   - `tokens.css` ainda tem os valores claros: atualizar junto com a implementação da v4.
+  - No arquivo da v4 (16/12), as cores em hex da página Templates foram ligadas a essas variáveis. Ficaram
+    fora, de propósito: as três estrelas `#D3D0D8` dentro da marca (desenho do logo), os frames de splash,
+    o fundo cinza das fotos e o degradê do fundo.
 - Home: uma tela só. Apresentação à esquerda (mesmo texto do hero atual); "Projetos selecionados" à
   direita, em lista. No hover o item abre os 3 bullets (`cardAreas`) e uma prévia de imagem. Saíram da
   home, de propósito: faixa de logos, cards Problema/Necessidades/Solução, Sobre, Experiência e
