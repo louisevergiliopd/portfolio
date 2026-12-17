@@ -296,16 +296,13 @@ html:has(.ds-menu[open]) { overflow: hidden; }
   background: var(--color-accent); flex: none;
 }
 .ds-project__preview { display: none; }
-@media (min-width: 1025px) and (hover: hover) {
+@media (min-width: 1025px) {
   /* A lista é apoiada na base: o item aberto cresce para cima e os de baixo não saem do lugar. */
   .ds-project__details { display: grid; grid-template-rows: 0fr; visibility: hidden; }
   .ds-project__details-inner { min-height: 0; overflow: hidden; padding-top: 0; }
   .ds-project__details-inner::before { content: ""; flex: none; }
-  /* Só um item aberto por vez: com o mouse na lista, o foco do teclado não abre outro. */
-  .ds-project:hover,
-  .ds-projects__list:not(:has(.ds-project:hover)) .ds-project:focus-visible { background: var(--color-state-hover); }
-  .ds-project:hover .ds-project__details,
-  .ds-projects__list:not(:has(.ds-project:hover)) .ds-project:focus-visible .ds-project__details { grid-template-rows: 1fr; visibility: visible; }
+  .ds-project:focus-visible { background: var(--color-state-hover); }
+  .ds-project:focus-visible .ds-project__details { grid-template-rows: 1fr; visibility: visible; }
   .ds-project__preview { display: block; }
   /* Telas baixas: a prévia encolhe para a lista aberta caber em uma tela. O desconto é o resto da altura:
      header (64), título da lista (68), 7 itens (57 cada), segunda linha do nome (24), bullets e espaços (80). */
@@ -315,10 +312,17 @@ html:has(.ds-menu[open]) { overflow: hidden; }
     object-fit: cover; border-radius: var(--radius-subtle);
   }
 }
+@media (min-width: 1025px) and (hover: hover) {
+  /* Só um item aberto por vez: com o mouse na lista, o foco do teclado não abre outro. */
+  .ds-projects__list:has(.ds-project:hover) .ds-project:focus-visible:not(:hover) { background: transparent; }
+  .ds-projects__list:has(.ds-project:hover) .ds-project:focus-visible:not(:hover) .ds-project__details { grid-template-rows: 0fr; visibility: hidden; }
+  .ds-project:hover { background: var(--color-state-hover); }
+  .ds-project:hover .ds-project__details { grid-template-rows: 1fr; visibility: visible; }
+}
 /* Coluna estreita: nomes e bullets quebram em mais linhas. */
-@media (min-width: 1025px) and (max-width: 1439px) and (hover: hover) { .ds-project__preview img { max-height: max(0px, calc(100dvh - 687px)); } }
-@media (min-width: 1025px) and (hover: hover) and (max-height: 719px) { .ds-project__preview { display: none; } }
-@media (min-width: 1025px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1025px) and (max-width: 1439px) { .ds-project__preview img { max-height: max(0px, calc(100dvh - 687px)); } }
+@media (min-width: 1025px) and (max-height: 719px) { .ds-project__preview { display: none; } }
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
   .ds-project { transition: background-color .25s ease; }
   .ds-project__details { transition: grid-template-rows .25s ease, visibility .25s; }
 }
