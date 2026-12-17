@@ -9,7 +9,7 @@
 
 :root {
   /* ---------- 1. Figma: color ---------- */
-  --color-bg: #1A0F2E;
+  --color-bg: #110A1F;
   --color-ink: #FFFFFF;             /* única cor clara de texto */
   --color-accent: #DA016A;          /* nunca em texto pequeno sobre color/bg (3,64:1) */
   --color-border-strong: #E0DEE3;
