@@ -11,9 +11,9 @@
   var messages = {
     pt: {
       meta: {
-        homeTitle: "Louise Vergilio — Product Designer",
+        homeTitle: "Louise Vergilio | Product Designer",
         homeDescription: "Portfólio de Louise Vergilio, Product Designer em São Paulo.",
-        aboutTitle: "Sobre — Louise Vergilio",
+        aboutTitle: "Sobre | Louise Vergilio",
         aboutDescription: "Sobre Louise Vergilio, Product Designer: como trabalha e experiência.",
       },
       nav: {
@@ -37,7 +37,7 @@
           statement: "Organizo a complexidade para que o próximo passo fique claro, para quem usa e para quem constrói.",
           paragraphs: [
             "Começo questionando o pedido. Investigo o contexto e cruzo pesquisa, referências e as necessidades de cada público até entender qual problema precisa ser resolvido. Meu trabalho é encontrar a causa, não só responder ao sintoma.",
-            "Minha experiência inclui produtos financeiros, plataformas B2B e SaaS, e-commerce, sites institucionais e sistemas internos, da arquitetura da informação e dos Design Systems até o QA e o go-live.",
+            "Minha experiência inclui produtos financeiros, plataformas B2B e SaaS, e-commerce, sites institucionais e sistemas internos. Minha atuação vai do entendimento do problema ao lançamento e inclui o trabalho com Design Systems e a revisão da implementação.",
           ],
           tags: [
             "Desk research e benchmarking",
@@ -55,10 +55,10 @@
         experience: {
           title: "Experiência",
           rows: [
-            { role: "Product Designer", company: "Freelance", period: "2020 — atual" },
-            { role: "Product Designer", company: "GALERIA.Ag", period: "2025 — 2026" },
-            { role: "UX/UI Designer", company: "Try Consultoria", period: "2021 — 2024" },
-            { role: "UX/UI Designer", company: "Fabapp", period: "2020 — 2021" },
+            { role: "Product Designer", company: "Freelance", period: "Desde 2020" },
+            { role: "Product Designer", company: "GALERIA.Ag", period: "2025 a 2026" },
+            { role: "UX/UI Designer", company: "Try Consultoria", period: "2021 a 2024" },
+            { role: "UX/UI Designer", company: "Fabapp", period: "2020 a 2021" },
           ],
         },
       },
@@ -77,6 +77,7 @@
       },
       footer: {
         emailCopied: "E-mail copiado com sucesso!",
+        place: "São Paulo, Brasil · UTC−3",
         backToTop: "Voltar ao topo",
         discover: "Conheça",
         email: "E-mail",
@@ -85,9 +86,9 @@
     },
     en: {
       meta: {
-        homeTitle: "Louise Vergilio — Product Designer",
+        homeTitle: "Louise Vergilio | Product Designer",
         homeDescription: "Louise Vergilio’s product design portfolio: selected work, decisions and outcomes.",
-        aboutTitle: "About — Louise Vergilio",
+        aboutTitle: "About | Louise Vergilio",
         aboutDescription: "About Louise Vergilio, Product Designer: approach and experience.",
       },
       nav: {
@@ -111,7 +112,7 @@
           statement: "I organize complexity so the next step is clear, for the people who use it and the people who build it.",
           paragraphs: [
             "I start by questioning the request. I investigate the context and cross-reference research, references and the needs of each audience until I understand which problem needs solving. My job is to find the cause, not just respond to the symptom.",
-            "My experience spans financial products, B2B and SaaS platforms, e-commerce, institutional sites and internal systems, from information architecture and Design Systems to QA and go-live.",
+            "My experience spans financial products, B2B and SaaS platforms, e-commerce, institutional websites and internal systems. I work from understanding the problem through launch, including working with design systems and reviewing implementation.",
           ],
           tags: [
             "Desk research and benchmarking",
@@ -129,10 +130,10 @@
         experience: {
           title: "Experience",
           rows: [
-            { role: "Product Designer", company: "Freelance", period: "2020 — present" },
-            { role: "Product Designer", company: "GALERIA.Ag", period: "2025 — 2026" },
-            { role: "UX/UI Designer", company: "Try Consultoria", period: "2021 — 2024" },
-            { role: "UX/UI Designer", company: "Fabapp", period: "2020 — 2021" },
+            { role: "Product Designer", company: "Freelance", period: "Since 2020" },
+            { role: "Product Designer", company: "GALERIA.Ag", period: "2025 to 2026" },
+            { role: "UX/UI Designer", company: "Try Consultoria", period: "2021 to 2024" },
+            { role: "UX/UI Designer", company: "Fabapp", period: "2020 to 2021" },
           ],
         },
       },
@@ -151,6 +152,7 @@
       },
       footer: {
         emailCopied: "Email copied!",
+        place: "São Paulo, Brazil · UTC−3",
         backToTop: "Back to top",
         discover: "Get to know me",
         email: "Email",

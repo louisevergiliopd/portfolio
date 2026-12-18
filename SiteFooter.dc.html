@@ -15,8 +15,8 @@
 
 <footer class="ds-site-footer" data-om-label="Footer">
   <div class="ds-site-footer__brand">
-    <a class="ds-brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img src="./uploads/icones/flower.svg" width="29" height="29" alt=""><img src="./uploads/icones/brand.svg?v=4" width="153" height="24" alt=""></a>
-    <span class="ds-site-footer__year">{{ year }}</span>
+    <a class="ds-brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img src="./uploads/icones/brand.svg?v=4" width="153" height="24" alt=""></a>
+    <span class="ds-site-footer__year">{{ place }}</span>
   </div>
   <nav class="ds-site-footer__group" aria-labelledby="footer-projetos">
     <h2 class="ds-title" id="footer-projetos">{{ projectsTitle }}</h2>
@@ -59,7 +59,8 @@ class Component extends DCLogic {
       nav: i18n.messages.nav, footer: i18n.messages.footer,
       homeHref: i18n.homeHref(), aboutHref: i18n.aboutHref(),
       aboutCurrent: i18n.isAbout ? "page" : undefined,
-      year: new Date().getFullYear(),
+      // Local, fuso e ano (Figma v4, 17/12): "São Paulo, Brasil · UTC−3 · 2026".
+      place: i18n.messages.footer.place + " · " + new Date().getFullYear(),
       projectsTitle: i18n.messages.casePage.otherCases,
       // Fora do case, todos os projetos; no case, todos menos o atual.
       projects: data.SELECTED.filter((slug) => data.CASES[slug] && slug !== current)

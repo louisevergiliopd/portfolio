@@ -13,7 +13,7 @@
 <header class="{{ headerClass }}" data-scrolled="{{ scrolled }}" data-om-label="Header">
   <div class="ds-header__start">
   <a class="ds-header__home" href="{{ homeHref }}" aria-label="{{ nav.backHome }}"><img src="./uploads/icones/arrow-left.svg?v=4" width="20" height="20" alt=""></a>
-  <a class="ds-brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><img class="ds-brand__flower" src="./uploads/icones/flower.svg" width="29" height="29" alt=""><picture><source media="(max-width: 1024px)" srcset="./uploads/icones/brand-mobile.svg?v=4" width="126" height="24"><img src="./uploads/icones/brand.svg?v=4" width="153" height="24" alt=""></picture></a>
+  <a class="ds-brand" href="{{ homeHref }}" aria-label="Louise Vergilio"><picture><source media="(max-width: 1024px)" srcset="./uploads/icones/brand-mobile.svg?v=4" width="126" height="24"><img src="./uploads/icones/brand.svg?v=4" width="153" height="24" alt=""></picture></a>
   </div>
   <nav class="ds-header__nav" aria-label="{{ nav.main }}">
     <a class="ds-nav-link" href="{{ aboutHref }}" aria-current="{{ aboutCurrent }}">{{ nav.about }}</a>
@@ -103,7 +103,7 @@ class Component extends DCLogic {
     return {
       nav: i18n.messages.nav,
       // "back": a seta para a home aparece desde o topo (case); sem ele, só depois do scroll (Sobre).
-      headerClass: "ds-header" + (this.props.sticky ? " ds-header--sticky" : "") + (this.props.back ? " ds-header--back" : ""),
+      headerClass: "ds-header" + (this.props.sticky ? " ds-header--sticky" : "") + (this.props.back ? " ds-header--back" : "") + (this.props.enter ? " ds-header--enter" : ""),
       hasSections: !!this.props.sections?.length, sections: this.props.sections || [], goToSection: this.goToSection,
       menuBodyClass: this.props.sections?.length ? "ds-menu__body ds-menu__body--case" : "ds-menu__body",
       scrolled: this.state.scrolled ? "true" : undefined,

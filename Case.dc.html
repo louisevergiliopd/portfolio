@@ -8,6 +8,7 @@
 <script src="./i18n.js?v=20261216-v4-case"></script>
 <script src="./contact.js?v=20261216-v4-mobile"></script>
 <script src="./analytics.js?v=20261021-1"></script>
+<script src="./text-reveal.js?v=20261217-1"></script>
 <script src="./support.js?v=20261030-footer-refresh"></script>
 <script src="./case-engagement.js?v=20261106-valid-case" defer></script>
 </head>
@@ -15,7 +16,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./tokens.css?v=20261216-v4-home">
-<link rel="stylesheet" href="./components.css?v=20261216-v4-mobile">
+<link rel="stylesheet" href="./components.css?v=20261217-text-reveal">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
@@ -25,7 +26,7 @@
 
 <div class="ds-page" data-om-label="Main">
   <a class="ds-skip-link" href="{{ skipHref }}">{{ labels.skip }}</a>
-  <dc-import name="Header" sticky="{{ true }}" back="{{ true }}" sections="{{ sections }}" on-section="{{ trackMenuSection }}" hint-size="100%,64px"></dc-import>
+  <dc-import name="Header" sticky="{{ true }}" back="{{ true }}" enter="{{ true }}" sections="{{ sections }}" on-section="{{ trackMenuSection }}" hint-size="100%,64px"></dc-import>
 
   <sc-if value="{{ caseNotFound }}">
   <main id="case-content" tabindex="-1" class="ds-not-found" data-om-label="NotFound">
@@ -40,7 +41,7 @@
 
   <header class="ds-hero-case" data-om-label="Hero">
     <sc-if value="{{ heroYear }}"><p class="ds-hero-case__year">{{ heroYear }}</p></sc-if>
-    <h1 class="ds-hero-case__title">{{ title }}</h1>
+    <h1 class="ds-hero-case__title ds-text-reveal"><span class="ds-text-reveal-text">{{ title }}</span></h1>
     <ul class="ds-bullets"><sc-for list="{{ heroAreaItems }}" as="area"><li>{{ area }}</li></sc-for></ul>
   </header>
 
@@ -491,14 +492,24 @@ class Component extends DCLogic {
     const i18n = window.PORTFOLIO_I18N;
     if (this.state.notFound) {
       const labels = i18n.messages.casePage;
-      i18n.setMeta({ title: labels.notFoundTitle + " — Louise Vergilio", description: labels.notFoundText });
+      i18n.setMeta({ title: labels.notFoundTitle + " | Louise Vergilio", description: labels.notFoundText });
       const robots = document.querySelector('meta[name="robots"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "robots" }));
       robots.content = "noindex";
       return;
     }
     const current = this.CASES[this.state.slug];
-    i18n.setMeta({ title: current.title + " — Louise Vergilio", description: current.cardDescription || current.subtitle });
+    i18n.setMeta({ title: current.title + " | Louise Vergilio", description: current.cardDescription || current.subtitle });
     this.capture("case_viewed", { case: this.state.slug });
+
+    if (window.PORTFOLIO_REVEAL && Element.prototype.animate) {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      if (!reduced.matches) {
+        const { prepareTags, revealText } = window.PORTFOLIO_REVEAL;
+        const tags = prepareTags(document.querySelector(".ds-hero-case .ds-bullets"), reduced);
+        this.finishHeroTags = tags?.finish;
+        this.finishHeroTitle = revealText(".ds-hero-case .ds-text-reveal-text", reduced, undefined, undefined, tags?.start);
+      }
+    }
 
     this._resizeHeroZoom = () => {
       if (this._heroZoomActive) this.stopHeroZoom();
@@ -531,6 +542,8 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    this.finishHeroTitle?.();
+    this.finishHeroTags?.();
     this._heroZoomActive = false;
     this._heroZoomLoadId = (this._heroZoomLoadId || 0) + 1;
     cancelAnimationFrame(this._frame);

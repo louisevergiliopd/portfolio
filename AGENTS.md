@@ -264,6 +264,22 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
   - Mobile: botão de próximo case na página do case (feito na etapa 4; trocado depois pelos 3 cards de "Outros projetos").
   - Bauducco, Genial e Fabi saem da home (feito na etapa 2). O teste "Outros projetos" do PostHog termina, sem substituto.
 
+- **Marca (17/12):** no header, no footer e no menu a marca é só o logotipo (LOUISE VERGILIO no desktop, LOUVERGILIO no
+  mobile, `brand.svg` / `brand-mobile.svg`). A flor (`flower.svg`) fica onde não há logotipo: favicon e apresentação da home
+  (desktop). No Figma, o componente Brand da library esconde a flor, e os frames Mobile-Menu e Mobile-Menu-caseDetail da v4
+  também (flor oculta, não apagada).
+- **Footer (17/12):** ao lado da marca, "São Paulo, Brasil · UTC−3 · ano" (`footer.place` em `i18n.js` + ano atual), 12/20 com
+  tracking de section-label. No mobile aparece por último, depois do voltar ao topo, em Sobre e no case (antes só no case).
+- **Sem travessão (—) no texto visível (17/12, pedido de Louise):** vale para cases (PT e EN), `i18n.js` e títulos de aba.
+  Referências usam vírgula ("NN/g, Progressive Disclosure"), rótulos usam dois-pontos ("Telas do projeto: CONAR"), incisos usam
+  parênteses ou vírgulas, títulos de aba usam "|" e os períodos de Experiência usam "2025 a 2026" / "Desde 2020". Intervalos de
+  horário com meia-risca (24h–12h) continuam. No Figma, a Experience-row ainda mostra "2025 — 2026".
+- **Conteúdo dos cases (17/12):** revisão para enxugar sem perder escopo, aplicada em PT e EN. Saíram repetições entre
+  seções, frases genéricas e os bullets de Resultados que repetiam a Ação. Depois, Situação e Ação ganharam tom direto e formal, com títulos de card que afirmam algo,
+  sem dramatização nem coloquialismos. Em Resultados, um parágrafo "Resultado esperado … Para medir, eu
+  acompanharia …" (expectativa, sem números), amarrado ao problema do case. Não entra na CCR (tem métricas da Try) nem no Junto
+  (decisão de Louise). Registro e perguntas pendentes em `_internal/Pente-fino-cases-2026-12-17.md`.
+
 ## 5. Pendências
 
 - Blocos de destaque que Louise vai desenhar no Figma (hoje só com cores/tipografia novas):

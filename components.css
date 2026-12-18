@@ -121,6 +121,13 @@ body {
   transition: background-color .2s ease;
 }
 .ds-header--sticky[data-scrolled] { background: var(--color-backdrop); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-header--enter { animation: ds-header-enter 360ms cubic-bezier(.22, 1, .36, 1); }
+  @keyframes ds-header-enter {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+  }
+}
 .ds-header__start { display: flex; align-items: center; }
 .ds-header__home { display: none; }
 @media (min-width: 1025px) {
@@ -335,6 +342,13 @@ html:has(.ds-menu[open]) { overflow: hidden; }
   .ds-projects { flex: none; border-left: 0; }
 }
 
+.ds-text-reveal { position: relative; }
+.ds-text-reveal[data-revealing] .ds-text-reveal-text { opacity: 0; }
+.ds-text-reveal-mask { position: absolute; inset: 0; pointer-events: none; }
+.ds-text-reveal-line { display: block; overflow: hidden; white-space: nowrap; }
+.ds-text-reveal-word { display: inline-block; }
+.ds-bullets[data-entering] > li { opacity: 0; }
+
 /* ---------- Hero-caseDetail ---------- */
 .ds-hero-case {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-16);
@@ -369,6 +383,9 @@ html:has(.ds-menu[open]) { overflow: hidden; }
   display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-88);
   padding: var(--space-64);
   border-bottom: var(--border-width-default) solid var(--color-border);
+}
+@media (min-width: 1025px) {
+  .ds-about__intro { gap: var(--space-40); }
 }
 .ds-about__text { display: flex; flex-direction: column; gap: var(--space-24); }
 .ds-about__text .ds-text-block { max-width: none; }
@@ -616,8 +633,13 @@ html:has(.ds-case) { scroll-padding-top: var(--size-header); }
   color: var(--color-ink);
 }
 .ds-site-footer__brand { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; }
-.ds-site-footer__year, .ds-footer-link {
+.ds-footer-link {
   font: var(--font-weight-400) var(--font-size-16)/var(--font-line-24) var(--font-family-sans);
+  letter-spacing: var(--font-tracking-section-label);
+}
+/* Local, fuso e ano: 12/20 com o tracking de section-label, como no frame (Figma v4, 17/12). */
+.ds-site-footer__year {
+  font: var(--font-weight-400) var(--font-size-12)/var(--font-line-20) var(--font-family-sans);
   letter-spacing: var(--font-tracking-section-label);
 }
 .ds-site-footer__group { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
@@ -632,13 +654,28 @@ html:has(.ds-case) { scroll-padding-top: var(--size-header); }
 .ds-site-footer__email { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: var(--space-16); }
 .ds-site-footer__status { font: var(--font-weight-400) var(--font-size-14)/var(--font-line-24) var(--font-family-sans); }
 .ds-site-footer__top { align-self: end; }
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 75%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-site-footer__brand > *, .ds-site-footer__group, .ds-site-footer__top {
+      animation: ds-footer-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .ds-site-footer__brand > *:focus-visible,
+    .ds-site-footer__group:focus-within,
+    .ds-site-footer__top:focus-visible { animation: none; }
+    @keyframes ds-footer-reveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
 @media (min-width: 1680px) { .ds-site-footer { padding-inline: var(--space-88); } }
 @media (max-width: 1024px) {
   .ds-site-footer { display: flex; flex-direction: column; align-items: stretch; padding-inline: var(--layout-page-inset); }
-  .ds-site-footer__year { display: none; }
-  /* No case o ano aparece, depois do voltar ao topo (frame Mobile-CaseDetail). */
-  .ds-page:has(.ds-case) .ds-site-footer__brand { display: contents; }
-  .ds-page:has(.ds-case) .ds-site-footer__year { display: block; order: 1; }
+  /* Local, fuso e ano por último, depois do voltar ao topo, em Sobre e no case (frames Mobile-Sobre e Mobile-CaseDetail). */
+  .ds-site-footer__brand { display: contents; }
+  .ds-site-footer__year { display: block; order: 1; }
   .ds-site-footer__top { align-self: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .ds-button, .ds-icon-button { transition: none; } }
