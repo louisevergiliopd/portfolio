@@ -283,6 +283,9 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
   mostra "projeto não encontrado". Voltam ao arquivo só quando forem publicados (os textos estão no histórico do Git). Saíram também
   `cover-scroll.js`, `other-projects.js`, `ORDER`, `getCoverImage`/`getCoverType`, os ícones `arrow-back.svg` e `arrow-up-right.svg`
   e as imagens `placeholderimage-*.png` (com a exclusão delas em `deploy.sh` e `preview.sh`).
+- **Fotos originais da splash (19/12):** `splashscreen-photo-*.png` saíram do repositório (ficam só no computador de Louise, fora desta
+  pasta) e entraram no `.gitignore`. O site usa as versões em `uploads/imagens/splash-*.webp`. A exclusão em `deploy.sh` e `preview.sh`
+  continua, como proteção.
 
 ## 5. Pendências
 
