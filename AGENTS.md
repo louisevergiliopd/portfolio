@@ -178,8 +178,8 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
     botões sem contorno e labels brancas; separador do Language switch em `color/border-strong`. O idioma
     ativo usa a variante `.Language-button/Type=Hover` (nome antigo; na prática é o selecionado).
   - `color/surface-neutral` só aparece em pinturas ocultas nos componentes: não gera caixa branca.
-  - Fundo das páginas: degradê de `color/state-hover` (0% até 65%, 16% no canto inferior direito) sobre
-    `color/bg`. Gradiente não vira variável: é composição das duas.
+  - Fundo das páginas: `color/bg` liso. O degradê de `color/state-hover` que ficava por cima saiu em 18/12, a pedido de Louise
+    (home, Sobre e case); o desfoque do Header-scroll e do Menu continua.
   - **Etapa 1 (16/12): `tokens.css` já tem o tema escuro**, conferido na library. Junto, só o que a troca deixaria ilegível:
     - SVGs de `uploads/icones/` com a cor gravada passaram de `#1A0F2E` para branco (`color/ink`).
     - Button, Icon-Button, Tabbar e Language switch com os estados da library (hover `color/state-hover`, selecionado
@@ -188,7 +188,6 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
     - Linha "Decisão" da matriz do CONAR em `color/state-hover`.
     - Provisório: fundo branco atrás dos dois sitemaps do CONAR, que são imagens transparentes com rótulos escuros. Sai quando
       houver arte para fundo escuro.
-  - O degradê do fundo das páginas entra com cada tela: está na home, em Sobre e no case (`.ds-page`).
   - No arquivo da v4 (16/12), as cores em hex da página Templates foram ligadas a essas variáveis. Ficaram
     fora, de propósito: as três estrelas `#D3D0D8` dentro da marca (desenho do logo), os frames de splash,
     o fundo cinza das fotos e o degradê do fundo.
@@ -265,8 +264,8 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
   - Bauducco, Genial e Fabi saem da home (feito na etapa 2). O teste "Outros projetos" do PostHog termina, sem substituto.
 
 - **Marca (17/12):** no header, no footer e no menu a marca é só o logotipo (LOUISE VERGILIO no desktop, LOUVERGILIO no
-  mobile, `brand.svg` / `brand-mobile.svg`). A flor (`flower.svg`) fica onde não há logotipo: favicon e apresentação da home
-  (desktop). No Figma, o componente Brand da library esconde a flor, e os frames Mobile-Menu e Mobile-Menu-caseDetail da v4
+  mobile, `brand.svg` / `brand-mobile.svg`). A flor (`flower.svg`) só fica no favicon: saiu da apresentação da home em 18/12, a
+  pedido de Louise. No Figma, o componente Brand da library esconde a flor, e os frames Mobile-Menu e Mobile-Menu-caseDetail da v4
   também (flor oculta, não apagada).
 - **Footer (17/12):** ao lado da marca, "São Paulo, Brasil · UTC−3 · ano" (`footer.place` em `i18n.js` + ano atual), 12/20 com
   tracking de section-label. No mobile aparece por último, depois do voltar ao topo, em Sobre e no case (antes só no case).
