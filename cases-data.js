@@ -266,26 +266,26 @@ var CASES = {
               "title": "Queixas virou jornada",
               "context": "No sitemap antigo, a reclamação aparecia principalmente como uma ação direta, conectada ao formulário.",
               "decision": "Transformar Queixas em uma seção com Faça uma reclamação, Entenda o processo, Onde atuamos, FAQ e Regimento.",
-              "impact": "Orientar o usuário antes da ação principal e reduzir dúvidas sobre quando e como reclamar."
+              "impact": "Orientar o usuário pontual antes da ação principal e reduzir dúvidas sobre quando e como reclamar."
             },
             {
               "category": "Normativo",
               "title": "Código concentrou a consulta normativa",
               "context": "Conteúdos de regra e orientação apareciam distribuídos entre Código, Legislação, Regimento, Súmulas, Provimentos, Rito Processual e Notas Técnicas.",
               "decision": "Reorganizar Código como área de consulta normativa, reunindo Código, Súmulas, Notas Técnicas e Legislação.",
-              "impact": "Tornar a consulta de regras mais previsível e reduzir caminhos concorrentes."
+              "impact": "Tornar a consulta de regras mais previsível para o heavy user e reduzir caminhos concorrentes."
             },
             {
               "category": "Material",
               "title": "Materiais ganhou ponto de entrada próprio",
               "context": "Guias, apresentações, vídeos, artigos, documentos e outros conteúdos de apoio apareciam espalhados entre áreas como Sobre o CONAR, Código e Referências.",
               "decision": "Criar Materiais como área própria para Guias, Apresentações e Conteúdos do CONAR.",
-              "impact": "Melhorar a descoberta de conteúdos de apoio sem misturá-los com normas, notícias ou páginas institucionais."
+              "impact": "Melhorar, para quem consome materiais, a descoberta de conteúdos de apoio sem misturá-los com normas, notícias ou páginas institucionais."
             },
             {
               "category": "Acervo",
               "title": "Decisões: entrada pelo básico e aprofundamento técnico",
-              "context": "Fazer uma reclamação e consultar casos, decisões ou estatísticas são intenções diferentes. A consulta também precisa atender pessoas com diferentes níveis de familiaridade com o assunto.",
+              "context": "Fazer uma reclamação e consultar casos, decisões ou estatísticas são intenções diferentes. A consulta também precisa atender do usuário pontual ao heavy user, com diferentes níveis de familiaridade com o assunto.",
               "decision": "Separar a consulta a Decisões da ação de reclamar e organizar o conteúdo do básico ao técnico.",
               "impact": "Atender quem busca uma informação inicial e quem procura o detalhe técnico."
             },
@@ -294,14 +294,14 @@ var CASES = {
               "title": "Suporte organizou relacionamento e utilitários",
               "context": "Links, contato, membros europeus, membros não europeus, CONARED e outros caminhos de relacionamento apareciam em áreas utilitárias ou dispersas.",
               "decision": "Agrupar contatos e relações institucionais em uma lógica de Suporte.",
-              "impact": "Dar um caminho mais claro para usuários que precisam de contato, direcionamento ou informações de relacionamento institucional."
+              "impact": "Dar ao usuário pontual um caminho mais claro quando precisa de contato, direcionamento ou informações de relacionamento institucional."
             }
           ]
         }
       ],
       "situacao": [
     "O pedido inicial era modernizar o visual do site do CONAR. O site reunia conteúdo institucional, normativo, educativo e de serviço para seis públicos, de consumidores a agências e imprensa. No entanto, estava organizado por áreas e acervos, e não pelas tarefas de cada público; uma atualização apenas visual manteria esse problema.",
-    "Antes de desenhar, investiguei quem usava o site e com qual objetivo, por meio de desk research interno e externo, benchmarks e análise dos perfis de público. Com base nesses resultados, propus ampliar o redesign para a arquitetura da informação.",
+    "Antes de desenhar, investiguei quem usava o site e com qual objetivo, por meio de desk research interno e externo, benchmarks e análise dos perfis de público. A análise também separou três perfis de uso: o usuário pontual, que chega para uma tarefa específica, como fazer uma reclamação ou encontrar um contato; quem consome materiais de apoio; e o heavy user, que consulta normas e decisões com frequência e profundidade. Com base nesses resultados, propus ampliar o redesign para a arquitetura da informação.",
     "Investigação, arquitetura, fluxos e interfaces avançaram em paralelo, e a identidade visual seguiu a atualização da marca."
   ],
       "tarefa": [

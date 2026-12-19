@@ -253,26 +253,26 @@
               "title": "Complaints became a journey",
               "context": "In the previous sitemap, filing a complaint appeared mainly as a direct action linked to a form.",
               "decision": "Turn Complaints into a section with File a complaint, Understand the process, Where we operate, FAQ and Rules of procedure.",
-              "impact": "Guide users before the main action and reduce uncertainty about when and how to file a complaint."
+              "impact": "Guide occasional users before the main action and reduce uncertainty about when and how to file a complaint."
             },
             {
               "category": "Regulatory",
               "title": "Code brought regulatory consultation together",
               "context": "Rules and guidance were spread across Code, Legislation, Rules of procedure, Precedents, Provisions, Procedural rules and Technical notes.",
               "decision": "Reorganize Code as a regulatory reference area bringing together the Code, Precedents, Technical notes and Legislation.",
-              "impact": "Make finding rules more predictable and reduce competing paths."
+              "impact": "Make finding rules more predictable for heavy users and reduce competing paths."
             },
             {
               "category": "Resources",
               "title": "Resources gained its own entry point",
               "context": "Guides, presentations, videos, articles, documents and other supporting content were scattered across areas such as About CONAR, Code and References.",
               "decision": "Create Resources as a dedicated area for Guides, Presentations and CONAR content.",
-              "impact": "Make supporting content easier to find without mixing it with regulations, news or institutional pages."
+              "impact": "Make supporting content easier to find for people who consume it, without mixing it with regulations, news or institutional pages."
             },
             {
               "category": "Archive",
               "title": "Decisions: from basic information to technical detail",
-              "context": "Filing a complaint and consulting cases, decisions or statistics reflect different intentions. Consultation also needs to serve people with different levels of familiarity with the subject.",
+              "context": "Filing a complaint and consulting cases, decisions or statistics reflect different intentions. Consultation also needs to serve everyone from occasional users to heavy users, with different levels of familiarity with the subject.",
               "decision": "Keep consulting Decisions separate from filing a complaint and organize content from basic information to technical detail.",
               "impact": "Serve people looking for introductory information and those looking for technical detail."
             },
@@ -281,14 +281,14 @@
               "title": "Support organized relationships and utilities",
               "context": "Links, contact information, European members, non-European members, CONARED and other relationship paths appeared in utility areas or were scattered.",
               "decision": "Group contacts and institutional relationships within a coherent Support area.",
-              "impact": "Provide a clearer path for users seeking contact, guidance or institutional relationship information."
+              "impact": "Provide occasional users with a clearer path when seeking contact, guidance or institutional relationship information."
             }
           ]
         }
       ],
       "situacao": [
     "The initial request was to modernize the look of CONAR’s website. The site held institutional, regulatory, educational and service content for six audiences, from consumers to agencies and the press. However, it was organized by internal areas and archives rather than by what each audience needed to do, and a purely visual update would have kept that problem.",
-    "Before designing, I investigated who used the site and for what purpose, through internal and external desk research, benchmarking and audience analysis. Based on those findings, I proposed expanding the redesign to the information architecture.",
+    "Before designing, I investigated who used the site and for what purpose, through internal and external desk research, benchmarking and audience analysis. The analysis also separated three usage profiles: the occasional user, who arrives for one specific task, such as filing a complaint or finding a contact; people who consume supporting materials; and the heavy user, who consults rules and decisions often and in depth. Based on those findings, I proposed expanding the redesign to the information architecture.",
     "Research, architecture, flows and interfaces moved forward in parallel, and the visual identity followed the organization’s brand refresh."
   ],
       "tarefa": [
