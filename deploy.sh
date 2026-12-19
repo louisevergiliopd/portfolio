@@ -5,14 +5,12 @@
 set -e
 cd "$(dirname "$0")"
 out="$(mktemp -d)"
-# placeholderimage-*.png: fora do ar até serem usados numa página (tirar daqui quando forem).
 rsync -a \
   --exclude '.*' \
   --exclude '_internal/' \
   --exclude '*.md' \
   --exclude '*.sh' \
   --exclude 'uploads/splashscreen-photo-*.png' \
-  --exclude 'uploads/placeholderimage-*.png' \
   ./ "$out/"
 npx -y netlify-cli deploy --prod --dir "$out" --message "${1:-Deploy $(date +%Y-%m-%d)}"
 rm -rf "$out"

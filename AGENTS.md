@@ -279,6 +279,11 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
   acompanharia …" (expectativa, sem números), amarrado ao problema do case. Não entra na CCR (tem métricas da Try) nem no Junto
   (decisão de Louise). Registro e perguntas pendentes em `_internal/Pente-fino-cases-2026-12-17.md`.
 
+- **Limpeza (19/12):** Bauducco, Genial e Fabi saíram de `cases-data.js` e `cases-data.en.js`. Não têm mais rota: `?case=bauducco`
+  mostra "projeto não encontrado". Voltam ao arquivo só quando forem publicados (os textos estão no histórico do Git). Saíram também
+  `cover-scroll.js`, `other-projects.js`, `ORDER`, `getCoverImage`/`getCoverType`, os ícones `arrow-back.svg` e `arrow-up-right.svg`
+  e as imagens `placeholderimage-*.png` (com a exclusão delas em `deploy.sh` e `preview.sh`).
+
 ## 5. Pendências
 
 - Blocos de destaque que Louise vai desenhar no Figma (hoje só com cores/tipografia novas):
@@ -288,8 +293,8 @@ As seções 3 e 4 foram escritas para o site anterior: onde houver conflito, val
 - Renomear no Figma os ícones com nome do Iconify (`akar-icons:arrow-right` → `icon/arrow-right`).
 - Conectar o Netlify ao GitHub (deploy da `main` + prévias por branch).
 - Limpar CSS antigo e aliases do LEGADO conforme os componentes forem redesenhados.
-- `cover-scroll.js`, `other-projects.js` e `ORDER` (em `cases-data.js`) não são mais usados por nenhuma página: apagar na limpeza.
-  `typography.css` só é carregado pela home e por Sobre; conferir se ainda tem efeito e apagar.
+- `typography.css` só é carregado pela home e por Sobre, e quase todas as regras apontam para classes que não existem mais.
+  Conferir na prévia se tirá-lo muda algo na home e em Sobre (ele também tem regras genéricas para `h1`–`h6` e `button`) e apagar.
 - Logo da Bauducco fora da faixa de logos da home desde 10/12 (era imagem e a cor não batia com os outros). Louise vai enviar o
   SVG; quando chegar, voltar em `index.html` (símbolo `logo-bauducco` e um `<li>` por grupo `.proof__group`, são 4).
 - Auditoria de 08/12 em `_internal/Auditoria-Figma-2026-12-08-rodada2.md`. Falta cobrir versão

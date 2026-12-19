@@ -1,6 +1,5 @@
 // Single source of truth for all case content — imported by Case.dc.html and Index.dc.html.
 if (!window.CASES_DATA) {
-var ORDER = ["agf", "conar", "junto", "potence", "minhaxbz", "ccr", "bauducco", "allie", "genial", "fabi"];
 
 var CASES = {
     minhaxbz: {
@@ -743,58 +742,6 @@ var CASES = {
       "cardDescription": "Biblioteca de Aeroportos em um Design System em camadas, aplicação de conteúdo com apoio de IA e coordenação da validação de quatro frentes com stakeholders e Engenharia."
     },
 
-    bauducco: {
-      cardAreas: ["Arquitetura da informação", "Design de interface", "Design QA"],
-      "title": "Bauducco",
-      "subtitle": "Redesign de e-commerce em VTEX · Varejo",
-      tags: "Arquitetura da informação · Design de interface · Design QA",
-      "situacao": [
-        "A Bauducco estava reformulando seu e-commerce em VTEX, com navegação, descoberta de produtos, páginas institucionais e diferentes momentos da jornada de compra.",
-        "Assumi o trabalho após a saída da profissional de UX responsável. O material inicial incluía aproximadamente três telas de wireframe e um key visual criado por outro designer. Analisei o site existente e desenvolvi o raciocínio estrutural junto das interfaces finais."
-      ],
-      "tarefa": [
-        "Conduzir o design de ponta a ponta do e-commerce: compreender o contexto, redefinir navegação e fluxos, desenhar a UI e acompanhar o handoff, a implementação e o QA. Nas jornadas de Carrinho, Checkout e Minha conta, os fluxos eram fixos da VTEX e minha atuação se concentrava na apresentação visual, basicamente via CSS."
-      ],
-      "actions": [
-        {
-          "title": "Análise, navegação e UI em paralelo",
-          "text": "Analisei o site existente e estruturei a navegação e os fluxos enquanto desenhava as telas finais. Não houve uma etapa separada de wireframes próprios; o raciocínio de experiência e a construção da interface avançaram juntos."
-        },
-        {
-          "title": "Descoberta de produtos e páginas do e-commerce",
-          "text": "Trabalhei nas interfaces de menu, home, hub de produtos, páginas de categoria e produto, busca, institucional e atendimento, considerando as relações entre as páginas e suas versões desktop e mobile."
-        },
-        {
-          "title": "Continuidade da descoberta na página 404",
-          "text": "Propus apresentar sugestões de produtos na página de erro, em vez de oferecer apenas o retorno à home, para dar uma alternativa de descoberta após uma navegação malsucedida."
-        },
-        {
-          "title": "Conteúdo e interface do menu",
-          "text": "Refinei as descrições do menu institucional para acomodar o conteúdo ao espaço dos componentes, buscando textos curtos que preservassem o significado e a legibilidade."
-        },
-        {
-          "title": "Restrições específicas da VTEX",
-          "text": "Em Carrinho, Checkout e Minha conta, adaptei a apresentação visual aos fluxos já amarrados pela plataforma. Essa restrição era específica dessas jornadas e não definia todo o escopo do projeto."
-        },
-        {
-          "title": "Handoff, implementação e QA",
-          "text": "Acompanhei as entregas para desenvolvimento e revisei a implementação das interfaces, incluindo a experiência mobile. No Design QA, testei os fluxos de ponta a ponta, separei ajustes de interface da inserção de conteúdo e priorizei as correções por severidade, conforme o impacto nas ações principais da jornada."
-        }
-      ],
-      "imageLabel": "Telas do projeto: Bauducco",
-      "resultadoPara": [
-        "Entreguei o design do e-commerce combinando decisões de navegação e fluxos com a UI final e acompanhei o trabalho até a implementação e o QA. A atuação incluiu tanto páginas de descoberta e informação quanto a adaptação visual das jornadas com fluxo fixo na VTEX."
-      ],
-      "resultList": [
-        "Assumi a continuidade do projeto a partir de uma base inicial limitada e conduzi o raciocínio de UX junto da construção da UI.",
-        "Desenhei interfaces para navegação, descoberta de produtos e conteúdo institucional em desktop e mobile.",
-        "Propus uma alternativa de descoberta de produtos na página 404 e refinei a microcopy do menu.",
-        "Acompanhei handoff, implementação e QA, respeitando as restrições específicas da VTEX."
-      ],
-      "note": "",
-      "cardDescription": "Design de ponta a ponta do e-commerce Bauducco: análise do site existente, navegação e fluxos desenvolvidos junto da UI, handoff, implementação e QA."
-    },
-
     allie: {
       "cardAreas": [
         "Definição de problemas",
@@ -879,80 +826,12 @@ var CASES = {
       "note": ""
     },
 
-    genial: {
-      cardAreas: ["Design de interface", "Bibliotecas de componentes", "Documentação de design"],
-      cardDescription: "Interfaces para site institucional e experiência trader, biblioteca de componentes e construção em equipe do blog editorial.",
-      title: "Genial",
-      subtitle: "Site institucional, versão trader e blog · Corretora",
-      tags: "Design de interface · Bibliotecas de componentes · Documentação de design",
-      situacao: [
-        "A Genial Investimentos é uma corretora com posicionamento voltado à democratização dos investimentos, do investidor iniciante ao trader experiente. A empresa precisava de uma presença digital estruturada que atendesse simultaneamente a dois perfis muito distintos.",
-        "O projeto contemplava o site institucional, uma experiência dedicada à audiência trader e uma biblioteca de componentes construída do zero. Depois, com o crescimento editorial da empresa, surgiu a demanda de estruturar o blog, um canal de altíssimo volume e diversidade de formatos.",
-      ],
-      tarefa: ["Atuar como designer de UI cobrindo a interface do site institucional (com foco em acessibilidade para iniciantes), a versão trader (para usuários avançados), a criação de uma biblioteca de componentes do zero e o UX/UI do blog."],
-      actions: [
-        { title: "Site institucional para duas audiências", text: "Interface para atender iniciantes e experientes sem perder credibilidade: navegação por tipo de produto, seção educativa 'Como investir' como porta de entrada, simulador de investimentos e destaque para o cartão vinculado à conta." },
-        { title: "Espaço Trader", text: "Experiência separada, com linguagem própria (corretagem zero, plataformas profissionais sem custo e ferramentas para mercado futuro e alta frequência), comunicando eficiência e especialização, sem o tom didático da versão institucional." },
-        { title: "Design library construída do zero", text: "Sistema de cores, tipografia, ícones, estados, padrões de layout e documentação para handoff: um trabalho técnico denso que serviu de base para a consistência de todos os produtos." },
-        { title: "Blog com conteúdo denso e diverso", text: "Taxonomia por categoria e por tipo de produto financeiro, diferenciação visual entre formatos (artigo, vídeo, podcast, live), hierarquia de home sem sobrecarga e experiência de leitura adequada a conteúdo longo." },
-      ],
-      imageLabel: "Telas do projeto: Genial Investimentos",
-      resultadoPara: ["Por ser um projeto do início da trajetória na Try, o resultado documentável é qualitativo, sem acesso a métricas do período."],
-      resultList: [
-        "Site institucional e blog publicados e em operação (genialinvestimentos.com.br).",
-        "Dois produtos com posicionamentos distintos (institucional e trader) e identidade consistente.",
-        "Biblioteca de UI construída do zero, documentada e pronta para uso.",
-        "Blog com estrutura editorial capaz de suportar múltiplos formatos e alta densidade de conteúdo.",
-      ],
-      note: "Projeto do início da trajetória na Try (2021–2022). O valor no portfólio está nos fundamentos técnicos construídos desde cedo.",
-    },
-
-    fabi: {
-      cardAreas: ["Fluxos de usuário", "Design de interface", "Design Systems"],
-      cardDescription: "UX/UI de uma plataforma de delivery para pequenos negócios: gestão de pedidos, importação de cardápio, configuração de PIX e relatórios financeiros.",
-      title: "Fabi Delivery",
-      subtitle: "Plataforma SaaS de delivery para pequenos negócios",
-      tags: "Fluxos de usuário · Design de interface · Design Systems",
-      situacao: [
-        "A Fabapp era uma startup de soluções de delivery para pequenos e médios negócios. O Fabi Delivery era uma plataforma SaaS com app e painel web, que permitia ao lojista gerenciar cardápio, pedidos, entrega e recebimentos por PIX.",
-        "O perfil de usuário era desafiador: proprietários de pequenos negócios, com pouca familiaridade com ferramentas digitais e sem suporte de TI. O produto precisava ser simples o bastante para ser adotado sem onboarding assistido, mas completo o suficiente para substituir processos manuais.",
-      ],
-      tarefa: ["Projetar a UX e a UI das funcionalidades principais (telas operacionais do painel, importação de cardápio, configuração de pagamentos e relatórios financeiros), além das páginas da landing page do produto."],
-      actions: [
-        { title: "Gestão de pedidos", text: "Tela central de operação do lojista: acompanhamento e gestão dos pedidos em tempo real, com status imediato e ações rápidas para o contexto de alto fluxo do food service." },
-        { title: "Importação de cardápio via planilha", text: "Onboarding para reduzir a fricção do cadastro inicial, um dos principais pontos de abandono: upload do arquivo, identificação automática de campos, mapeamento coluna a coluna e importação direta com confirmação visual." },
-        { title: "Listagem e definição de produtos", text: "Gestão do cardápio (listagem, edição de item e estado de carregamento) pensada para facilitar edições pontuais no dia a dia." },
-        { title: "Configuração de PIX", text: "Dashboard de chave PIX com múltiplos estados, transmitindo segurança e clareza de instrução para um usuário não técnico." },
-        { title: "Relatórios e valores", text: "Dashboard financeiro com relatório de recebimentos, extrato por período e visão de resultados via PIX, apoiando a decisão do pequeno empresário." },
-        { title: "Landing page", text: "Páginas Principal, Funcionalidades, Casos de Uso, Depoimentos e Footer, com foco em conversão para o pequeno empresário." },
-      ],
-      imageLabel: "Telas do projeto: Fabi Delivery",
-      resultadoPara: ["Por se tratar do primeiro emprego, em startup em estágio inicial, não há métricas de negócio. O resultado está no escopo entregue e no raciocínio de produto que ele representa."],
-      resultList: [
-        "Plataforma publicada e disponível nas lojas de aplicativos.",
-        "Importação via planilha entregue como solução de ativação, para reduzir o principal ponto de fricção do cadastro.",
-        "Cobertura completa de produto: pedidos, cardápio, PIX, relatórios e landing page.",
-        "Primeira experiência com lógica de SaaS: usuário final ≠ pagante, com impacto em ativação e retenção.",
-      ],
-      note: "Primeiro emprego formal como designer de produto. Evidência de raciocínio de produto desde o início da carreira.",
-    },
   };
 
-function getCoverImage(c) {
-  if (c.aberturaImageUrl) return c.aberturaImageUrl;
-  if (c.situacaoVideoUrl) return c.situacaoVideoUrl;
-  return "";
-}
-
-function getCoverType(c) {
-  if (c.aberturaImageUrl) return "image";
-  if (c.situacaoVideoUrl) return "video";
-  return "";
-}
 
 // Lista "Projetos selecionados" (v4): a mesma ordem vale para a home, o footer e o próximo case.
 var SELECTED = ["conar", "ccr", "junto", "agf", "potence", "minhaxbz", "allie"];
 
-window.CASES_DATA = { ORDER, SELECTED, CASES, getCoverImage, getCoverType };
+window.CASES_DATA = { SELECTED, CASES };
 
 }

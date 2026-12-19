@@ -725,58 +725,6 @@
       "cardDescription": "An airport component library within a layered design system, AI-assisted content application and coordinated stakeholder reviews across four workstreams."
     },
 
-    bauducco: {
-      cardAreas: ["Information architecture", "Interface design", "Design QA"],
-      "title": "Bauducco",
-      "subtitle": "E-commerce redesign · VTEX",
-      tags: "Information architecture · Interface design · Design QA",
-      "situacao": [
-        "Bauducco was redesigning its VTEX e-commerce experience, spanning navigation, product discovery, institutional pages and different stages of the purchase journey.",
-        "I took over after the original UX designer left the project. The starting material included approximately three wireframe screens and a key visual created by another designer. I examined the existing website and developed the structural thinking alongside the final interfaces."
-      ],
-      "tarefa": [
-        "Lead the e-commerce design end to end: understand the context, redefine navigation and flows, design the UI, and support handoff, implementation and QA. Cart, Checkout and My Account followed fixed VTEX flows, so my work on those journeys focused on visual presentation, mainly through CSS."
-      ],
-      "actions": [
-        {
-          "title": "Analysis, navigation and UI in parallel",
-          "text": "I examined the existing website and structured navigation and flows while designing the final screens. There was no separate stage of my own wireframes; experience decisions and interface design developed together."
-        },
-        {
-          "title": "Product discovery and e-commerce pages",
-          "text": "I worked on the menu, homepage, product hub, category and product pages, search, institutional content and customer-service interfaces, considering relationships across pages and desktop and mobile versions."
-        },
-        {
-          "title": "Continuing discovery on the 404 page",
-          "text": "I proposed showing product suggestions on the error page rather than only offering a return to the homepage, providing another discovery path after unsuccessful navigation."
-        },
-        {
-          "title": "Menu content and interface",
-          "text": "I refined descriptions in the institutional menu to fit the component space, aiming for short text that preserved meaning and readability."
-        },
-        {
-          "title": "Specific VTEX constraints",
-          "text": "For Cart, Checkout and My Account, I adapted visual presentation to flows already fixed by the platform. These constraints applied to those journeys rather than the entire project."
-        },
-        {
-          "title": "Handoff, implementation and QA",
-          "text": "I supported handoff to development and reviewed the implemented interfaces, including mobile. During Design QA, I tested flows end to end, separated interface fixes from content insertion, and prioritized fixes by severity, based on their impact on the main actions in the journey."
-        }
-      ],
-      "imageLabel": "Project screens: Bauducco",
-      "resultadoPara": [
-        "I delivered the e-commerce design by developing navigation and flow decisions alongside the final UI, and supported the work through implementation and QA. My contribution covered discovery and information pages as well as visual adaptations to journeys with fixed VTEX flows."
-      ],
-      "resultList": [
-        "Took over from a limited starting point and developed UX decisions alongside the UI.",
-        "Designed desktop and mobile interfaces for navigation, product discovery and institutional content.",
-        "Proposed product discovery on the 404 page and refined menu microcopy.",
-        "Supported handoff, implementation and QA while working within the specific VTEX constraints."
-      ],
-      "note": "",
-      "cardDescription": "End-to-end design for Bauducco’s e-commerce: existing-site analysis, navigation and flows developed alongside the UI, handoff, implementation and QA."
-    },
-
     allie: {
       "cardAreas": [
         "Problem framing",
@@ -842,45 +790,6 @@
   ],
       "resultList": [],
       "note": ""
-    },
-    genial: {
-      tags: "Interface design · Component libraries · Design documentation",
-      cardAreas: ["Interface design", "Component libraries", "Design documentation"],
-      subtitle: "Institutional website, trader experience and editorial blog",
-      cardDescription: "Interfaces for an institutional website and trader experience, a component library, and team-based design of the editorial blog.",
-      situacao: ["Genial Investimentos needed a coherent digital presence spanning an institutional website, a trader-focused experience, and editorial content."],
-      tarefa: ["Create interface patterns and a UI foundation that could serve different content and audience needs early in my product design career."],
-      actions: [
-        { title: "UI library from scratch", text: "Built reusable foundations and components to improve consistency across three distinct experiences." },
-        { title: "Multiple audience contexts", text: "Balanced institutional clarity, dense trader information, and editorial readability." },
-        { title: "Responsive delivery", text: "Designed page patterns and states for desktop and mobile implementation." },
-      ],
-      imageLabel: "Project screens: Genial Investimentos",
-      resultadoPara: ["This was an early-career role, so the documentable outcome is qualitative; I did not have access to historical product metrics."],
-      resultList: ["The institutional website and editorial blog launched and remain in operation.", "Two different products, institutional and trader, shared a consistent identity.", "A UI library was built from scratch and documented for reuse.", "The blog structure supports multiple editorial formats and dense content."],
-      note: "Early professional work (around 2021–2022), included for the strong technical foundations it established.",
-    },
-    fabi: {
-      tags: "User flows · Interface design · Design Systems",
-      cardAreas: ["User flows", "Interface design", "Design Systems"],
-      subtitle: "Delivery platform for small businesses · SaaS",
-      cardDescription: "UX/UI for a delivery platform serving small businesses: order management, menu import, PIX configuration, and financial reports.",
-      situacao: [
-        "Fabi Delivery was a SaaS product for small businesses to manage menus, orders, delivery, and PIX, Brazil’s instant payment system.",
-        "Its users often had limited familiarity with digital tools and no IT support, so the product needed to be approachable without assisted onboarding while still covering daily operations.",
-      ],
-      tarefa: ["Design UX and UI for the core operational product, menu import, payment setup, financial reporting, and the marketing website."],
-      actions: [
-        { title: "Order management", text: "A real-time operational view with immediate status and quick actions for busy food-service contexts." },
-        { title: "Spreadsheet menu import", text: "Upload, automatic field detection, column mapping, and visual confirmation reduced the largest setup barrier." },
-        { title: "Menu management", text: "Clear listing, editing, and loading states supported frequent everyday updates." },
-        { title: "PIX setup", text: "Multiple account states used clear guidance to build confidence for non-technical users." },
-        { title: "Reporting and balances", text: "Payment reports, date filters, and PIX results helped owners understand business performance." },
-      ],
-      imageLabel: "Project screens: Fabi Delivery",
-      resultadoPara: ["As an early-stage startup and my first role, there are no reliable business metrics. The outcome is the breadth of the shipped scope and the product thinking behind it."],
-      resultList: ["The platform launched and was made available in app stores.", "Spreadsheet import addressed the main activation barrier in initial menu setup.", "The product covered orders, menus, PIX, reporting, and the marketing website.", "It was my first experience designing SaaS where the end user and buyer are different people."],
-      note: "My first formal product design role, showing product reasoning from the beginning of my career.",
     },
   };
 

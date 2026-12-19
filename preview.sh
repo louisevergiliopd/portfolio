@@ -12,7 +12,6 @@ rsync -a \
   --exclude '*.md' \
   --exclude '*.sh' \
   --exclude 'uploads/splashscreen-photo-*.png' \
-  --exclude 'uploads/placeholderimage-*.png' \
   ./ "$out/"
 npx -y netlify-cli deploy --alias redesign --dir "$out" --message "Prévia $(git branch --show-current) $(date +%Y-%m-%d)"
 rm -rf "$out"
