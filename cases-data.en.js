@@ -22,14 +22,14 @@
   "actions": [
     {
       "title": "Information architecture",
-      "text": "I structured the platform’s areas and the paths between catalog, orders, payments and pickup."
+      "text": "I structured the platform’s areas and the navigation between catalog, orders, payments and pickup."
     },
     {
       "title": "Data access by profile",
       "text": "I mapped each profile’s permissions and designed the user management area, where the client company defines which data each person can access, such as prices and balances."
     },
     {
-      "title": "Clear registration status",
+      "title": "Registration status feedback",
       "text": "I designed the registration request flow. Approval is communicated by email; if someone tries to sign in before that, a screen explains that the registration is still under review."
     },
     {
@@ -39,6 +39,14 @@
     {
       "title": "A flow for each pickup option",
       "text": "Pickup by the customer, a third party or a carrier: each scenario has its own flow, to make product pickup safe."
+    },
+    {
+      "title": "A dashboard with a clear hierarchy",
+      "text": "I designed the dashboard with the purchase balance up front (bank slip, voucher and check) and, in the background, recent orders, alerts and the most-purchased products."
+    },
+    {
+      "title": "AI in the process",
+      "text": "Starting from the business and permission rules, I used AI to explore the user registration flow, the form fields and the UX writing of the messages, which I reviewed and adjusted."
     },
     {
       "title": "Interfaces and components",
@@ -64,7 +72,7 @@
     "The redesign was implemented and the platform is live.",
     "Expected outcome: less time to handle large volumes of orders and faster order pickup. The faster pickup comes from two things: user registration, in the admin area, records the restrictions and documents for each pickup actor; and the platform is segmented, so each profile sees only what matters to it. To measure it, I would track the time to process a batch of orders, pickup time and issues in the pickup process, such as pickups refused for missing documents or authorization."
   ],
-  "tags": "Information architecture · User flows · Interface design"
+  "tags": "Information architecture · User flows · Interface design · AI applied to design"
 },
     agf: {
       cardImageSrcSet: "./uploads/imagens/agf-thumbcard-feb0d0c420-768.webp 768w, ./uploads/imagens/agf-thumbcard-feb0d0c420-1536.webp 1536w, ./uploads/imagens/agf-thumbcard-feb0d0c420-2688.webp 2688w",
@@ -80,12 +88,12 @@
       aberturaImageWidth: 3840,
       aberturaImageSrcSet: "./uploads/imagens/agf-hero-desktop-a388891b18-768.webp 768w, ./uploads/imagens/agf-hero-desktop-a388891b18-1536.webp 1536w, ./uploads/imagens/agf-hero-desktop-a388891b18-2688.webp 2688w, ./uploads/imagens/agf-hero-desktop-a388891b18-3840.webp 3840w",
       aberturaImageUrl: "./uploads/imagens/agf-hero-desktop-a388891b18-3840.webp",
-      tags: "Interface design · Information architecture · Component libraries",
+      tags: "Interface design · Data visualization · Component libraries",
       resultList: [],
       subtitle: "Investment app redesign · Fintech",
       cardDescription: "UI and visual identity for the AGF+ investment app, with interfaces for onboarding, portfolio and income tracking, community, and asset research.",
       cardAreas: ["Visual identity", "Data visualization", "Interface components"],
-      cardSummary: {"problem": "A dividend-focused investment app needed a new experience for people with different levels of knowledge, with complex financial data and room for future products.", "need": "Make financial data readable for beginners and experienced investors, apply a distinct identity and keep flows consistent.", "solution": "I developed the palette and typography with the team (including dark mode), designed charts and a hierarchy with progressive access to each asset's details, and created interfaces and components for onboarding, portfolio and income, community and assets."},
+      cardSummary: {"problem": "A dividend-focused investment app needed a new experience for people with different levels of knowledge, with complex financial data and room for future products.", "need": "Make financial data readable for beginners and experienced investors, apply a distinct identity and keep flows consistent.", "solution": "I developed the palette and typography with the team (including dark mode), designed charts and the visual hierarchy, with progressive disclosure of each asset's details, and created interfaces and components for onboarding, portfolio and income, community and assets."},
       metrics: [],
       situacao: [
     "AGF (Ações Garantem o Futuro) is an investment app based on Luiz Barsi Filho’s methodology, helping individual investors build passive income through dividend-paying stocks.",
@@ -144,7 +152,7 @@
     ]
   },
   {
-    "eyebrow": "Progressive presentation of information",
+    "eyebrow": "Progressive disclosure in asset lookup",
     "text": "Essential data sits at the first level, and details are revealed on the same screen. The structure was discussed with UX; I designed the visual hierarchy, components and states.",
     "layout": "full",
     "images": [
@@ -448,8 +456,8 @@
       ],
       "actions": [
   {
-    "title": "Guided tour on first access",
-    "text": "On first use, a guided tour introduces the platform’s features and key points. I designed its interfaces, with tooltips and overlays associated with each feature."
+    "title": "Onboarding with a product tour",
+    "text": "On first access, a product tour introduces the platform’s features and key points. I designed its interfaces, with tooltips and overlays associated with each feature."
   },
   {
     "title": "Fixed positions for actions and support",
@@ -501,10 +509,10 @@
       aberturaImageSrcSet: "./uploads/imagens/potence-hero-desktop-4172862229-768.webp 768w, ./uploads/imagens/potence-hero-desktop-4172862229-1536.webp 1536w, ./uploads/imagens/potence-hero-desktop-4172862229-2688.webp 2688w, ./uploads/imagens/potence-hero-desktop-4172862229-3840.webp 3840w",
       aberturaImageUrl: "./uploads/imagens/potence-hero-desktop-4172862229-3840.webp",
       subtitle: "B2B corporate gifts e-commerce · Independent project",
-      cardDescription: "B2B corporate gifts e-commerce, independently designed from market research and information architecture through the quote request flow and final UI delivery.",
-      cardAreas: ["Information architecture", "B2B quote flow", "Benchmark"],
+      cardDescription: "B2B corporate gifts e-commerce: benchmarking, information architecture, a quote journey (RFQ) for different quantities, and final UI.",
+      cardAreas: ["Information architecture", "Quote journey (RFQ)", "Benchmarking"],
       cardSummary: {"problem": "A corporate gifts company that sells by quote had no e-commerce, and serves both experienced buyers and people unfamiliar with this market.", "need": "A catalog that is easy to browse and a clear path from choosing a product to requesting a quote from sales.", "solution": "Starting from a competitive benchmark and proto-personas, I defined the catalog taxonomy, with categories, subcategories and faceted navigation (combinable filters, such as material). I designed the RFQ flow with quantity tiers and tiered pricing on the PDP, in the cart and in the quote panel, and delivered UI and a component library with variants and states; the e-commerce was built."},
-      tags: "Market research · Information architecture · Interface design",
+      tags: "Benchmarking · Information architecture · Interface design · AI applied to design",
       situacao: [
     "Potence needed a B2B corporate gifts e-commerce site, with a catalog, customization options and quote requests sent to sales. Its audience included both experienced buyers and people with little familiarity with this kind of purchase.",
     "Previously, each quote covered a single quantity, so sales had to contact every lead to negotiate other volumes.",
@@ -529,6 +537,14 @@
   {
     "title": "Consistent product imagery",
     "text": "I defined a standard for listing images to keep the catalog consistent and make items easier to compare."
+  },
+  {
+    "title": "A leaner final-step form",
+    "text": "I cut the final-step form from 13 to 4 fields, keeping only what mattered at that point, such as ICMS tax, which affects the quote total."
+  },
+  {
+    "title": "AI in the process",
+    "text": "Starting from the benchmarking and the real categories, I used AI to explore taxonomy and quote-journey alternatives. The final decisions were mine."
   },
   {
     "title": "UI and component library",
@@ -744,7 +760,7 @@
         },
         {
           "title": "Handoff, implementation and QA",
-          "text": "I supported handoff to development and reviewed the implemented interfaces, including mobile. I distinguished QA changes from content insertion and followed up on corrections with the team."
+          "text": "I supported handoff to development and reviewed the implemented interfaces, including mobile. During Design QA, I tested flows end to end, separated interface fixes from content insertion, and prioritized fixes by severity, based on their impact on the main actions in the journey."
         }
       ],
       "imageLabel": "Project screens: Bauducco",

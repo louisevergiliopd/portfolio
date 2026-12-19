@@ -27,14 +27,14 @@ var CASES = {
   "actions": [
     {
       "title": "Arquitetura da informação",
-      "text": "Estruturei as áreas da plataforma e os caminhos entre catálogo, pedidos, pagamentos e retirada."
+      "text": "Estruturei as áreas da plataforma e a navegação entre catálogo, pedidos, pagamentos e retirada."
     },
     {
       "title": "Acesso aos dados conforme o perfil",
       "text": "Mapeei as permissões de cada perfil e desenhei a área de gerenciamento de usuários, na qual a empresa cliente define quais dados cada pessoa acessa, como preços e saldos."
     },
     {
-      "title": "Comunicação clara do status do cadastro",
+      "title": "Feedback de status do cadastro",
       "text": "Desenhei o fluxo de solicitação de cadastro. A aprovação é comunicada por e-mail; se a pessoa tenta entrar antes disso, uma tela informa que o cadastro ainda está em análise."
     },
     {
@@ -44,6 +44,14 @@ var CASES = {
     {
       "title": "Um fluxo para cada modalidade de retirada",
       "text": "Retirada própria, por terceiros ou por transportadora: cada cenário tem um fluxo específico, para dar segurança à retirada da mercadoria."
+    },
+    {
+      "title": "Dashboard com hierarquia clara",
+      "text": "Desenhei o dashboard com o saldo de compras em destaque (boleto, vale e cheque) e, em segundo plano, últimos pedidos, alertas e os produtos mais comprados."
+    },
+    {
+      "title": "IA no processo",
+      "text": "A partir das regras de negócio e de permissões, usei IA para explorar o fluxo de cadastro de usuários, os campos do formulário e o UX Writing das mensagens, que revisei e ajustei."
     },
     {
       "title": "Interfaces e componentes",
@@ -69,7 +77,7 @@ var CASES = {
     "O redesenho foi implementado e a plataforma está no ar.",
     "Resultado esperado: menos tempo para operar grandes volumes de pedidos e maior agilidade na retirada. Essa agilidade vem de dois pontos: o cadastro de usuários, na área administrativa, registra as restrições e os documentos de cada ator de retirada; e a plataforma é segmentada, de modo que cada perfil vê apenas o que lhe interessa. Para medir, eu acompanharia o tempo para processar um lote de pedidos, o tempo de retirada e as ocorrências no processo de retirada, como retiradas recusadas por falta de documento ou de autorização."
   ],
-  "tags": "Arquitetura da informação · Fluxos de usuário · Design de interface"
+  "tags": "Arquitetura da informação · Fluxos de usuário · Design de interface · IA aplicada ao design"
 },
     agf: {
       cardImageSrcSet: "./uploads/imagens/agf-thumbcard-feb0d0c420-768.webp 768w, ./uploads/imagens/agf-thumbcard-feb0d0c420-1536.webp 1536w, ./uploads/imagens/agf-thumbcard-feb0d0c420-2688.webp 2688w",
@@ -82,7 +90,7 @@ var CASES = {
       heroMobileImage: "./uploads/imagens/agf-hero-mobile-e9f30f62dc-1125.webp",
       heroMobileSrcSet: "./uploads/imagens/agf-hero-mobile-e9f30f62dc-375.webp 375w, ./uploads/imagens/agf-hero-mobile-e9f30f62dc-750.webp 750w, ./uploads/imagens/agf-hero-mobile-e9f30f62dc-1125.webp 1125w",
       cardAreas: ["Identidade visual", "Visualização de dados", "Componentes de interface"],
-      cardSummary: {"problem": "Um app de investimentos focado em dividendos precisava de uma nova experiência para pessoas com diferentes níveis de conhecimento, com dados financeiros complexos e espaço para futuros produtos.", "need": "Tornar os dados financeiros legíveis para iniciantes e experientes, aplicar uma identidade própria e manter a consistência entre os fluxos.", "solution": "Desenvolvi paleta e tipografia com o time (incluindo dark mode), desenhei gráficos e hierarquia com acesso progressivo aos detalhes de cada ativo e criei interfaces e componentes para onboarding, carteira e renda, comunidade e ativos."},
+      cardSummary: {"problem": "Um app de investimentos focado em dividendos precisava de uma nova experiência para pessoas com diferentes níveis de conhecimento, com dados financeiros complexos e espaço para futuros produtos.", "need": "Tornar os dados financeiros legíveis para iniciantes e experientes, aplicar uma identidade própria e manter a consistência entre os fluxos.", "solution": "Desenvolvi paleta e tipografia com o time (incluindo dark mode), desenhei gráficos e a hierarquia visual, com progressive disclosure dos detalhes de cada ativo, e criei interfaces e componentes para onboarding, carteira e renda, comunidade e ativos."},
       heroYear: "2023",
       title: "Ações Garantem o Futuro (AGF+)",
   shortTitle: "AGF+", // nome curto: botão de próximo case
@@ -94,7 +102,7 @@ var CASES = {
       cardDescription: "UI e identidade visual para o app de investimentos AGF+, com interfaces para onboarding, acompanhamento de carteira e renda, comunidade e consulta de ativos.",
       resultList: [],
       subtitle: "Redesign de app de investimentos · Fintech",
-      tags: "Design de interface · Arquitetura da informação · Bibliotecas de componentes",
+      tags: "Design de interface · Visualização de dados · Bibliotecas de componentes",
       metrics: [],
       situacao: [
     "A AGF (Ações Garantem o Futuro) é um app de investimentos baseado na metodologia do investidor Luiz Barsi Filho, voltado a pessoas físicas que querem construir renda passiva por meio de ações pagadoras de dividendos.",
@@ -153,7 +161,7 @@ var CASES = {
     ]
   },
   {
-    "eyebrow": "Apresentação progressiva das informações",
+    "eyebrow": "Progressive disclosure na consulta de ativos",
     "text": "Os dados essenciais ficam no primeiro nível, e os detalhes são revelados na mesma tela. A estrutura foi discutida com UX; eu desenhei a hierarquia visual, os componentes e os estados.",
     "layout": "full",
     "images": [
@@ -464,8 +472,8 @@ var CASES = {
       ],
       "actions": [
   {
-    "title": "Tour guiado no primeiro acesso",
-    "text": "No primeiro uso, um tour guiado apresenta os recursos e os pontos-chave da plataforma. Desenhei as interfaces, com tooltips e overlays associados às funcionalidades."
+    "title": "Onboarding com product tour",
+    "text": "No primeiro acesso, um product tour apresenta os recursos e os pontos-chave da plataforma. Desenhei as interfaces, com tooltips e overlays associados às funcionalidades."
   },
   {
     "title": "Posições fixas para ações e informações de apoio",
@@ -514,14 +522,14 @@ var CASES = {
       aberturaImageWidth: 3840,
       aberturaImageSrcSet: "./uploads/imagens/potence-hero-desktop-4172862229-768.webp 768w, ./uploads/imagens/potence-hero-desktop-4172862229-1536.webp 1536w, ./uploads/imagens/potence-hero-desktop-4172862229-2688.webp 2688w, ./uploads/imagens/potence-hero-desktop-4172862229-3840.webp 3840w",
       aberturaImageUrl: "./uploads/imagens/potence-hero-desktop-4172862229-3840.webp",
-      cardAreas: ["Arquitetura da informação", "Fluxo de orçamento B2B", "Benchmark"],
+      cardAreas: ["Arquitetura da informação", "Jornada de orçamento (RFQ)", "Benchmarking"],
       cardSummary: {"problem": "Uma empresa de brindes corporativos que vende por orçamento não tinha e-commerce, e atende tanto compradores experientes quanto pessoas pouco familiarizadas com esse mercado.", "need": "Um catálogo fácil de navegar e um caminho claro da escolha do produto até a solicitação de orçamento ao comercial.", "solution": "A partir de benchmark competitivo e proto-personas, defini a taxonomia do catálogo, com categorias, subcategorias e navegação facetada (filtros combináveis, como material). Desenhei o fluxo de RFQ com faixas de quantidade e preço por faixa na PDP, no carrinho e no painel de orçamento, e entreguei UI e biblioteca de componentes com variantes e estados; o e-commerce foi desenvolvido."},
       heroYear: "2025",
       title: "Potence",
-      cardDescription: "E-commerce B2B de brindes corporativos: pesquisa de mercado, arquitetura da informação, solicitação de orçamento para diferentes quantidades e UI final.",
+      cardDescription: "E-commerce B2B de brindes corporativos: benchmarking, arquitetura da informação, jornada de orçamento (RFQ) para diferentes quantidades e UI final.",
       cardImage: "./uploads/imagens/potence-thumbcard-daf66444e0-2688.webp",
       subtitle: "E-commerce B2B de brindes corporativos · Freela",
-      tags: "Pesquisa de mercado · Arquitetura da informação · Design de interface",
+      tags: "Benchmarking · Arquitetura da informação · Design de interface · IA aplicada ao design",
       situacao: [
     "A Potence precisava de um e-commerce B2B de brindes corporativos, com catálogo, opções de personalização e solicitação de orçamento ao comercial. O público incluía tanto compradores experientes quanto pessoas com pouca familiaridade com esse tipo de compra.",
     "No modelo anterior, cada orçamento valia para uma única quantidade, e o comercial precisava contatar cada lead para negociar outros volumes.",
@@ -546,6 +554,14 @@ var CASES = {
   {
     "title": "Padronização das imagens de produto",
     "text": "Defini um padrão para as imagens da listagem, para dar consistência ao catálogo e facilitar a comparação entre os itens."
+  },
+  {
+    "title": "Formulário enxuto na etapa final",
+    "text": "Reduzi o formulário da etapa final de 13 para 4 campos, mantendo só o essencial naquele momento, como o ICMS, que impacta o valor do orçamento."
+  },
+  {
+    "title": "IA no processo",
+    "text": "A partir do benchmarking e das categorias reais, usei IA para explorar alternativas de taxonomia e da jornada de orçamento. As decisões finais foram minhas."
   },
   {
     "title": "UI e biblioteca de componentes",
@@ -762,7 +778,7 @@ var CASES = {
         },
         {
           "title": "Handoff, implementação e QA",
-          "text": "Acompanhei as entregas para desenvolvimento e revisei a implementação das interfaces, incluindo a experiência mobile. Diferenciei os ajustes de QA da inserção de conteúdo e acompanhei as correções com o time."
+          "text": "Acompanhei as entregas para desenvolvimento e revisei a implementação das interfaces, incluindo a experiência mobile. No Design QA, testei os fluxos de ponta a ponta, separei ajustes de interface da inserção de conteúdo e priorizei as correções por severidade, conforme o impacto nas ações principais da jornada."
         }
       ],
       "imageLabel": "Telas do projeto: Bauducco",
@@ -881,14 +897,14 @@ var CASES = {
         { title: "Blog com conteúdo denso e diverso", text: "Taxonomia por categoria e por tipo de produto financeiro, diferenciação visual entre formatos (artigo, vídeo, podcast, live), hierarquia de home sem sobrecarga e experiência de leitura adequada a conteúdo longo." },
       ],
       imageLabel: "Telas do projeto: Genial Investimentos",
-      resultadoPara: ["Por ser o primeiro emprego, em posição júnior, o resultado documentável é qualitativo, sem acesso a métricas do período."],
+      resultadoPara: ["Por ser um projeto do início da trajetória na Try, o resultado documentável é qualitativo, sem acesso a métricas do período."],
       resultList: [
         "Site institucional e blog publicados e em operação (genialinvestimentos.com.br).",
         "Dois produtos com posicionamentos distintos (institucional e trader) e identidade consistente.",
         "Biblioteca de UI construída do zero, documentada e pronta para uso.",
         "Blog com estrutura editorial capaz de suportar múltiplos formatos e alta densidade de conteúdo.",
       ],
-      note: "Início da trajetória profissional (~2021–2022). O valor no portfólio está nos fundamentos técnicos construídos desde cedo.",
+      note: "Projeto do início da trajetória na Try (2021–2022). O valor no portfólio está nos fundamentos técnicos construídos desde cedo.",
     },
 
     fabi: {
@@ -914,7 +930,7 @@ var CASES = {
       resultadoPara: ["Por se tratar do primeiro emprego, em startup em estágio inicial, não há métricas de negócio. O resultado está no escopo entregue e no raciocínio de produto que ele representa."],
       resultList: [
         "Plataforma publicada e disponível nas lojas de aplicativos.",
-        "Importação via planilha entregue como solução de ativação, eliminando o principal ponto de fricção do cadastro.",
+        "Importação via planilha entregue como solução de ativação, para reduzir o principal ponto de fricção do cadastro.",
         "Cobertura completa de produto: pedidos, cardápio, PIX, relatórios e landing page.",
         "Primeira experiência com lógica de SaaS: usuário final ≠ pagante, com impacto em ativação e retenção.",
       ],
